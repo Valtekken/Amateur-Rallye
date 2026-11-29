@@ -1,22 +1,18 @@
-extern void *func_003FFA18(s32, u32);
 extern s32 func_00400378(void *, void *);
+extern void *func_003FFA18(s32, u32);
 
 struct BigNum {
     u32 f0;
     u32 f4;
     u32 f8;
-    s32 fC;
+    s32 sign;
     s32 count;
     u32 digits[1];
 };
 
-void *func_004003E0(s32 arg0, void *arg1, void *arg2) {
-    struct BigNum *a = (struct BigNum *)arg1;
-    struct BigNum *b = (struct BigNum *)arg2;
-    struct BigNum *r;
+void *func_004003E0(s32 arg0, struct BigNum *a, struct BigNum *b) {
     s32 cmp;
-    struct BigNum *larger;
-    struct BigNum *smaller;
+    struct BigNum *r;
     u32 *la;
     u32 *lb;
     u32 *la_end;
@@ -24,7 +20,6 @@ void *func_004003E0(s32 arg0, void *arg1, void *arg2) {
     u32 *rd;
     s32 borrow;
     s32 cnt;
-    u32 *p;
 
     cmp = func_00400378(a, b);
     if (cmp == 0) {
@@ -33,22 +28,21 @@ void *func_004003E0(s32 arg0, void *arg1, void *arg2) {
         r->count = 1;
         return r;
     }
-    if (cmp >= 0) {
-        larger = a;
-        smaller = b;
-        cmp = cmp;
-    } else {
-        larger = b;
-        smaller = a;
+    if (cmp < 0) {
+        struct BigNum *tmp = a;
+        a = b;
+        b = tmp;
         cmp = 1;
+    } else {
+        cmp = 0;
     }
-    r = (struct BigNum *)func_003FFA18(arg0, larger->f4);
-    r->fC = cmp;
+    r = (struct BigNum *)func_003FFA18(arg0, a->f4);
+    r->sign = cmp;
 
-    la = larger->digits;
-    lb = smaller->digits;
-    la_end = la + larger->count;
-    lb_end = lb + smaller->count;
+    la = a->digits;
+    lb = b->digits;
+    la_end = la + a->count;
+    lb_end = lb + b->count;
     rd = r->digits;
     borrow = 0;
 
@@ -60,7 +54,7 @@ void *func_004003E0(s32 arg0, void *arg1, void *arg2) {
         s32 hi = (s32)(va >> 16) - (s32)(vb >> 16) + borrow;
         borrow = hi >> 16;
         *(u16 *)rd = (u16)lo;
-        *(u16 *)((char *)rd + 2) = (u16)hi;
+        *(u16 *)((u8 *)rd + 2) = (u16)hi;
         rd++;
     } while (lb < lb_end);
 
@@ -74,20 +68,19 @@ void *func_004003E0(s32 arg0, void *arg1, void *arg2) {
             s32 hi = (s32)(va >> 16) + borrow;
             borrow = hi >> 16;
             *(u16 *)rd = (u16)lo;
-            *(u16 *)((char *)rd + 2) = (u16)hi;
+            *(u16 *)((u8 *)rd + 2) = (u16)hi;
             rd++;
         } while (la < la_end);
         rd--;
     }
 
-    p = rd;
-    cnt = larger->count;
-    if (*p == 0) {
+    cnt = a->count;
+    if (*rd == 0) {
         r->count = cnt;
         do {
             cnt--;
-            p--;
-        } while (*p == 0);
+            rd--;
+        } while (*rd == 0);
         r->count = cnt;
     }
 

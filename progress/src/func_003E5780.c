@@ -1,0 +1,2 @@
+s32 func_003E5438(void*,s32);s32 func_003E5848(void*);s32 func_003E5B60(void*);s32 func_003E5BA8(void*,s32);
+void func_003E5780(s32*a){s32 v=func_003E5438(a,0xA);a[84]=func_003E5438(a,3);func_003E5438(a,0x10);if((u32)(a[84]-2)<2U){a[85]=func_003E5438(a,1);a[86]=func_003E5438(a,3);}if(a[84]==3){a[87]=func_003E5438(a,1);a[88]=func_003E5438(a,3);}func_003E5B60(a);func_003E5848(a);func_003E5BA8(a,v);}

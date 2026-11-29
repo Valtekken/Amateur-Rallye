@@ -1,0 +1,159 @@
+extern void *D_002AD408(s32);
+extern void D_002AD390(void *);
+extern void func_001D2488(void *, void *);
+extern s32 func_001D4010(s32 *);
+extern void func_001D4040(void *, void *);
+extern void func_001D4810(void *, s32);
+extern void *func_001DF4C8(void *);
+extern void *func_001DFA10(s32 *, s32, void *);
+extern s32 func_001E2460(void *, void *);
+extern s32 func_001E2470(void *, void *, s32 *);
+extern s32 func_001E25B0(void *, void *, s32 *);
+extern s32 func_001E2790(void *, void *, void *);
+extern s32 func_001E28F8(void *, void *, s32 *);
+extern void *func_001FC500(s32, void *);
+extern s32 *func_001FC760(void *);
+extern void *func_00292330(s32, s32);
+extern s32 func_00293270(s32, s32);
+extern s32 func_00293668(void);
+extern s32 func_003FA760(void *, void *);
+
+extern s32 D_0047B810, D_0047B818, D_0047B820, D_0047B830, D_0047B840, D_0047B848, D_0047B858, D_0047B868, D_0047B878, D_0047B888, D_0047B898, D_0047B8A8, D_0047B8C0, D_0047B8D0, D_0047B8E0, D_0047B8F0, D_0047B900, D_0047B910, D_0047B928, D_0047B938, D_0047B950, D_0047B960, D_0047B980, D_0047B990, D_0047B9A0, D_0047BA00, D_0047BA08, D_0047BA20, D_0047BA40;
+
+s32 func_00295428(s32 arg0, u8 *arg1) {
+    s32 sp[4];
+    s32 sp10[4]; void *sp14[4];
+    s32 sp20[4]; void *sp34[4]; void *sp44[4];
+    s32 sp50[2];
+    u8 sp60[0x20];
+    s32 sp64; s32 sp68; s32 sp30; s32 sp40; s32 saved10;
+    u8 *o; u8 *n;
+    s32 temp_2;
+    s32 v;
+
+    temp_2 = func_00293270(func_00293668(), arg0);
+    if (temp_2 == 0) return 0;
+    o = (u8*)func_00292330((s32)D_002AD408(0xE0), temp_2);
+    func_001E2460(sp60, arg1);
+
+    func_001D4040(sp, &D_0047B818);
+    if (*(s32*)(arg1+0x20) != sp[0]) return 0;
+
+    n = *(u8**)(arg1+0x14);
+    saved10 = *(s32*)n;
+    func_001D2488(sp14, n + 4);
+    func_001D4040(sp, &D_0047B810);
+    if (saved10 != sp[0]) { D_002AD390(sp14); return 0; }
+
+    func_001D4040(sp, sp14);
+    *(s32*)(o+0x20) = sp[0];
+    D_002AD390(sp14);
+
+    if (func_001E2470(sp60, &D_0047B820, &sp64) == 0) return 0;
+    *(s32*)(o+0x28) = sp64;
+    if (func_001E2470(sp60, &D_0047B830, &sp64) == 0) return 0;
+    *(s32*)(o+0x3C) = (*(s32*)(o+0x3C) & ~2) | ((sp64 & 1) << 1);
+    if (func_001E2470(sp60, &D_0047B840, &sp64) == 0) return 0;
+    *(s32*)(o+0x3C) = (*(s32*)(o+0x3C) & ~0x20) | ((sp64 & 1) << 5);
+    if (func_001E25B0(sp60, &D_0047B848, &sp68) == 0) return 0;
+    v = sp68 < 0 ? 0 : (sp68 >= 7 ? 6 : sp68);
+    *(s8*)(o+0xD0) = (s8)v;
+    if (func_001E25B0(sp60, &D_0047B858, &sp68) == 0) return 0;
+    v = sp68 < 0 ? 0 : (sp68 >= 7 ? 6 : sp68);
+    *(s8*)(o+0xD1) = (s8)v;
+    if (func_001E25B0(sp60, &D_0047B868, &sp68) == 0) return 0;
+    *(s32*)(o+0xD4) = sp68 < 0 ? 0 : sp68;
+
+    sp[0] = 0;
+    if (func_001E28F8(sp60, &D_0047B878, sp) == 0) return 0;
+    func_001D4810(o+0x2C, func_001D4010(sp));
+    if (func_001E2790(sp60, &D_0047B888, o+0x50) == 0) return 0;
+    if (func_001E2470(sp60, &D_0047B898, &sp64) == 0) return 0;
+    *(s32*)(o+0x44) = (*(s32*)(o+0x44) & ~1) | (sp64 & 1);
+    if (func_001E2470(sp60, &D_0047B8A8, &sp64) == 0) return 0;
+    *(s32*)(o+0x44) = (*(s32*)(o+0x44) & ~4) | ((sp64 & 1) << 2);
+    if (func_001E2470(sp60, &D_0047B8C0, &sp64) == 0) return 0;
+    *(s32*)(o+0x44) = (*(s32*)(o+0x44) & ~8) | ((sp64 & 1) << 3);
+    if (func_001E2470(sp60, &D_0047B8D0, &sp64) == 0) return 0;
+    *(s32*)(o+0x44) = (*(s32*)(o+0x44) & ~0x10) | ((sp64 & 1) << 4);
+
+    sp20[0] = 0;
+    if (func_001E28F8(sp60, &D_0047B8E0, sp20) == 0) return 0;
+    func_001D4810(o+0x30, func_001D4010(sp20));
+    if (func_001E2790(sp60, &D_0047B8F0, o+0x90) == 0) return 0;
+    if (func_001E25B0(sp60, &D_0047B900, &sp68) == 0) return 0;
+    *(s32*)(o+0x34) = sp68;
+    if (func_001E25B0(sp60, &D_0047B910, o+0x38) == 0) return 0;
+    if (func_001E2470(sp60, &D_0047B928, &sp64) == 0) return 0;
+    *(s32*)(o+0x40) = (*(s32*)(o+0x40) & ~1) | (sp64 & 1);
+    if (func_001E2470(sp60, &D_0047B938, &sp64) == 0) return 0;
+    *(s32*)(o+0x40) = (*(s32*)(o+0x40) & ~4) | ((sp64 & 1) << 2);
+    if (func_001E2470(sp60, &D_0047B950, &sp64) == 0) return 0;
+    *(s32*)(o+0x40) = (*(s32*)(o+0x40) & ~8) | ((sp64 & 1) << 3);
+    if (func_001E2470(sp60, &D_0047B960, &sp64) == 0) return 0;
+    *(s32*)(o+0x40) = (*(s32*)(o+0x40) & ~0x10) | ((sp64 & 1) << 4);
+
+    func_001D4040(sp20, &D_0047B980);
+    {
+        u8 *node = *(u8**)(arg1+0xC);
+        if (*(s32*)(node+0x20) == sp20[0]) {
+            u8 *it = *(u8**)(node+0x0);
+            s32 slot = 0;
+            while (it != 0) {
+                func_001D4040(sp20, &D_0047B990);
+                if (*(s32*)(it+0x20) == sp20[0]) {
+                    u8 *inner = *(u8**)(it+0x0);
+                    u8 *prop = *(u8**)(inner+0x14);
+                    sp30 = *(s32*)prop;
+                    func_001D2488(sp34, prop + 4);
+                    func_001D4040(sp20, &D_0047BA00);
+                    if (*(s32*)(inner+0x20) == sp20[0]) {
+                        func_001D4040(sp20, &D_0047B810);
+                        if (sp30 == sp20[0]) {
+                            if (func_003FA760(&D_0047B9A0, sp34) == 0) {
+                                u8 *vp = *(u8**)(inner+0x14);
+                                sp40 = *(s32*)(vp+0x10);
+                                func_001D2488(sp44, vp + 0x14);
+                                func_001D4040(sp20, &D_0047BA00);
+                                if (sp40 == sp20[0]) {
+                                    func_001D4040(sp20, sp44);
+                                    *(s32*)(o + slot*8) = sp20[0];
+                                    if (func_003FA760(&D_0047BA08, sp44) != 0) {
+                                        if (func_003FA760(&D_0047BA40, sp44) != 0) {
+                                            u8 *x = *(u8**)(inner+0x4);
+                                            if (x != 0) {
+                                                s32 *r = func_001FC760(sp44);
+                                                if (r != 0 && *r != 0) {
+                                                    u8 *t = (u8*)func_001FC500(*r, o + slot*8);
+                                                    if (t != 0) {
+                                                        u8 *vt = *(u8**)(t+8);
+                                                        u8 *r2 = ((u8*(*)(void*, s32))(*(void**)(vt+0x1C)))(t + *(s16*)(vt+0x18), (s32)x);
+                                                        if (r2 != 0) {
+                                                            void *out;
+                                                            sp50[0]=0; sp50[1]=0;
+                                                            r2 = (u8*)func_001DFA10(sp50, (s32)x, r2);
+                                                            out = func_001DF4C8(r2);
+                                                            *(void**)(o + 4 + slot*8) = out;
+                                                            func_001D4040(sp20, &D_0047BA20);
+                                                            *(s32*)((u8*)out+0x20) = sp20[0];
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    slot++;
+                                }
+                                D_002AD390(sp44);
+                            }
+                            D_002AD390(sp34);
+                        }
+                    }
+                }
+                it = *(u8**)(it+0x4);
+            }
+        }
+    }
+    D_002AD390(sp14);
+    return 1;
+}

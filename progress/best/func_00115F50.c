@@ -5,33 +5,40 @@ extern void func_001D4040(void *, const char *);
 extern s32 func_001E3598(s32, void *);
 extern void *func_001E3878(s32, void *);
 extern char D_00446988[], D_004469A8[];
-typedef struct { char pad[0x18]; float x, y, z; } O0;
-typedef struct { float x, y, z; } V3;
-typedef struct { float x, y, z, w; } V4;
-void func_00115F50(O0 *arg0, void *arg1) {
-    void *obj;
-    char key[16];
-    s32 vis, h, h2;
-    V3 *pos;
-    V4 *p;
-    volatile char pad2[0x20];
-    obj = *(void **)((char *)arg1 + 0x4C);
-    if (func_00296530(func_00296710(), arg1) != 0) {
-        *(s64 *)((char *)obj + 0x78) = (s64)(*(s64 *)((char *)obj + 0x78) & (s64)-5);
+
+typedef struct { char pad[0x18]; f32 x, y, z; } Arg0;
+typedef struct { char pad[0x4C]; void *ptr; } Arg1;
+
+void func_00115F50(Arg0 *arg0, Arg1 *arg1)
+{
+    volatile char pad[0x10];
+    char buf[16];
+    s32 h, vis, h2;
+    f32 x1, y1, z1;
+    f32 *pos;
+    void *obj1, *obj2, *obj3, *obj4;
+
+    if (func_00296530(func_00296710(), arg1)) {
+        obj1 = arg1->ptr;
+        *(s64 *)(obj1 + 0x78) &= -5LL;
         h = func_001E4280();
-        func_001D4040(key, D_00446988);
-        vis = func_001E3598(h, key);
-        if (vis != 0) {
+        func_001D4040(buf, D_00446988);
+        vis = func_001E3598(h, buf);
+        if (vis) {
+            obj2 = arg1->ptr;
             h2 = func_001E4280();
-            func_001D4040(key, D_004469A8);
-            pos = (V3 *)func_001E3878(h2, key);
-            p = (V4 *)((char *)obj + 0x50);
-            p->x = pos->x + arg0->x;
-            p->y = pos->y + arg0->y;
-            p->z = pos->z + arg0->z;
-            p->w = 1.0f;
+            func_001D4040(buf, D_004469A8);
+            pos = func_001E3878(h2, buf);
+            x1 = pos[0] + arg0->x;
+            y1 = pos[1] + arg0->y;
+            z1 = pos[2] + arg0->z;
+            obj3 = arg1->ptr;
+            *(f32 *)(obj3 + 0x50) = x1;
+            *(f32 *)(obj3 + 0x54) = y1;
+            *(f32 *)(obj3 + 0x5C) = 1.0f;
+            *(f32 *)(obj3 + 0x58) = z1;
         }
-        *(s64 *)((char *)obj + 0x78) = (s64)((*(s64 *)((char *)obj + 0x78) & (s64)-2) | (s64)(vis & 1));
+        obj4 = arg1->ptr;
+        *(s64 *)(obj4 + 0x78) = (*(s64 *)(obj4 + 0x78) & -2LL) | (s64)(vis & 1);
     }
-    (void)pad2;
 }

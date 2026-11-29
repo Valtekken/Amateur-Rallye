@@ -11,6 +11,8 @@ s32 *func_002F8A38(s32 *out, void *arg1, void *arg2) {
     if (count == 0) goto notfound;
     {
         s32 step = 0x12C;
+        s32 j;
+        s32 c2;
         do {
             s32 off;
             void *base;
@@ -22,21 +24,22 @@ s32 *func_002F8A38(s32 *out, void *arg1, void *arg2) {
                 s32 val;
                 s32 *arr;
                 s32 idx;
-                i = ((volatile s32 *)sp)[0];
+                s32 k;
+                k = ((volatile s32 *)sp)[0];
                 arr = *(s32 **)((char *)arg1 + 0xC);
-                idx = i * 4;
-                sp[8] = i;
+                idx = k * 4;
+                sp[8] = k;
                 val = *(s32 *)((char *)arr + idx);
                 *out = val;
                 sp[4] = val;
                 goto done;
             }
-            i = sp[0];
-            count = *(s32 *)((char *)arg1 + 0x30);
-            i = i + 1;
-            sp[0] = i;
-            sp[4] = count;
-        } while (i != count);
+            j = sp[0];
+            c2 = *(s32 *)((char *)arg1 + 0x30);
+            j = j + 1;
+            sp[0] = j;
+            sp[4] = c2;
+        } while (j != c2);
     }
 notfound:
     *out = *(s32 *)((char *)arg1 + 0x58);

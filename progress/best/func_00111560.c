@@ -1,60 +1,67 @@
-inline void *inline_fn(unsigned int arg0)
-{
-  return (void *) arg0;
-}
+extern void D_002AD408(s32);
+extern void *func_0021E290(void);
+extern void *func_00205BF8(s32);
+extern void func_0021E540(void *);
+extern void func_001D4040(void *, void *);
+extern void func_0021E748(s32, void *);
+extern void func_0021E740(void *, s32);
+extern void func_001D4810(void *, const char *);
+extern void func_002062A8(void *, void *);
+extern void func_00205CE0(void *, s32);
+extern const char D_004466A0[];
 
-inline void *inline_fn2(volatile int arg0)
+void func_00111560(s32 arg0)
 {
-  return inline_fn(arg0);
-}
+    u8 buf[0x18];
+    void *s1;
+    void *s0;
+    u32 *p;
+    volatile f32 fa, fb, fc, fd, fe, ff;
 
-void *func_00111560(int arg0)
-{
-  double new_var8;
-  void *new_var10;
-  void *new_var2;
-  void *new_var7;
-  void *new_var;
-  void *new_var4;
-  void *new_var5;
-  double new_var9;
-  void *new_var6;
-  volatile int new_var3;
-  new_var = new_var2;
-  new_var2 = inline_fn(new_var3);
-  new_var9 = (double) arg0;
-  new_var8 = new_var9;
-  new_var10 = inline_fn2(arg0);
-  new_var3 = new_var8;
-  new_var7 = new_var;
-  new_var4 = new_var7;
-  if (arg0)
-  {
-    new_var5 = new_var10;
-    ;
-  }
-  else
-  {
-  }
-  if (new_var5)
-  {
-    new_var5 = new_var4;
-    new_var = new_var5;
-    return new_var5;
-    new_var6 = new_var;
-    new_var7 = new_var6;
-    new_var2 = new_var7;
-    return new_var2;
-  }
-  else
-  {
-    new_var5 = new_var4;
-    new_var = new_var5;
-    return new_var5;
-    new_var6 = new_var;
-    new_var7 = new_var6;
-    new_var2 = new_var7;
-    return new_var2;
-  }
-}
+    D_002AD408(0x7C);
+    s1 = func_0021E290();
+    D_002AD408((s32)s1);
+    s0 = func_00205BF8(0x90);
 
+    {
+        u64 *q = (u64 *)((u8 *)s0 + 0x78);
+        *q &= 0xFFFFFFFDULL;
+        *q &= 0xFFFFFFFEULL;
+    }
+    *(u32 *)((u8 *)s0 + 0x64) = 2;
+    *(u32 *)((u8 *)s0 + 0x88) += 1;
+
+    func_0021E540(s1);
+    func_001D4040(buf, s0);
+    func_0021E748(arg0, buf);
+    func_0021E740(s1, 0);
+    *(u32 *)s1 &= 0xFFFFFFFEu;
+    p = *(u32 **)((u8 *)s1 + 0x50);
+    {
+        u64 *q = (u64 *)((u8 *)p + 0x70);
+        *q &= 0xBFFFFFFFULL;
+    }
+
+    func_001D4810(buf, D_004466A0);
+    func_002062A8(buf, buf);
+    func_00205CE0(s0, 0);
+
+    fa = 300.0f;
+    fb = 240.0f;
+    fc = 0.0f;
+    *(f32 *)((u8 *)s0 + 0x50) = fa;
+    *(f32 *)((u8 *)s0 + 0x54) = fb;
+    *(f32 *)((u8 *)s0 + 0x58) = fc;
+    fd = 1.0f;
+    fe = 0.0f;
+    ff = 0.0f;
+    *(f32 *)((u8 *)s0 + 0x30) = fd;
+    *(f32 *)((u8 *)s0 + 0x34) = fe;
+    *(f32 *)((u8 *)s0 + 0x38) = ff;
+    fd = 0.0f;
+    fe = -1.0f;
+    ff = 0.0f;
+    *(f32 *)((u8 *)s0 + 0x20) = fd;
+    *(f32 *)((u8 *)s0 + 0x24) = fe;
+    *(f32 *)((u8 *)s0 + 0x28) = ff;
+}

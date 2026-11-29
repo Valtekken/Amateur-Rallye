@@ -1,0 +1,11 @@
+typedef struct { char *begin, *end, *cap; } Vec3;
+extern void *func_002B1FC0(int);
+extern void *func_003D2910(int);
+extern void *func_00152D28(int);
+extern void func_002B2028(void *);
+extern void *func_003F93CC(void *, const void *, int);
+extern u32 D_0040E618[];
+void func_001CB098(Vec3*v,char*pos,int*value){char *initial=v->end,*buf,*inend,*out,*newend,*old;int count,bytes,prefix,suffix,sz,t;
+if(initial!=v->cap){if(initial)*(int*)initial=*(int*)(initial-4);inend=v->end;v->end=inend+4;t=*value;func_003F93CC(pos,inend-4,((inend-4-pos)>>2)*4);*(int*)pos=t;return;}
+count=(initial-v->begin)>>2;count=count?count*2:1;bytes=count*4;if(count){buf=func_002B1FC0(bytes);if(!buf)buf=func_003D2910(bytes);}else{buf=0;bytes=0;}
+old=v->begin;prefix=pos-old;out=buf+prefix;func_003F93CC(buf,old,(prefix>>2)*4);{char *r=0;if(out){*(int*)out=*value;r=out;}out=r+4;}suffix=v->end-pos;newend=out+suffix;func_003F93CC(out,pos,(suffix>>2)*4);{char*d=v->begin;sz=(v->cap-d)>>2;if(sz){if(sz*4)func_002B2028(d);else{*(int*)d=D_0040E618[-1];D_0040E618[-1]=(u32)d;}}}v->begin=buf;v->end=newend;v->cap=buf+bytes;}

@@ -1,0 +1,104 @@
+#define I(p,o) (*(s32*)((u8*)(p)+(o)))
+#define P(p,o) (*(void**)((u8*)(p)+(o)))
+#define L(p,o) (*(s16*)((u8*)(p)+(o)))
+extern void **D_00428F24;
+extern s32 D_0043C000;
+extern u8 D_0042A950[];
+extern s32 func_002C2EE0(void);
+extern void func_002C39D8(s32);
+extern void D_002AD530(s32);
+extern void *D_002AD5A8(s32, s32, s32, s32, s32);
+extern void func_003F931C(void *, void *, s32);
+typedef s32 (*VCall)(void *, ...);
+
+void func_00317FD0(void *arg0) {
+    s32 sp0, sp4, sp8, spC, sp10, sp14, sp18, sp1C, sp28, sp2C;
+    s64 sp20;
+    void **p, *vt, *v;
+    s32 i, j, n, m, a, b, c, d, e, f, g, h;
+    s64 q;
+    if (D_00428F24 == NULL) func_002C39D8(func_002C2EE0());
+    p = D_00428F24;
+    if (p == NULL) return;
+    vt = *p;
+    if (((VCall)P(vt,0x5C))((u8*)p + L(vt,0x58)) == 0) return;
+    sp8 = ((VCall)P(vt,0x5C))((u8*)p + L(vt,0x58));
+    sp0 = 0; sp4 = 0;
+    ((VCall)P(vt,0x64))((u8*)p + L(vt,0x60), &sp0, &sp4);
+    n = sp4 >> 4;
+    v = P(arg0,0x14);
+    m = sp0 >> 4;
+    a = n * 5;
+    spC = m;
+    b = m * n;
+    c = a + 1;
+    if ((u32)sp0 > 1U) { i = 1; while ((u32)(1 << i) < (u32)sp0) i++; } else i = 0;
+    j = 1; while ((u32)(1 << j) < 0x100U) j++;
+    sp14 = *(s32*)(D_0042A950 + 0x2950);
+    sp10 = *(s32*)(D_0042A950 + 0x294C);
+    d = (spC * c + 3 + 9 * b) * 4;
+    if ((I(v,8) - I(v,0xC)) < d) {
+        e = I(v,0xC) + d + 0x20;
+        D_0043C000 = I(v,0x10);
+        g = 0;
+        if (e > 1U) { do { g++; } while ((u32)(1 << g) < (u32)e); }
+        f = 1 << g;
+        q = (s64)D_002AD5A8(f * 4, e, I(v,0xC), sp14, b);
+        a = (q + 0x7F) & ~0x7F;
+        if (I(v,0xC) > 0) func_003F931C((void*)a, P(v,0), I(v,0xC)*4);
+        if (P(v,4) != NULL) D_002AD530((s32)P(v,4));
+        P(v,4) = (void*)q;
+        P(v,0) = (void*)a;
+        I(v,8) = f - 0x20;
+        D_0043C000 = 0;
+    }
+    h = I(v,0xC);
+    I(v,0xC) = h + 1;
+    I(P(v,0), h) = 0x10000006;
+    h = I(v,0xC);
+    I(v,0xC) = h + 1;
+    I(P(v,0), h) = 0;
+    h = I(v,0xC);
+    I(v,0xC) = h + 1;
+    I(P(v,0), h) = 0;
+    h = I(v,0xC);
+    I(v,0xC) = h + 1;
+    I(P(v,0), h) = 0x50000006;
+    h = I(v,0xC);
+    I(v,0xC) = h + 1;
+    *(s64*)((u8*)P(v,0)+h*4) = (s64)(0x8005 | (0x8000LL << 21));
+    h = I(v,0xC) + 2;
+    I(v,0xC) = h;
+    *(s64*)((u8*)P(v,0)+h*4) = 0xE;
+    h = I(v,0xC) + 2;
+    I(v,0xC) = h;
+    *(s64*)((u8*)P(v,0)+h*4) = ((s64)*(s32*)(D_0042A950+0x2954) << 26) | ((s64)(sp0 >> 6) << 32);
+    h = I(v,0xC) + 2;
+    I(v,0xC) = h;
+    *(s64*)((u8*)P(v,0)+h*4) = 6;
+    h = I(v,0xC) + 2;
+    I(v,0xC) = h;
+    *(s64*)((u8*)P(v,0)+h*4) = 0x61;
+    h = I(v,0xC) + 2;
+    I(v,0xC) = h;
+    *(s64*)((u8*)P(v,0)+h*4) = 0x14;
+    h = I(v,0xC) + 2;
+    I(v,0xC) = h;
+    *(s64*)((u8*)P(v,0)+h*4) = 0x31001;
+    h = I(v,0xC) + 2;
+    I(v,0xC) = h;
+    *(s64*)((u8*)P(v,0)+h*4) = 0x47;
+    h = I(v,0xC) + 2;
+    I(v,0xC) = h;
+    *(s64*)((u8*)P(v,0)+h*4) = ((s64)(0x800 - ((sp14 + (sp14 >> 31)) >> 1)) << 36) | (0x800 - ((sp10 + (sp10 >> 31)) >> 1));
+    h = I(v,0xC) + 2;
+    I(v,0xC) = h;
+    *(s64*)((u8*)P(v,0)+h*4) = 0x18;
+    h = I(v,0xC) + 2;
+    I(v,0xC) = h;
+    *(s64*)((u8*)P(v,0)+h*4) = ((s64)(sp10 - 1) << 48) | (sp14 - 1);
+    h = I(v,0xC) + 2;
+    I(v,0xC) = h;
+    *(s64*)((u8*)P(v,0)+h*4) = 0x40;
+    I(v,0xC) += 2;
+}

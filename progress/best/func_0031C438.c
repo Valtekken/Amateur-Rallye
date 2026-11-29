@@ -1,0 +1,22 @@
+extern void func_0031AF50(void *, s32);
+extern void func_0031B1F0(void *, void *);
+extern void func_0031E478(void *);
+extern void func_0031E6A8(void *);
+extern void func_0031E8D8(void *, void *, s32);
+extern void *func_00340CD0(void *, s32);
+extern char D_0042D690[];
+extern u16 D_0042DA10;
+extern s32 D_0042DE0C;
+extern s32 D_0042DE10;
+extern s32 D_0042DE14;
+extern s32 D_0042DE18;
+extern s32 D_0042DE60;
+extern char D_0042DE70[];
+extern char D_0042DEC0[];
+extern char D_0042DF70[];
+extern s32 D_0042E060;
+extern char D_0042E070[];
+extern char D_0042E0C0[];
+extern char D_0042E170[];
+extern char D_0042E220[];
+void func_0031C438(void) { }

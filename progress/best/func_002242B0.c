@@ -1,0 +1,55 @@
+extern char D_0044DD18[];
+extern char D_004795B8[];
+extern char D_004795C0[];
+extern char D_004795D0[];
+extern char D_004795E8[];
+extern char D_00479600[];
+extern char D_00479618[];
+extern char D_00479630[];
+extern char D_00479640[];
+extern char D_00479650[];
+extern char D_00479668[];
+extern char D_00479688[];
+
+extern void *D_002AD408(int);
+extern void func_001D4040(void *, const char *);
+extern void func_001DF2B0(void *, int, int);
+extern void func_001E00E8(void *);
+extern s32 func_001E1778(void *, void *, f32);
+
+void *func_002242B0(void *arg1) {
+    char buf[16];
+    s32 local[4];
+    volatile char pad[0xC0];
+    void *p = D_002AD408(0x24);
+    ((s32 *)p)[0] = 0;
+    ((s32 *)p)[1] = 0;
+    ((s32 *)p)[2] = 0;
+    ((s32 *)p)[3] = 0;
+    ((s32 *)p)[4] = (s32)&D_0044DD18;
+    ((s32 *)p)[5] = 0;
+    func_001D4040(buf, D_004795B8);
+    ((s32 *)p)[6] = *(s32 *)buf;
+    func_001E00E8(local);
+    func_001D4040(buf, D_004795C0);
+    func_001DF2B0(p, func_001E1778(local, (char *)arg1 + 0xBC, *(f32 *)((char *)arg1 + 0xBC)), 0);
+    func_001D4040(buf, D_004795D0);
+    func_001DF2B0(p, func_001E1778(local, (char *)arg1 + 0xC0, *(f32 *)((char *)arg1 + 0xC0)), 0);
+    func_001D4040(buf, D_004795E8);
+    func_001DF2B0(p, func_001E1778(local, (char *)arg1 + 0xC4, *(f32 *)((char *)arg1 + 0xC4)), 0);
+    func_001D4040(buf, D_00479600);
+    func_001DF2B0(p, func_001E1778(local, (char *)arg1 + 0xC8, *(f32 *)((char *)arg1 + 0xC8)), 0);
+    func_001D4040(buf, D_00479618);
+    func_001DF2B0(p, func_001E1778(local, (char *)arg1 + 0xD0, *(f32 *)((char *)arg1 + 0xD0)), 0);
+    func_001D4040(buf, D_00479630);
+    func_001DF2B0(p, func_001E1778(local, (char *)arg1 + 0xD4, *(f32 *)((char *)arg1 + 0xD4)), 0);
+    func_001D4040(buf, D_00479640);
+    func_001DF2B0(p, func_001E1778(local, (char *)arg1 + 0xD8, *(f32 *)((char *)arg1 + 0xD8)), 0);
+    func_001D4040(buf, D_00479650);
+    func_001DF2B0(p, func_001E1778(local, (char *)arg1 + 0xDC, *(f32 *)((char *)arg1 + 0xDC)), 0);
+    func_001D4040(buf, D_00479668);
+    func_001DF2B0(p, func_001E1C10(local, (char *)arg1 + 0x120, (char *)arg1 + 0x128), 0);
+    func_001D4040(buf, D_00479688);
+    func_001DF2B0(p, func_001E1C10(local, (char *)arg1 + 0x124, (char *)arg1 + 0x12C), 0);
+    return p;
+}

@@ -1,0 +1,2 @@
+extern void* D_002AD408(u32);extern void func_001D4040(void*,const char*);extern void func_001E2460(void*,void*);extern void func_001E2C78(void*,const char*,s32);extern char D_00472D18[],D_00471D58[],D_0044DD18[];
+void*func_001BB228(char*a){u32 k[8],c[4];volatile u32*p=D_002AD408(0x24),*q;u32 v,n;func_001D4040(k,D_00472D18);v=(u32)D_0044DD18;p[2]=0;p[3]=0;p[1]=0;q=p+5;p[0]=0;p[5]=0;p[4]=v;n=k[0];q[2]=0;q[1]=0;((u32*)p)[8]=n;func_001E2460(c,(void*)p);func_001E2C78(c,D_00471D58,*(s32*)(a+16));return(void*)p;}
