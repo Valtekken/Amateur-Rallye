@@ -1,34 +1,126 @@
-typedef struct S_vec4 {
-    f32 x, y, z, w;
-} S_vec4;
-
-typedef struct S_mat4 {
-    S_vec4 row0;
-    S_vec4 row1;
-    S_vec4 row2;
-    S_vec4 row3;
-} S_mat4;
-
-void func_00152108(S_mat4 *arg0, S_mat4 *arg1, S_mat4 *arg2) {
-    if (arg0 != arg2 && arg1 != arg2) {
-        arg2->row0.x = arg0->row0.x * arg1->row0.x + arg0->row0.y * arg1->row1.x + arg0->row0.z * arg1->row2.x + arg0->row0.w * arg1->row3.x;
-        arg2->row0.y = arg0->row0.x * arg1->row0.y + arg0->row0.y * arg1->row1.y + arg0->row0.z * arg1->row2.y + arg0->row0.w * arg1->row3.y;
-        arg2->row0.z = arg0->row0.x * arg1->row0.z + arg0->row0.y * arg1->row1.z + arg0->row0.z * arg1->row2.z + arg0->row0.w * arg1->row3.z;
-        arg2->row0.w = arg0->row0.x * arg1->row0.w + arg0->row0.y * arg1->row1.w + arg0->row0.z * arg1->row2.w + arg0->row0.w * arg1->row3.w;
-
-        arg2->row1.x = arg0->row1.x * arg1->row0.x + arg0->row1.y * arg1->row1.x + arg0->row1.z * arg1->row2.x + arg0->row1.w * arg1->row3.x;
-        arg2->row1.y = arg0->row1.x * arg1->row0.y + arg0->row1.y * arg1->row1.y + arg0->row1.z * arg1->row2.y + arg0->row1.w * arg1->row3.y;
-        arg2->row1.z = arg0->row1.x * arg1->row0.z + arg0->row1.y * arg1->row1.z + arg0->row1.z * arg1->row2.z + arg0->row1.w * arg1->row3.z;
-        arg2->row1.w = arg0->row1.x * arg1->row0.w + arg0->row1.y * arg1->row1.w + arg0->row1.z * arg1->row2.w + arg0->row1.w * arg1->row3.w;
-
-        arg2->row2.x = arg0->row2.x * arg1->row0.x + arg0->row2.y * arg1->row1.x + arg0->row2.z * arg1->row2.x + arg0->row2.w * arg1->row3.x;
-        arg2->row2.y = arg0->row2.x * arg1->row0.y + arg0->row2.y * arg1->row1.y + arg0->row2.z * arg1->row2.y + arg0->row2.w * arg1->row3.y;
-        arg2->row2.z = arg0->row2.x * arg1->row0.z + arg0->row2.y * arg1->row1.z + arg0->row2.z * arg1->row2.z + arg0->row2.w * arg1->row3.z;
-        arg2->row2.w = arg0->row2.x * arg1->row0.w + arg0->row2.y * arg1->row1.w + arg0->row2.z * arg1->row2.w + arg0->row2.w * arg1->row3.w;
-
-        arg2->row3.x = arg0->row3.x * arg1->row0.x + arg0->row3.y * arg1->row1.x + arg0->row3.z * arg1->row2.x + arg0->row3.w * arg1->row3.x;
-        arg2->row3.y = arg0->row3.x * arg1->row0.y + arg0->row3.y * arg1->row1.y + arg0->row3.z * arg1->row2.y + arg0->row3.w * arg1->row3.y;
-        arg2->row3.z = arg0->row3.x * arg1->row0.z + arg0->row3.y * arg1->row1.z + arg0->row3.z * arg1->row2.z + arg0->row3.w * arg1->row3.z;
-        arg2->row3.w = arg0->row3.x * arg1->row0.w + arg0->row3.y * arg1->row1.w + arg0->row3.z * arg1->row2.w + arg0->row3.w * arg1->row3.w;
+void func_00152108(float *a, float *b, float *c)
+{
+  float *new_var2;
+  int new_var;
+  if ((a != c) && (b != c))
+  {
+    c[0] = (((a[0] * b[0]) + (a[1] * b[4])) + (a[2] * b[8])) + (a[3] * b[12]);
+    new_var = 6;
+    c[1] = (((a[0] * b[1]) + (a[1] * b[5])) + (a[2] * b[9])) + (a[3] * b[13]);
+    c[2] = (((a[0] * b[2]) + (a[1] * b[6])) + (a[2] * b[10])) + (a[3] * b[14]);
+    c[3] = (((a[0] * b[3]) + (a[1] * b[7])) + (a[2] * b[11])) + (a[3] * b[15]);
+    c[4] = (((a[4] * b[0]) + (a[5] * b[4])) + (a[6] * b[8])) + (a[7] * b[12]);
+    c[5] = (((a[4] * b[1]) + (a[5] * b[5])) + (a[new_var] * b[9])) + (a[7] * b[13]);
+    c[6] = (((a[4] * b[2]) + (a[5] * b[6])) + (a[6] * b[10])) + (a[7] * b[14]);
+    new_var2 = b;
+    c[7] = (((a[4] * b[3]) + (a[5] * new_var2[7])) + (a[6] * new_var2[11])) + (a[7] * new_var2[15]);
+    c[8] = (((a[8] * b[0]) + (a[9] * new_var2[4])) + (a[10] * b[8])) + (a[11] * new_var2[12]);
+    c[9] = (((a[8] * b[1]) + (a[9] * b[5])) + (a[10] * b[9])) + (a[11] * new_var2[13]);
+    c[10] = (((a[8] * b[2]) + (a[9] * new_var2[6])) + (a[10] * b[10])) + (a[11] * b[14]);
+    c[11] = (((a[8] * b[3]) + (a[9] * b[7])) + (a[10] * new_var2[11])) + (a[11] * b[15]);
+    c[12] = (((a[12] * b[0]) + (a[13] * b[4])) + (a[14] * b[8])) + (a[15] * b[12]);
+    c[13] = (((a[12] * new_var2[1]) + (a[13] * b[5])) + (a[14] * b[9])) + (a[15] * b[13]);
+    c[14] = (((a[12] * b[2]) + (a[13] * new_var2[6])) + (a[14] * b[10])) + (a[15] * b[14]);
+    c[15] = (((a[12] * new_var2[3]) + (a[13] * new_var2[7])) + (a[14] * b[11])) + (a[15] * b[15]);
+  }
+  else
+  {
+    float tmp[16];
+    float *s1;
+    float *d1;
+    float *s2;
+    float *d2;
+    float *s3;
+    float *d3;
+    float f0;
+    float f1;
+    float f2;
+    float f3;
+    float f4;
+    float f5;
+    if (&a[0])
+    {
+      func_00152108(a, b, tmp);
+      f0 = tmp[4];
+      s1 = tmp + 4;
+      d1 = c + 4;
+      f5 = tmp[0];
+      f4 = tmp[1];
+      s2 = tmp + 8;
+      d2 = c + 8;
+      f3 = tmp[2];
+      f2 = tmp[3];
+      s3 = tmp + 12;
+      d3 = c + 12;
+      f1 = s1[1];
+      c[0] = f5;
+      c[1] = f4;
+      c[2] = f3;
+      c[3] = f2;
+      c[4] = f0;
+      d1[1] = f1;
+      f0 = s1[2];
+      d1[2] = f0;
+      f1 = s1[3];
+      d1[3] = f1;
+      f0 = tmp[8];
+      f1 = s2[1];
+      c[8] = f0;
+      d2[1] = f1;
+      f0 = s2[2];
+      d2[2] = f0;
+      f1 = s2[3];
+      d2[3] = f1;
+      f0 = tmp[12];
+      f1 = s3[1];
+      c[12] = f0;
+      d3[1] = f1;
+      f0 = s3[2];
+      d3[2] = f0;
+      f1 = s3[3];
+      d3[3] = f1;
     }
+    else
+    {
+      func_00152108(a, b, tmp);
+      f0 = tmp[4];
+      s1 = tmp + 4;
+      d1 = c + 4;
+      f5 = tmp[0];
+      f4 = tmp[1];
+      s2 = tmp + 8;
+      d2 = c + 8;
+      f3 = tmp[2];
+      f2 = tmp[3];
+      s3 = tmp + 12;
+      d3 = c + 12;
+      f1 = s1[1];
+      c[0] = f5;
+      c[1] = f4;
+      c[2] = f3;
+      c[3] = f2;
+      c[4] = f0;
+      d1[1] = f1;
+      f0 = s1[2];
+      d1[2] = f0;
+      f1 = s1[3];
+      d1[3] = f1;
+      f0 = tmp[8];
+      f1 = s2[1];
+      c[8] = f0;
+      d2[1] = f1;
+      f0 = s2[2];
+      d2[2] = f0;
+      f1 = s2[3];
+      d2[3] = f1;
+      f0 = tmp[12];
+      f1 = s3[1];
+      c[12] = f0;
+      d3[1] = f1;
+      f0 = s3[2];
+      d3[2] = f0;
+      f1 = s3[3];
+      d3[3] = f1;
+    }
+  }
 }

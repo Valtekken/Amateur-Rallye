@@ -1,76 +1,77 @@
-#include "context.h"
+typedef struct {
+    char p0[0x10];
+    s16 off10;
+    s16 p12;
+    void (*fn14)(void *, void *);
+    char p18[0x10];
+    s16 off28;
+    s16 p2A;
+    s32 (*fn2C)(void *, s32, s32);
+    char p30[0x10];
+    s16 off40;
+    s16 p42;
+    s32 (*fn44)(void *);
+} VT;
 
-void *func_0017E620(void);
-void func_002060F8(void *);
-void func_002062A8(void *, void *);
-void func_002063A0(void *, void *);
-s32 func_00206588(void *);
-void func_002068C0(s32, void *, s32 *, s32 *);
-void func_003FA310(void *, const char *, s32);
-
+extern void *func_0017E620(void);
+extern void func_002060F8(void *);
+extern void func_002062A8(void *, void *);
+extern void func_002063A0(void *, void *);
+extern s32 func_00206588(void *);
+extern void func_002068C0(s32, void *, s32 *, s32 *);
+extern void func_003FA310(void *, const char *, s32);
 extern const char D_00444CC0[];
 extern f32 D_00425E78[];
 
-typedef struct {
-    void *unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} Unk1;
-
-typedef struct {
-    void *unk0[16];
-} Unk2;
+static inline s32 poll(void) {
+    void *p = func_0017E620();
+    VT *v = *(VT **)p;
+    return v->fn44((u8 *)p + v->off40);
+}
 
 void func_0014E028(void *arg0, s32 arg1) {
     f32 sp[3];
-    void *sp10;
-    s32 sp20;
-    s32 sp24;
-    void **temp19;
-    Unk1 *temp2;
-    void *temp2_2;
-    Unk2 *temp3;
-    void *temp17;
-    void *temp18;
-    s32 t;
-    
-    temp19 = *(void ***)((u8 *)arg0 + 0x14);
-    temp19 = *(void ***)((u8 *)temp19 + 0x4C);
-    
+    char sp10[16];
+    s32 sp20, sp24;
+    void *obj;
+    VT *vt;
+    s32 rem, mode;
+
     sp[0] = D_00425E78[0];
     sp[1] = D_00425E78[1];
     sp[2] = D_00425E78[2];
-    
-    func_002060F8(temp19);
-    func_002063A0(temp19, sp);
-    func_002062A8(temp19, (u8 *)arg0 + 0x18);
-    func_003FA310(&sp10, D_00444CC0, arg1);
-    func_002068C0(func_00206588(temp19), &sp10, &sp20, &sp24);
-    
-    temp2 = *temp19;
-    ((void (*)(void *, void *))*(void **)((u8 *)temp2 + 0x14))((u8 *)temp19 + *(s16 *)((u8 *)temp2 + 0x10), &sp10);
-    
-    temp2_2 = func_0017E620();
-    temp3 = *(Unk2 **)temp2_2;
-    t = ((s32 (*)(void *, void *))temp3->unk0[0x10])((u8 *)temp2_2 + *(s16 *)((u8 *)temp3 + 0x40), (u8 *)temp2_2 + *(s16 *)((u8 *)temp3 + 0x40));
-    
-    if (t == 3 || t == 4 || t == 5) {
-        sp[1] = sp[1] + 23.0f;
-        sp[0] = sp[0] + ((f32)sp20 + 5.0f);
+    obj = *(void **)((u8 *)arg0 + 0x14);
+    obj = *(void **)((u8 *)obj + 0x4C);
+
+    func_002060F8(obj);
+    func_002063A0(obj, sp);
+    func_002062A8(obj, (u8 *)arg0 + 0x18);
+    func_003FA310(sp10, D_00444CC0, arg1);
+    func_002068C0(func_00206588(obj), sp10, &sp20, &sp24);
+
+    vt = *(VT **)obj;
+    vt->fn14((u8 *)obj + vt->off10, sp10);
+
+    if (poll() == 3 || poll() == 4 || poll() == 5) {
+        sp[1] += 23.0f;
+        sp[0] += (f32)sp20 + 5.0f;
     } else {
-        sp[1] = sp[1] + 3.0f;
-        sp[0] = sp[0] + ((f32)sp20 - 5.0f);
+        sp[1] += 3.0f;
+        sp[0] += (f32)sp20 + -5.0f;
     }
-    
-    func_002063A0(temp19, sp);
-    func_002062A8(temp19, (u8 *)arg0 + 0x1C);
-    
-    temp17 = *temp19;
-    temp18 = (u8 *)temp19 + *(s16 *)((u8 *)temp17 + 0x10);
-    temp2_2 = func_0017E620();
-    temp3 = *(Unk2 **)temp2_2;
-    ((void (*)(void *, s32, s32))temp3->unk0[0xB])((u8 *)temp2_2 + *(s16 *)((u8 *)temp3 + 0x28), 0xB, (arg1 == 0) ? 0x1D : ((arg1 % 10) + 0x13));
+
+    func_002063A0(obj, sp);
+    func_002062A8(obj, (u8 *)arg0 + 0x1C);
+
+    rem = arg1 % 10;
+    vt = *(VT **)obj;
+    mode = (arg1 == 0) ? 0x1D : rem + 0x13;
+    {
+        void *p = func_0017E620();
+        VT *pv = *(VT **)p;
+        s32 q = pv->fn2C((u8 *)p + pv->off28, 0xB, mode);
+        s16 off = vt->off10;
+        void (*fn)(void *, s32) = (void (*)(void *, s32))*(void **)((u8 *)vt + 0x14);
+        fn((u8 *)obj + off, q);
+    }
 }

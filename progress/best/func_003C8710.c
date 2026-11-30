@@ -1,29 +1,21 @@
 void func_003C8710(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u64 t = *(u64 *)((u8 *)arg0 + 0x30);
-    s64 v1 = (s64)(s32)((t >> 16) & 0x7FF);
-    s64 v2 = (s64)(s32)((t >> 48) & 0x7FF);
-    s64 a1 = (s64)(s16)arg1;
-    s64 a2 = (s64)(s16)arg2;
-    s64 x = a2 - (s64)((u64)(v2 + 1) >> 1);
-    s64 y = a1 - (s64)((u64)(v1 + 1) >> 1);
-    u64 res = (u64)(y << 4) | (((u64)((x << 4) + ((s16)arg3 ? 8 : 0))) << 32);
-    *(u64 *)((u8 *)arg0 + 0x20) = res;
-}
-
-void *func_003C7880(void);
-s64 func_00403370(void);
-s64 func_00403400(void);
-
-s64 func_003C7B00(void) {
-    void *p = func_003C7880();
-    if (!*(s32 *)((u8 *)p + 8)) {
-        func_00403370();
-        if (*(s16 *)p == 1)
-            return (s64)(s32)(((u64)*(u64 *)0x12001000 >> 13) & 1);
+    s32 a1 = (s16)arg1;
+    s32 a2 = (s16)arg2;
+    s32 v1 = (s32)((t >> 16) & 0x7FFu);
+    s32 v2 = (s32)((t >> 48) & 0x7FFu);
+    u64 half2 = ((u64)(v2 + 1)) >> 1;
+    s64 x = (s64)a2 - (s64)half2;
+    u64 half1 = ((u64)(v1 + 1)) >> 1;
+    s64 y = (s64)a1 - (s64)half1;
+    s64 xsh = x << 4;
+    s64 ysh = y << 4;
+    u64 xpart;
+    if ((s16)arg3 != 0) {
+        xpart = (u64)(xsh + 8) << 32;
     } else {
-        s64 result = func_00403400();
-        if (*(s16 *)p == 1)
-            return (s64)(s32)((result >> 13) & 1);
+        xpart = (u64)x << 36;
     }
-    return 1;
+    u64 res = (u64)ysh | xpart;
+    *(u64 *)((u8 *)arg0 + 0x20) = res;
 }

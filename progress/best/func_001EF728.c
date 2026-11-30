@@ -1,81 +1,67 @@
-typedef struct 
-{
-  s32 unk0;
-  s32 unk4;
-  s32 unk8;
-} Obj;
-typedef u32 u32;
-extern u32 D_0040E618[];
+typedef struct Inner {
+    char *begin;
+    char *end;
+    char *cap;
+} Inner;
+
+typedef struct Outer {
+    Inner **begin;
+    Inner **end;
+    Inner **cap;
+} Outer;
+
 extern void D_002AD390(void *);
-extern void func_002B2028(u32, u32, s32);
-inline Obj *inline_fn(void *arg0)
-{
-  return (Obj *) arg0;
-}
+extern void func_002B2028(void *, int);
+extern u32 D_0040E618[];
 
-void func_001EF728(void *arg0, volatile unsigned int arg1)
+void func_001EF728(Outer *arg0, int arg1)
 {
-  volatile unsigned int new_var4;
-  volatile unsigned int new_var6;
-  Obj *obj = inline_fn(arg0);
-  Obj *new_var7;
-  int new_var8;
-  Obj *new_var5[2];
-  int new_var;
-  char new_var2;
-  Obj *(*new_var10)[2];
-  unsigned short new_var11;
-  Obj *new_var9;
-  if (new_var4)
-  {
-    ;
-  }
-  else
-  {
-    ;
-  }
-  new_var10 = &new_var5;
-  if (arg1 || new_var5)
-  {
-    new_var11 = new_var8;
-    new_var9 = (new_var7 = (*new_var10)[new_var11]);
-    new_var4 = new_var4;
-    if (1)
-    {
-      ;
-    }
-    if (new_var4)
-    {
-      new_var5[0] = obj;
-      new_var = 1;
-      new_var4 = arg1;
-      obj = new_var5[new_var11];
-      new_var5[new_var] = new_var9;
-      new_var2 = new_var;
-      (void) (*new_var10)[new_var2];
-    }
-    else
-    {
-      new_var5[0] = obj;
-      new_var = 1;
-      new_var4 = arg1;
-      obj = new_var5[new_var11];
-      new_var5[new_var] = (new_var7 = new_var5[new_var11]);
-      new_var2 = new_var;
-      (void) new_var5[new_var2];
-    }
-  }
-  else
-  {
-    new_var4 = new_var4;
-    new_var5[0] = obj;
-    new_var2 = arg1;
-    new_var = 1;
-    new_var4 = new_var2;
-    obj = (*new_var10)[new_var8];
-    new_var5[new_var] = new_var5[0];
-    new_var2 = new_var;
-    (void) new_var5[new_var2];
-  }
-}
+    Inner **p;
+    Inner **end;
 
+    end = arg0->end;
+    for (p = arg0->begin; p != end; p++) {
+        Inner *obj = *p;
+        if (obj != 0) {
+            char *q = obj->begin;
+            char *qend = obj->end;
+            char *qcap = obj->cap;
+            while ((unsigned int)q < (unsigned int)qend) {
+                q += 0xC;
+            }
+            {
+                int count = (int)((qcap - obj->begin) * 0xAAAAAAAB) >> 2;
+                if (count != 0) {
+                    int sz = count * 0xC;
+                    if (sz != 0) {
+                        func_002B2028(obj->begin, sz);
+                    } else {
+                        u32 *fb = (u32 *)D_0040E618[-1];
+                        ((u32 *)obj->begin)[0] = (u32)fb;
+                        D_0040E618[-1] = (u32)obj->begin;
+                    }
+                }
+            }
+            D_002AD390(obj);
+        }
+    }
+
+    {
+        int sz = (int)((char *)arg0->cap - (char *)arg0->begin);
+        int count = sz >> 2;
+        if (count != 0) {
+            int bsz = count * 4;
+            if (bsz != 0) {
+                func_002B2028(arg0->begin, bsz);
+            } else {
+                u32 *fb = (u32 *)D_0040E618[-1];
+                ((u32 *)arg0->begin)[0] = (u32)fb;
+                D_0040E618[-1] = (u32)arg0->begin;
+            }
+        }
+    }
+
+    if (arg1 & 1) {
+        D_002AD390(arg0);
+    }
+}

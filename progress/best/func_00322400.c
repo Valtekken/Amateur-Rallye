@@ -1,65 +1,39 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef signed long long s64;
-typedef unsigned long long u64;
-
-typedef struct {
-    u8 pad[0x2C];
-    u8 unk2C;
-    u8 unk2D;
-    u8 unk2E;
-    u8 unk2F;
-} BufElem;
-
 typedef struct {
     u8 pad[0x18];
-    BufElem **buf_ptr;
-} Arg1;
+    u8 **buf_ptr;
+} A1;
 
 typedef struct {
     u8 pad[0x74];
     u64 *data_ptr;
     s32 data_end;
-} Arg2;
+} A2;
 
-void func_00322400(void *unused, Arg1 *arg1, Arg2 *arg2) {
+void func_00322400(void *unused, A1 *arg1, A2 *arg2) {
+    s32 count, i, high, low, sum, base, k;
+    u64 val;
+    u8 *p;
     if (!arg2) return;
-    
-    s32 count = (arg2->data_end - (s32)arg2->data_ptr) >> 3;
+    count = (arg2->data_end - (s32)arg2->data_ptr) >> 3;
+    if (count == 0) return;
     if (count <= 0) return;
-    
-    const u64 MASK = 0x0FFF00FFFFFFFFFFULL;
-    const u64 OR_VAL = 0x4000000000000000ULL;
-    const u32 HIGH_MASK = 0x7FFFF;
-    const s32 MULT = 0x30;
-    
-    BufElem **buf_ptr = arg1->buf_ptr;
-    
-    for (s32 i = 0; i < count; i++) {
-        u64 val = arg2->data_ptr[i];
-        val = (val & MASK) | OR_VAL;
-        
-        s32 high = (s32)((val >> 16) & HIGH_MASK);
-        s32 low = (s32)(val & 0xFFFF);
-        s32 sum = high + low;
-        
-        if (high < sum) {
-            s32 base = high * MULT;
-            s32 inner_count = sum - high;
-            
-            do {
-                inner_count--;
-                BufElem *elem = (BufElem *)((u8 *)*buf_ptr + base);
-                elem->unk2C = 0x72;
-                base += MULT;
-                elem->unk2F = 0xFE;
-                elem->unk2D = 0x72;
-                elem->unk2E = 0x72;
-            } while (inner_count != 0);
-        }
+    for (i = 0; i < count; i++) {
+        val = arg2->data_ptr[i];
+        val = (val & 0xFFF0000FFFFFFFFFULL) | (0x8000ULL << 31);
+        high = (s32)((val >> 16) & 0x7FFFF);
+        low = (s32)(val & 0xFFFF);
+        sum = high + low;
+        if (high >= sum) continue;
+        base = high * 0x30;
+        k = sum - high;
+        do {
+            k--;
+            p = (u8 *)*arg1->buf_ptr + base + 0x2C;
+            p[0] = 0x72;
+            base += 0x30;
+            p[3] = 0xFE;
+            p[1] = 0x72;
+            p[2] = 0x72;
+        } while (k != 0);
     }
 }

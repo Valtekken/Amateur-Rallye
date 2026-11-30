@@ -1,69 +1,160 @@
 extern void D_002AD390(void *);
 extern void func_002B2028(void *);
 extern u32 D_0040E618[];
-extern u32 D_00472EE0;
-extern u32 D_004737B0;
+extern char D_00472EE0[];
+extern char D_004737B0[];
+typedef struct VInfo
+{
+  char pad0[8];
+  s16 off8;
+  char padA[2];
+  void (*fnC)(void *, s32);
+} VInfo;
+typedef struct S
+{
+  char *vptr;
+  char *begin4;
+  char *end8;
+  char *endC;
+  char *begin10;
+  char *end14;
+  char *end18;
+  char *begin1C;
+  char *end20;
+  char *end24;
+  char pad28[8];
+  char *unk30;
+} S;
+void func_001BB5A0(S *this, s32 arg1)
+{
+  s32 count;
+  s32 i;
+  char *obj;
+  VInfo *vi;
+  char *p;
+  char **new_var;
+  s32 n;
+  s32 sz;
+  char *cur;
+  char *end;
+  s32 flag;
+  S *vec10;
+  S *vec4;
+  this->vptr = D_00472EE0;
+  count = ((s32) (this->end8 - this->begin4)) >> 2;
+  i = 0;
+  if (count > 0)
+  {
+    do
+    {
+      new_var = (char **) (this->begin4 + (i * 4));
+      obj = *new_var;
+      if (obj != NULL)
+      {
+        vi = *((VInfo **) (obj + 0xDC));
+        vi->fnC(obj + vi->off8, 3);
+      }
+      i++;
+    }
+    while (i < count);
+  }
+  obj = this->unk30;
+  if (obj != NULL)
+  {
+    vi = *((VInfo **) (obj + 0xDC));
+    vi->fnC(obj + vi->off8, 3);
+  }
+  {
+    char *end24 = this->end24;
+    p = this->begin1C;
+    n = ((s32) (end24 - p)) >> 2;
+    if (n != 0)
+    {
+      sz = n << 2;
+      if (sz != 0)
+      {
+        vec10 = (S *) (((char *) this) + 0x10);
+        func_002B2028(p);
+        cur = vec10->vptr;
+        goto after_vec1C;
+      }
+      else
+      {
+        *((u32 *) p) = D_0040E618[-1];
+        D_0040E618[-1] = (u32) p;
+      }
+    }
+  }
+  vec10 = (S *) (((char *) this) + 0x10);
+  cur = vec10->vptr;
+  after_vec1C:
+  end = vec10->begin4;
 
-typedef struct { void *b; void *e; void *c; } Vec;
-typedef struct { Vec outer; Vec inner; } S;
-
-void func_001BB5A0(S *obj, s32 arg1) {
-    volatile u64 pad16[4];
-    u32 ib, oe, cur, ob;
-    s32 n, m, sz, sz2, sz3, cnt;
-    s32 flag;
-
-    obj->inner.b = (void *)D_00472EE0;
-
-    ib = (u32)obj->inner.b;
-    n = (s32)((u32)obj->inner.c - ib) >> 2;
-    if (n != 0) {
-        sz = n << 2;
-        if (sz != 0) {
-            flag = arg1 & 1;
-            func_002B2028((void *)ib);
-            goto block_4;
+  flag = arg1 & 1;
+  vec4 = (S *) (((char *) this) + 4);
+  if (((u32) cur) < ((u32) end))
+  {
+    do
+    {
+      char *elem = *((char **) cur);
+      char *ref = elem - 0x10;
+      s32 rc = (*((s32 *) (ref + 8))) - 1;
+      *((s32 *) (ref + 8)) = rc;
+      if (rc == 0)
+      {
+        if (((*((s32 *) (ref + 4))) + 0x10) == 0)
+        {
+          *((u32 *) (elem - 0x10)) = D_0040E618[-1];
+          D_0040E618[-1] = (u32) ref;
         }
-        *(u32 *)ib = D_0040E618[-1];
-        D_0040E618[-1] = ib;
-        goto block_4;
-    }
-block_4:
-    flag = arg1 & 1;
-    oe = (u32)obj->outer.e;
-    cur = (u32)obj->outer.b;
-    if (cur < oe) {
-        do {
-            Vec *vc = (Vec *)cur;
-            u32 ec = (u32)vc->c;
-            u32 eb = (u32)vc->b;
-            m = (s32)(ec - eb) >> 2;
-            if (m != 0) {
-                sz2 = m << 2;
-                if (sz2 != 0) {
-                    func_002B2028((void *)eb);
-                    goto block_13;
-                }
-                *(u32 *)eb = D_0040E618[-1];
-                D_0040E618[-1] = eb;
-            }
-block_13:
-            cur = (u32)((char *)cur + 12);
-        } while (cur < oe);
-    }
-    u32 oc = (u32)obj->outer.c;
-    ob = (u32)obj->outer.b;
-    cnt = (s32)((oc - ob) * 0xAAAAAAABu) >> 2;
-    if (cnt != 0) {
-        sz3 = cnt * 12;
-        if (sz3 != 0) {
-            func_002B2028((void *)ob);
-        } else {
-            *(u32 *)ob = D_0040E618[-1];
-            D_0040E618[-1] = ob;
+        else
+        {
+          cur += 4;
+          func_002B2028(ref);
+          goto next_check;
         }
+      }
+      cur += 4;
+      next_check:
+      ;
+
     }
-    obj->inner.b = (void *)D_004737B0;
-    if (flag != 0)
-        D_002AD390(obj);
+    while (((u32) cur) < ((u32) end));
+  }
+  p = vec10->vptr;
+  n = ((s32) (vec10->end8 - p)) >> 2;
+  if (n != 0)
+  {
+    sz = n << 2;
+    if (sz != 0)
+    {
+      func_002B2028(p);
+    }
+    else
+    {
+      *((u32 *) p) = D_0040E618[-1];
+      D_0040E618[-1] = (u32) p;
+    }
+  }
+  p = this->begin4;
+  n = ((s32) (((char *) vec4->end8) - p)) >> 2;
+  if (n != 0)
+  {
+    sz = n << 2;
+    if (sz != 0)
+    {
+      func_002B2028(p);
+    }
+    else
+    {
+      *((u32 *) p) = D_0040E618[-1];
+      D_0040E618[-1] = (u32) p;
+      ;
+    }
+  }
+  this->vptr = D_004737B0;
+  if (flag != 0)
+  {
+    D_002AD390(this);
+  }
 }

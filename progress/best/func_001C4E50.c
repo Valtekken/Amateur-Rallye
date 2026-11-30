@@ -1,115 +1,60 @@
-typedef struct S_vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} S_vec3;
+typedef struct { f32 x, y, z, w; } V4;
+extern float sqrtf(float) __attribute__((alias("func_003F3E80")));
+extern float fabsf(float);
 
-typedef struct S_vec4 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} S_vec4;
-
-typedef struct S_vec4_extended {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-} S_vec4_extended;
-
-typedef struct S_func_001C4E50_arg0 {
-    S_vec4 v0;
-    S_vec4 v1;
-    S_vec4 v2;
-    S_vec4 v3;
-} S_func_001C4E50_arg0;
-
-extern void *func_003F3E80(s32 a0, void *a1, void *a2);
-
-void func_001C4E50(S_func_001C4E50_arg0 *arg0) {
-    S_vec4_extended *v0 = (S_vec4_extended *)&arg0->v0;
-    S_vec4_extended *v1 = (S_vec4_extended *)&arg0->v1;
-    S_vec4_extended *v2 = (S_vec4_extended *)&arg0->v2;
-    S_vec4_extended *v3 = (S_vec4_extended *)&arg0->v3;
-    S_vec4 *v4 = (S_vec4 *)(arg0 + 0x40);
-
-    f32 f0 = v0->x;
-    f32 f1 = v0->y;
-    f32 f2 = v0->z;
-    f32 f3 = v0->w;
-
-    f32 f0_sq = f0 * f0;
-    f32 f1_sq = f1 * f1;
-    f32 f5 = f0_sq + f1_sq + f2 * f2;
-
-    f32 f12 = f5 + f3 * f3;
-
-    if (f12 <= 1.1920929e-7f) {
-        v1->x = 0.0f;
-        v1->y = 0.0f;
-        v1->z = 0.0f;
-        v1->w = 0.0f;
+static inline void norm(f32 *v) {
+    f32 len2 = v[0]*v[0] + v[1]*v[1] + v[2]*v[2];
+    if (len2 <= 1.1920929e-7f) {
+        v[0] = 0.0f; v[1] = 0.0f; v[2] = 0.0f;
     } else {
-        f32 inv_len = 1.0f / sqrtf(f12);
-        v1->x = f0 * inv_len;
-        v1->y = f1 * inv_len;
-        v1->z = f2 * inv_len;
-        v1->w = f3 * inv_len;
+        f32 inv = 1.0f / __builtin_sqrtf(len2);
+        v[2] *= inv; v[0] *= inv; v[1] *= inv;
     }
+}
 
-    f32 f0_v1 = v1->x;
-    f32 f1_v1 = v1->y;
-    f32 f2_v1 = v1->z;
-    f32 f3_v1 = v1->w;
+s32 func_001C4E50(V4 *a) {
+    f32 v[20];
+    f32 a01, a12, a20, sum, t, e2;
+    s32 i, j, k, n, ret;
+    f32 *p, *q, *r;
+    f32 nx, ny, nz, dot;
 
-    f32 f0_sq_v1 = f0_v1 * f0_v1;
-    f32 f1_sq_v1 = f1_v1 * f1_v1;
-    f32 f5_v1 = f0_sq_v1 + f1_sq_v1 + f2_v1 * f2_v1;
-
-    f32 f12_v1 = f5_v1 + f3_v1 * f3_v1;
-
-    if (f12_v1 <= 1.1920929e-7f) {
-        v2->x = 0.0f;
-        v2->y = 0.0f;
-        v2->z = 0.0f;
-        v2->w = 0.0f;
-    } else {
-        f32 inv_len_v1 = 1.0f / sqrtf(f12_v1);
-        v2->x = f0_v1 * inv_len_v1;
-        v2->y = f1_v1 * inv_len_v1;
-        v2->z = f2_v1 * inv_len_v1;
-        v2->w = f3_v1 * inv_len_v1;
+    for (n = 0; n < 16; n++) v[n+4] = ((f32*)a)[n];
+    norm(&v[4]); norm(&v[8]); norm(&v[12]);
+    a01 = v[4]*v[8] + v[5]*v[9] + v[6]*v[10];
+    a12 = v[8]*v[12] + v[9]*v[13] + v[10]*v[14];
+    a20 = v[12]*v[4] + v[13]*v[5] + v[14]*v[6];
+    a01 = fabsf(a01); a12 = fabsf(a12); a20 = fabsf(a20);
+    sum = a01 + a12 + a20;
+    ret = 1;
+    if (!(sum <= 1.1920929e-7f)) {
+        e2 = 1.1920929e-6f;
+        t = sum / 3.0f - 1.0f;
+        if (!(-e2 <= t && t <= e2)) {
+            if (a01 <= a12 && a01 <= a20) { i=0; j=1; k=2; }
+            else if (a12 <= a01) {
+                i = 1;
+                if (a12 <= a20) { j=2; k=0; }
+                else { i=2; j=0; k=1; }
+            } else { i=2; j=0; k=1; }
+            p=&v[4+i*4]; q=&v[4+j*4]; r=&v[4+k*4];
+            nx = p[1]*q[2] - p[2]*q[1];
+            ny = p[2]*q[0] - p[0]*q[2];
+            nz = p[0]*q[1] - p[1]*q[0];
+            r[0] = nx; r[1] = ny; r[2] = nz;
+            norm(r);
+            dot = r[0]*a[k].x + r[1]*a[k].y + r[2]*a[k].z;
+            if (dot < 0.0f) { r[0] = -r[0]; r[1] = -r[1]; r[2] = -r[2]; }
+            nx = q[1]*r[2] - q[2]*r[1];
+            ny = q[2]*r[0] - q[0]*r[2];
+            nz = q[0]*r[1] - q[1]*r[0];
+            p[0] = nx; p[1] = ny; p[2] = nz;
+            dot = p[0]*a[i].x + p[1]*a[i].y + p[2]*a[i].z;
+            if (dot < 0.0f) { p[0] = -p[0]; p[1] = -p[1]; p[2] = -p[2]; }
+            a[i].x = p[0]; a[i].y = p[1]; a[i].z = p[2];
+            a[j].x = q[0]; a[j].y = q[1]; a[j].z = q[2];
+            a[k].x = r[0]; a[k].y = r[1]; a[k].z = r[2];
+        }
     }
-
-    f32 f0_v2 = v2->x;
-    f32 f1_v2 = v2->y;
-    f32 f2_v2 = v2->z;
-    f32 f3_v2 = v2->w;
-
-    f32 f0_sq_v2 = f0_v2 * f0_v2;
-    f32 f1_sq_v2 = f1_v2 * f1_v2;
-    f32 f5_v2 = f0_sq_v2 + f1_sq_v2 + f2_v2 * f2_v2;
-
-    f32 f12_v2 = f5_v2 + f3_v2 * f3_v2;
-
-    if (f12_v2 <= 1.1920929e-7f) {
-        v3->x = 0.0f;
-        v3->y = 0.0f;
-        v3->z = 0.0f;
-        v3->w = 0.0f;
-    } else {
-        f32 inv_len_v2 = 1.0f / sqrtf(f12_v2);
-        v3->x = f0_v2 * inv_len_v2;
-        v3->y = f1_v2 * inv_len_v2;
-        v3->z = f2_v2 * inv_len_v2;
-        v3->w = f3_v2 * inv_len_v2;
-    }
-
-    // Cross product parts (simplified)
-    // ... logic for cross product and normalization ...
+    return ret;
 }

@@ -4,26 +4,22 @@ extern void *func_002D04D0(void);
 extern s32 func_0030C930(s32, s32, s32);
 
 void func_002CED00(f32 fparg0) {
-    s32 s0 = 0;
-    s32 s1 = 0;
-    s32 s2;
-    f32 temp_f1;
-    f32 mult_result;
+    s32 s0, s1, s2;
+    f32 temp_f1, mult_result;
     s32 temp;
 
     if (D_004297F4 != 0) {
-        s0 = 0;
         s1 = 0;
+        s0 = 0;
     } else {
         temp_f1 = *(f32 *)((u8 *)func_002D04D0() + 0x14);
-        mult_result = fparg0 * 16383.75f * temp_f1;
+        mult_result = fparg0 * 12287.0f * temp_f1;
         temp = (s32)mult_result;
-        if (temp < 0) {
-            s1 = 0;
-        } else if (temp < 0x3000) {
+        if (temp >= 0) {
+            if (temp > 0x2FFF) temp = 0x2FFF;
             s1 = temp;
         } else {
-            s1 = 0x2FFF;
+            s1 = 0;
         }
         s0 = s1;
     }

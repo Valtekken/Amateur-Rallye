@@ -1,33 +1,23 @@
+typedef struct { f32 x, y, z; } V3;
 extern f32 func_003F2F50(f32);
 extern f32 func_003F3140(f32);
 extern f32 func_003F3E80(f32);
-
-void func_00260BE8(void *arg0, f32 arg1, void *arg2) {
-    f32 sp0, sp4, sp8;
-    f32 f21 = arg1;
-    f32 f22 = func_003F2F50(f21);
-    f32 f20 = (*(f32 *)((char *)arg2 + 0)) * f22 - (*(f32 *)((char *)arg2 + 8)) * func_003F3140(f21);
-    f32 f22b = func_003F3140(f21);
-    f32 f2 = (*(f32 *)((char *)arg2 + 4));
-    f32 f1 = (*(f32 *)((char *)arg2 + 0)) * f22b + (*(f32 *)((char *)arg2 + 8)) * func_003F2F50(f21);
-    sp0 = f20;
-    sp4 = f2;
-    sp8 = f1;
-    f32 f4 = f20 * f20;
-    f32 f5 = f2 * f2;
-    f32 f12 = f4 + f5 + f1 * f1;
-    if (f12 <= 1.1920929e-7f) {
-        sp0 = 0.0f;
-        sp4 = 0.0f;
-        sp8 = 0.0f;
-    } else {
-        f32 f0 = sqrtf(f12);
-        f32 inv = 1.0f / f0;
-        sp0 = sp0 * inv;
-        sp8 = sp8 * inv;
-        sp4 = sp4 * inv;
-    }
-    *(f32 *)((char *)arg0 + 0) = sp0;
-    *(f32 *)((char *)arg0 + 4) = sp4;
-    *(f32 *)((char *)arg0 + 8) = sp8;
+extern f32 sqrtf(f32) __attribute__((alias("func_003F3E80")));
+void *func_00260BE8(V3 *out, void *unused, V3 *v, f32 angle) {
+    f32 a = func_003F2F50(angle);
+    f32 b = func_003F3140(angle);
+    f32 u = v->x * a;
+    f32 t = v->z * b;
+    f32 x = u - t;
+    f32 b2 = func_003F3140(angle);
+    f32 a2 = func_003F2F50(angle);
+    f32 z = v->x * b2 + v->z * a2;
+    f32 y = v->y;
+    f32 len2 = x * x + y * y + z * z;
+    f32 r[3];
+    r[0] = x; r[1] = y; r[2] = z;
+    if (len2 <= 1.1920929e-7f) { r[0]=0; r[1]=0; r[2]=0; }
+    else { f32 inv = 1.0f / __builtin_sqrtf(len2); r[0]*=inv; r[1]*=inv; r[2]*=inv; }
+    out->x=r[0]; out->y=r[1]; out->z=r[2];
+    return out;
 }
