@@ -1,33 +1,31 @@
-extern s32 func_001E4280(void);
-extern s32 func_00194738(s32);
-extern s32 func_00194C40(void);
-extern void func_00194CD0(s32, s32, s32);
-extern s32 func_00194D58(s32, s32);
-extern void func_00195700(s32, s32, s32);
-extern s32 func_00195788(s32, s32);
-extern void func_00195C68(s32, s32, f32);
-extern f32 func_00195CF0(s32, s32);
-extern s32 func_00196028(void);
-extern f32 func_00196A70(s32, s32);
-extern s32 func_00196C10(s32, s32);
-extern s32 func_00196E10(void);
+extern int func_001E4280(void);
+extern int func_00194738(int);
+extern int func_00194C40(void);
+extern void func_00194CD0(int, int, int);
+extern int func_00194D58(int, int);
+extern void func_00195700(int, int, int);
+extern int func_00195788(int, int);
+extern void func_00195C68(int, int, float);
+extern float func_00195CF0(int, int);
+extern int func_00196028(void);
+extern float func_00196A70(int, int);
+extern int func_00196C10(int, int);
+extern int func_00196E10(void);
 extern void func_001D4040(void *, const char *);
-extern s32 func_001E3650(s32, void *);
-extern void func_001E3EC0(s32, void *, s32);
+extern int func_001E3650(int, void *);
+extern void func_001E3EC0(int, void *, int);
 extern char D_00445BF0[];
 extern char D_00445DC0[];
-s32 func_0010FD10(void)
+int func_0010FD10(void)
 {
-  u32 sp[4];
-  s32 v16 = 0;
-  s32 v17;
-  s32 v18;
-  s32 off;
-  s32 t2;
-  s32 r3;
-  s32 k;
-  f32 a;
-  f32 b;
+  unsigned int sp[4];
+  int v16 = 0;
+  int v17;
+  int v18;
+  int off;
+  int t2;
+  int r3;
+  int k;
   v17 = func_00196C10(func_00196E10(), 0);
   if (func_00194738(func_00194C40()) != 0)
   {
@@ -38,7 +36,7 @@ s32 func_0010FD10(void)
   {
     v18 = v16;
   }
-  if (((u32) (v18 - 1)) < 3)
+  if (((unsigned int) (v18 - 1)) < 3)
   {
     k = func_001E4280();
     func_001D4040(sp, D_00445DC0);
@@ -87,27 +85,25 @@ s32 func_0010FD10(void)
 
     }
   }
-  a = func_00195CF0(func_00196028(), 0x27);
-  b = func_00196A70(func_00196E10(), 0);
-  if (b <= a)
   {
-    func_00195C68(func_00196028(), 0x27, b);
+    float a = func_00195CF0(func_00196028(), 0x27);
+    float b = func_00196A70(func_00196E10(), 0);
+    if (b <= a)
+    {
+      func_00195C68(func_00196028(), 0x27, b);
+    }
   }
   {
-    s32 cond = func_00194738(func_00194C40());
-    u32 r = ((u32) v18) ^ 1u;
+    int cond = func_00194738(func_00194C40());
     if (cond != 0)
     {
-      a = func_00195CF0(func_00196028(), 0x27);
-      b = func_00196A70(func_00196E10(), 1);
-      r = ((u32) v18) ^ 1u;
+      float a = func_00195CF0(func_00196028(), 0x27);
+      float b = func_00196A70(func_00196E10(), 1);
       if (b <= a)
       {
         func_00195C68(func_00196028(), 0x27, b);
-        ;
       }
     }
-    return ((((u32) v18) ^ 1u) + 1) <= 1u;
+    return v18 == 1;
   }
 }
-

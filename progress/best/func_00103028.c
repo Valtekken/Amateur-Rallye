@@ -1,4 +1,3 @@
-// Forward declarations
 extern s32 func_001E4280(void);
 extern s32 func_001E3650(s32, s32);
 extern void func_001D4810(void*, const char*);
@@ -6,19 +5,19 @@ extern void func_001D2458(void*, const char*);
 extern void func_001D2900(void*, s32);
 extern s32 func_001189C0(void);
 extern void func_00152108(void);
-extern void func_00262F88(void*);
-extern void func_003F2F50(void);
-extern void func_003F3140(float);
+extern void func_00262F88(s32, void*);
+extern f32 func_003F2F50(f32);
+extern f32 func_003F3140(f32);
 extern void D_002AD390(void*);
 extern char D_00444EE0[];
 extern char D_00444EF8[];
 extern char D_00444F08[];
-extern u32 D_00425E98[];
+extern volatile f32 D_00425E98[4];
 
 typedef struct {
-    s32 pad0[3];
+    s32 pad_0x0[3];
     s32 field0C;
-    s32 field10;
+    s32 pad_0x10;
     s32 field14;
     s32 field18;
     f32 field1C;
@@ -28,106 +27,77 @@ typedef struct {
 } Obj;
 
 typedef struct {
-    s32 pad50[0x50/4];
+    s32 pad_0x0[0x50/4];
     void *ptr50;
 } Arg1;
 
-// Force 16-byte aligned struct for sq stores
-typedef struct { s32 v[4]; } S16;
-
 void func_00103028(Obj *o, Arg1 *a1) {
-    // Exact frame size 0xF0 with 16-byte aligned locals - 6 S16 = 96 bytes + 2 f32 = 8 bytes = 104, need more
-    volatile S16 sp0;
-    volatile S16 sp10;
-    volatile S16 sp20;
-    volatile S16 sp30;
-    volatile S16 sp40;
-    volatile S16 sp50;
-    volatile S16 sp60;
-    volatile S16 sp70;
-    volatile f32 fsp20;
-    volatile f32 fsp21;
-    
-    s32 v0, v1;
-    Obj *s2 = o;
-    Arg1 *s3 = a1;
-    s32 s0, s1, s4, s5, s6, s7;
-    f32 f20, f21, f22, f23;
-    
-    // State check at +0x28
-    v0 = s2->field28;
-    if (v0 != 0) {
-        goto L00103114;
-    }
-    
-    v0 = func_001E4280();
-    v1 = func_001E3650(v0, (s32)((char *)s2 + 0x10));
-    
-    if (s2->field0C == v1) {
-        goto L00103114;
-    }
-    
-    if (v1 != -1) {
-        goto L001030B0;
-    }
-    
-    s2->field0C = v1;
-    func_001D4810((void *)((char *)s2), D_00444EE0);  // pass o as first arg like target does sp
-    *(s32 *)s2->pad0 = 0;
-    func_00262F88(s3->ptr50);
-    goto L00103118;
-    
-L001030B0:
-    func_001D2458((void *)((char *)s2), D_00444EF8);  // pass o as first arg
-    s0 = func_001189C0();
-    s1 = 0x34;
-    v1 = s1 * v1;
-    v1 += s2->field14;
-    func_001D2900((void *)((char *)s2 + v1), *(s32 *)((char *)s2 + v1 + 0x8));
-    func_001D2900((void *)((char *)s2), 0);
-    func_001D4810((void *)((char *)s2), D_00444F08);
-    *(s32 *)s2->pad0 = 0;
-    func_00262F88(s3->ptr50);
-    D_002AD390((void *)((char *)s2));
-    
-L00103114:
-    v0 = s2->field14;
-    
-L00103118:
-    if (v0 == 0) {
-        goto L001033BC;
-    }
-    
-    // Load FPU values from a1->ptr50 + 0x50
-    f20 = *(f32 *)((char *)s3->ptr50 + 0x50);
-    f21 = *(f32 *)((char *)s3->ptr50 + 0x54);
-    f22 = *(f32 *)((char *)s3->ptr50 + 0x58);
-    
-    // Compute angle
-    if (s2->field18 != 0) {
-        f20 = s2->field1C + s2->field20;
+    char buf[128];
+    s32 key_id, key, field14;
+    void *key2;
+    f32 sp20, sp24, sp28;
+    f32 angle, half_angle, sin_h, cos_h;
+    f32 t1, t2, t3, cos_sq, two_cos_sq;
+
+    if (o->field28 != 0) goto done_check;
+
+    key_id = func_001E4280();
+    key = func_001E3650(key_id, (s32)((char *)o + 0x10));
+
+    if (o->field0C == key) goto done_check;
+
+    if (key != -1) goto load_path;
+
+    o->field0C = key;
+    func_001D4810(buf, D_00444EE0);
+    *(s32 *)buf = 0;
+    func_00262F88(*(s32 *)((char *)a1 + 0x50), buf);
+    goto done_check;
+
+load_path:
+    func_001D2458(buf, D_00444EF8);
+    key2 = func_001189C0();
+    func_001D2900(buf, *(s32 *)((char *)key2 + key * 0x34 + 0x1C));
+    func_001D2900(buf, (s32)(void *)D_00444F08);
+    func_001D4810(buf + 0x10, (const char *)(void *)(s32)*(s32 *)buf);
+    *(s32 *)(buf + 0x10) = 0;
+
+done_check:
+    field14 = o->field14;
+    if (field14 == 0) return;
+
+    sp20 = *(f32 *)((char *)a1->ptr50 + 0x50);
+    sp24 = *(f32 *)((char *)a1->ptr50 + 0x54);
+    sp28 = *(f32 *)((char *)a1->ptr50 + 0x58);
+
+    if (o->field18 != 0) {
+        angle = o->field1C + o->field20;
     } else {
-        f20 = s2->field1C - s2->field20;
+        angle = o->field1C - o->field20;
     }
-    s2->field1C = f20;
-    
-    // Identity matrix setup (sp+0x30)
-    sp30.v[0] = 0x3F800000; // 1.0f
-    sp30.v[1] = 0;
-    sp30.v[2] = 0;
-    sp30.v[3] = 0;
-    
-    // ... matrix math - just call the functions
-    func_003F3140(f20);
-    func_003F2F50();
+    o->field1C = angle;
+
+    half_angle = o->field20 * 0.5f;
+    sin_h = func_003F3140(half_angle);
+    t1 = sin_h * D_00425E98[2];
+    t2 = sin_h * D_00425E98[0];
+    t3 = sin_h * D_00425E98[1];
+    cos_h = func_003F2F50(half_angle);
+
+    cos_sq = cos_h * cos_h;
+    two_cos_sq = 2.0f * cos_sq;
+
     func_00152108();
-    
-    if (s2->field24 != 0) {
-        *(f32 *)((char *)s3->ptr50 + 0x50) = 0.0f;
-        *(f32 *)((char *)s3->ptr50 + 0x54) = 0.0f;
-        *(f32 *)((char *)s3->ptr50 + 0x58) = 0.0f;
+
+    *(f32 *)((char *)a1->ptr50 + 0x50) = sp20;
+    *(f32 *)((char *)a1->ptr50 + 0x54) = sp24;
+    *(f32 *)((char *)a1->ptr50 + 0x5C) = 1.0f;
+    *(f32 *)((char *)a1->ptr50 + 0x58) = sp28;
+
+    if (o->field24 != 0) {
+        *(f32 *)((char *)a1->ptr50 + 0x30) = 0.0f;
+        *(f32 *)((char *)a1->ptr50 + 0x34) = -0.0f;
+        *(f32 *)((char *)a1->ptr50 + 0x38) = 0.0f;
+        *(f32 *)((char *)a1->ptr50 + 0x3C) = 0.0f;
     }
-    
-L001033BC:
-    return;
 }

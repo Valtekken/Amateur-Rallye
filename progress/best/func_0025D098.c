@@ -24,8 +24,9 @@ void func_0025D098(A *arg0)
         do
         {
           f32 v = func_0025D180(arg0, src0, arg0->a0[j]);
-          f32 *row = *((f32 **) (arg0->c + (i * 0xC)));
-          row[j] = v;
+          f32 *row = *(f32 **)(arg0->c + i * 0xC);
+          row += j;
+          *row = v;
           ++j;
         }
         while (j < n);
@@ -35,4 +36,3 @@ void func_0025D098(A *arg0)
     while (i < n);
   }
 }
-

@@ -6,7 +6,6 @@ extern s32 func_001E4280(void);
 extern void func_001D4040(void *, const char *);
 extern void func_001E3D10(s32, void *, s32);
 extern void func_001E3E90(s32, void *, f32);
-extern void func_003FA310(void *, const char *, s32);
 extern char D_00446788[], D_004467A0[], D_004467C8[], D_004467E8[], D_00446810[];
 extern s32 D_0040E758, D_0040E788, D_0040E790, D_0040E798;
 static inline void setbit(Obj *o, s64 bit) { s64 *p = &o->f78; *p = (*p & -2LL) | bit; }

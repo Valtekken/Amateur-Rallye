@@ -1,5 +1,78 @@
-typedef struct V { int *b,*e,*c; } V; typedef struct W { V *b,*e,*c; } W;
-extern void *func_002B1FC0(unsigned), *func_003D2910(unsigned), *func_00152D28(unsigned); extern void func_002B2028(void *); extern void *func_003F93CC(void *,void *,unsigned); extern V *func_00275B08(V *,V *,V *,int); extern void func_00275C30(V *,V *,V *); extern V *func_00275C90(V *,unsigned,V *,int); extern void func_00219DA8(V *,V *); extern unsigned D_0040E618[];
-static void *allocate(unsigned n){void *p;if(n){p=func_002B1FC0(n); if(!p)p=func_003D2910(n);return p;}p=(void*)D_0040E618[-1];if(!p)return func_00152D28(0);D_0040E618[-1]=*(unsigned*)p;return p;}
-static void dealloc(void *p,unsigned n){if(n)func_002B2028(p);else{*(unsigned*)p=D_0040E618[-1];D_0040E618[-1]=(unsigned)p;}}
-void func_003267D8(W *a,V *pos,unsigned n,V *v){unsigned size,cap,i,tail; V *p,*end,*newend; V temp; int *buf; unsigned bytes;if(!n)return;size=a->e-a->b;cap=a->c-a->e;if(cap<n){unsigned newcap=size+(size<n?n:size);p=newcap?allocate(newcap*12):0;end=func_00275B08(a->b,pos,p,0);end=func_00275C90(end,n,v,0);newend=func_00275B08(pos,a->e,end,0);for(end=a->b;end<a->e;end++){unsigned len=end->c-end->b;if(len)dealloc(end->b,len*4);}if(a->c!=a->b)dealloc(a->b,(a->c-a->b)*12);a->b=p;a->e=newend;a->c=p+newcap;return;}temp.b=temp.e=temp.c=0;bytes=(v->e-v->b)*4;buf=bytes?allocate(bytes):0;temp.b=temp.e=buf;temp.c=(int*)((char*)buf+bytes);func_003F93CC(buf,v->b,bytes);temp.e=buf+(v->e-v->b);end=a->e;tail=end-pos;if(n<tail){func_00275B08(end-n,end,end,0);a->e+=n;p=end-n;for(i=tail-n;i;i--)func_00219DA8(--end,--p);func_00275C30(pos,pos+n,&temp);}else{func_00275C90(end,n-tail,&temp,0);a->e+=n-tail;func_00275B08(pos,end,a->e,0);a->e+=tail;func_00275C30(pos,end,&temp);}if(temp.c!=temp.b)dealloc(temp.b,(temp.c-temp.b)*4);}
+typedef struct { int *begin; int *end; int *cap; } V;
+typedef struct { V *begin; V *end; V *cap; } Vec;
+extern void *func_00152D28(u32);
+extern void *func_002B1FC0(u32);
+extern void func_002B2028(void *);
+extern void *func_00219DA8(V *, V *);
+extern V *func_00275B08(V *, V *, V *);
+extern void func_00275C30(V *, V *, V *);
+extern V *func_00275C90(V *, u32, V *);
+extern void *func_003D2910(u32);
+extern void func_003F93CC(void *, void *, u32);
+extern u32 D_0040E618[];
+
+static inline const u32 *maxref(const u32 *a, const u32 *b) { return *a < *b ? b : a; }
+static inline void elem_drop(V *p) {
+    u32 *d = (u32 *)p->begin;
+    u32 cnt = (u32 *)p->cap - d;
+    if (cnt) { if (cnt * 4) func_002B2028(d); else { *d = D_0040E618[-1]; D_0040E618[-1] = (u32)d; } }
+}
+static inline void dealloc(V *p, u32 count) { if (count) { if (count * 12) func_002B2028(p); else { *(u32 *)p = D_0040E618[-1]; D_0040E618[-1] = (u32)p; } } }
+static inline void drop_range(V *b, V *e) { V *it; for (it = b; it < e; it++) elem_drop(it); }
+
+void func_003267D8(Vec *v, V *pos, u32 n, V *value) {
+    volatile char pad[16];
+    V x; V *old; u32 after; V *src, *dst; s32 count;
+    u32 size, len, bytes; V *p, *end;
+    int *vmem;
+    u32 vsz, vbytes;
+    if (!n) return;
+    u32 avail = (s32)((u32)((u8 *)v->cap - (u8 *)v->end) * 0xAAAAAAABu) >> 2;
+    if (avail >= n) {
+        x.begin = 0; x.end = 0; x.cap = 0;
+        vsz = (s32)((u32)((u8 *)value->end - (u8 *)value->begin) * 0xAAAAAAABu) >> 2;
+        if (vsz) {
+            vbytes = vsz * 4;
+            if (vbytes) { vmem = (int *)func_002B1FC0(vbytes); if (!vmem) vmem = (int *)func_003D2910(vbytes); }
+            else { vmem = (int *)D_0040E618[-1]; if (vmem) D_0040E618[-1] = *vmem; else vmem = (int *)func_00152D28(0); }
+        } else { vmem = 0; vsz = 0; }
+        x.begin = vmem; x.end = vmem; x.cap = (int *)((char *)vmem + vbytes);
+        func_003F93CC(vmem, value->begin, ((u32)((u8 *)value->end - (u8 *)value->begin) >> 2) * 4);
+        x.end = (int *)((u8 *)vmem + ((u8 *)value->end - (u8 *)value->begin));
+        old = v->end;
+        after = (s32)((u32)((u8 *)old - (u8 *)pos) * 0xAAAAAAABu) >> 2;
+        if (n < after) {
+            func_00275B08(old - n, old, old);
+            v->end = v->end + n;
+            src = old - n; dst = old; count = (s32)(src - pos);
+            if (count > 0) {
+                do {
+                    dst--; src--;
+                    func_00219DA8(dst, src);
+                    count--;
+                } while (count > 0);
+            }
+            func_00275C30(pos, pos + n, &x);
+        } else {
+            func_00275C90(old, n - after, &x);
+            v->end = v->end + (n - after);
+            func_00275B08(pos, old, v->end);
+            v->end = v->end + after;
+            func_00275C30(pos, old, &x);
+        }
+        elem_drop(&x);
+    } else {
+        size = (u32)(v->end - v->begin);
+        len = size + *maxref(&size, &n);
+        bytes = len * 12;
+        if (len) { if (bytes) { p = (V *)func_002B1FC0(bytes); if (!p) p = (V *)func_003D2910(bytes); } else { p = (V *)D_0040E618[-1]; if (!p) p = (V *)func_00152D28(0); else D_0040E618[-1] = *(u32 *)p; } } else { p = 0; bytes = 0; }
+        end = func_00275B08(v->begin, pos, p);
+        end = func_00275C90(end, n, value);
+        end = func_00275B08(pos, v->end, end);
+        drop_range(v->begin, v->end);
+        dealloc(v->begin, (u32)(v->cap - v->begin));
+        v->end = end;
+        v->cap = (V *)((char *)p + bytes);
+        v->begin = p;
+    }
+}

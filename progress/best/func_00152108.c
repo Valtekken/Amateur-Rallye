@@ -49,14 +49,14 @@ void func_00152108(float *a, float *b, float *c)
       s2 = tmp + 8;
       d2 = c + 8;
       f3 = tmp[2];
-      f2 = tmp[3];
+      ;
       s3 = tmp + 12;
       d3 = c + 12;
       f1 = s1[1];
       c[0] = f5;
       c[1] = f4;
       c[2] = f3;
-      c[3] = f2;
+      c[3] = tmp[3];
       c[4] = f0;
       d1[1] = f1;
       f0 = s1[2];
@@ -124,3 +124,4 @@ void func_00152108(float *a, float *b, float *c)
     }
   }
 }
+

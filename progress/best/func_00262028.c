@@ -26,14 +26,18 @@ void func_00262028(void *arg0)
   void *t16;
   void *t16_2;
   s32 t18_2;
+  void *hd, *nx;
   *((s32 *) (((char *) arg0) + 0x44)) = 1;
-  h[1].p = *((void **) (((s8 *) arg0) + 4));
-  h[0].p = *((void **) h[1].p);
+  hd = *((void **) (((s8 *) arg0) + 4));
+  nx = *((void **) hd);
+  h[0].p = nx;
+  h[1].p = hd;
   if (h[0].p != h[1].p)
   {
     do
     {
-      t18 = *((s32 *) ((new_var = (s8 *) h[0].p) + 8));
+      new_var = (s8 *) h[0].p;
+      t18 = *((s32 *) (new_var + 8));
       h[3].p = *((void **) (((s8 *) arg0) + 8));
       t4 = func_002B1FC0(0xC);
       t2 = ((char *) t4) + 8;
@@ -51,8 +55,8 @@ void func_00262028(void *arg0)
       *((void **) (*((void **) (((s8 *) h[3].p) + 4)))) = t4;
       *((void **) (((s8 *) h[3].p) + 4)) = t4;
       h[2].p = h[0].p;
-      t16 = *((void **) (new_var + 0));
-      t2_3 = *((void **) (new_var + 4));
+      t16 = *((void **) ((s8 *)h[0].p + 0));
+      t2_3 = *((void **) ((s8 *)h[0].p + 4));
       *((void **) t2_3) = t16;
       *((void **) (((s8 *) t16) + 4)) = t2_3;
       func_002B2028(h[2].p);
@@ -75,8 +79,7 @@ void func_00262028(void *arg0)
     do
     {
       t18_2 = *((s32 *) (((s8 *) h[1].p) + 8));
-      t16_2 = (s8 *) arg0;
-      h[5].p = *((void **) (t16_2 + 0x10));
+      h[5].p = *((void **) (((s8 *) arg0) + 0x10));
       new_var2 = ((s8 *) h[1].p) + 8;
       t4 = func_002B1FC0(0xC);
       t2 = ((char *) t4) + 8;
@@ -107,7 +110,7 @@ void func_00262028(void *arg0)
       {
         func_00262B00(t18_2, 3);
       }
-      t2_4 = *((void **) (t16_2 + 0xC));
+      t2_4 = *((void **) (((s8 *) arg0) + 0xC));
       h[2].p = t2_4;
     }
     while (h[1].p != t2_4);
@@ -118,4 +121,3 @@ void func_00262028(void *arg0)
   *((s32 *) (((char *) arg0) + 0x44)) = 0;
   *((s32 *) (((char *) arg0) + 0x48)) = 1;
 }
-

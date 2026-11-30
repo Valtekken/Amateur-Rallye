@@ -1,3 +1,5 @@
+#include "context.h"
+
 typedef struct 
 {
   char *begin;
@@ -9,6 +11,7 @@ extern void func_00202FE0(void *, void *, void *, V *);
 extern void func_002B2028(void *);
 extern float func_00204588(void *, void *);
 extern void *D_0040E618[];
+
 inline static void destroy(V *v)
 {
   int n = (v->limit - v->begin) >> 2;
@@ -41,10 +44,10 @@ int func_002045F8(void *a, V *b, void *c, void *d)
   func_00202FE0(b, d, c, &v);
   f = func_00204588(a, &v);
   f /= func_00204588(a, c);
+  do { } while (0);
   if (f < 0.00001f)
   {
     destroy(&v);
- do { } while (0);
     return 1;
   }
   destroy(&v);

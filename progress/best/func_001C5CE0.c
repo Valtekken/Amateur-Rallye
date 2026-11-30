@@ -17,8 +17,7 @@ void func_001C5CE0(Vec3 *v, char *pos, int *value) {
         v->end = e + 4;
         t = *value;
         em4 = e - 4;
-        n = em4 - pos;
-        n = (n >> 2) << 2;
+        n = ((em4 - pos) >> 2) << 2;
         func_003F93CC(e - n, pos, n);
         *(int *)pos = t;
         return;
@@ -26,41 +25,51 @@ void func_001C5CE0(Vec3 *v, char *pos, int *value) {
 
     {
         int count, bytes, prefix, suffix, oldcap;
-        char *buf, *old, *out;
+        char *buf, *out, *p, *q, *r;
 
         count = (initial - v->begin) >> 2;
         count = count ? count * 2 : 1;
 
-        bytes = count * 4;
         if (count) {
-            buf = func_002B1FC0(bytes);
-            if (!buf) buf = func_003D2910(bytes);
+            bytes = count << 2;
+            if (bytes) {
+                p = func_002B1FC0(bytes);
+                if (p == 0) buf = func_003D2910(bytes);
+                else buf = p;
+            } else {
+                q = (char *)D_0040E618[-1];
+                if (q == 0) buf = func_00152D28(0);
+                else {
+                    D_0040E618[-1] = *(u32 *)q;
+                    buf = q;
+                }
+            }
         } else {
-            buf = (char *)D_0040E618[-1];
-            if (!buf) buf = func_00152D28(0);
-            else D_0040E618[-1] = *(u32 *)buf;
+            buf = 0;
             bytes = 0;
         }
 
-        old = v->begin;
-        prefix = pos - old;
+        prefix = pos - v->begin;
         out = buf + prefix;
-        func_003F93CC(buf, old, (prefix >> 2) << 2);
+        func_003F93CC(buf, v->begin, (prefix >> 2) << 2);
         if (out) *(int *)out = *value;
         out += 4;
         suffix = v->end - pos;
         func_003F93CC(out, pos, (suffix >> 2) << 2);
         out += suffix;
 
-        oldcap = (v->cap - old) >> 2;
+        r = v->begin;
+        oldcap = (v->cap - r) >> 2;
         if (oldcap) {
-            int obytes = oldcap << 2;
-            if (obytes) func_002B2028(old);
-            else { *(u32 *)old = D_0040E618[-1]; D_0040E618[-1] = (u32)old; }
+            if (oldcap << 2) func_002B2028(r);
+            else {
+                *(u32 *)r = D_0040E618[-1];
+                D_0040E618[-1] = (u32)r;
+            }
         }
 
-        v->end = out;
-        v->cap = buf + bytes;
         v->begin = buf;
+        v->cap = buf + bytes;
+        v->end = out;
     }
 }

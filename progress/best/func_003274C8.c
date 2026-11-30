@@ -38,8 +38,12 @@ void func_003274C8(S *arg0, s32 arg1) {
             cur = (Vec *)((char *)cur + 0x20);
         } while ((u32)cur < (u32)oe);
     }
-    ob = v->b;
-    cnt = (s32)((u32)v->c - (u32)ob) >> 5;
+    {
+        void *b = v->b;
+        void *c = v->c;
+        ob = b;
+        cnt = (s32)((u32)c - (u32)b) >> 5;
+    }
     if (cnt != 0) {
         sz3 = cnt << 5;
         if (sz3 != 0) func_002B2028(ob);

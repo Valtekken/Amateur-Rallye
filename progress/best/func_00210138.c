@@ -1,110 +1,79 @@
-typedef struct S_func_003A9DB0_ret S_func_003A9DB0_ret;
-typedef struct S_D_0040E618 S_D_0040E618;
-
-typedef struct S_func_001DBBA8_arg0 {
-    S_func_003A9DB0_ret *unk_00;
-    S_D_0040E618 *unk_04;
-    S_D_0040E618 *unk_08;
-} S_func_001DBBA8_arg0;
-
-struct S_D_0040E618 {
-    void *unk_00;
-};
-extern S_D_0040E618 D_0040E618;
-
-extern void *func_00152D28(s32);
-extern void *func_002B1FC0(s32);
+typedef struct { char *begin, *end, *cap; } Vec;
+extern void *func_00152D28(int);
+extern void *func_002B1FC0(int);
 extern void func_002B2028(void *);
-extern void *func_003D2910(s32);
-extern void func_003F93CC(void *dst, void *src, s32 size);
+extern void *func_003D2910(int);
+extern void func_003F93CC(void *, const void *, int);
+extern u32 D_0040E618[];
 
-void func_00210138(void *arg0, void *arg1, void **arg2)
-{
-    void **base;
-    void **end;
-    void **cap;
-    void **new_end;
-    void *last_val;
-    void *src_elem;
-    s32 diff;
-    s32 size;
-    s32 new_cap_count;
-    s32 new_cap_bytes;
-    void *new_base;
-    void *alloc;
-    s32 copy_count;
-    void **insert_pos;
-    void **after_insert;
-    s32 remaining;
-    s32 old_cap;
-    void **new_end_final;
+static inline __attribute__((always_inline)) char *alloc4(int bytes) {
+    if (bytes) {
+        char *p = func_002B1FC0(bytes);
+        if (p) return p;
+        return func_003D2910(bytes);
+    } else {
+        char *p = (char *)D_0040E618[-1];
+        if (!p) return func_00152D28(0);
+        D_0040E618[-1] = *(int *)p;
+        return p;
+    }
+}
+
+static inline __attribute__((always_inline)) void shift(char *first, char *last, char *dest) {
+    int n = ((last - first) >> 2) * 4;
+    func_003F93CC(dest - n, first, n);
+}
+
+static inline __attribute__((always_inline)) char *construct(char *p, int *v) {
+    if (p) *(int *)p = *v;
+    return p;
+}
+
+static inline __attribute__((always_inline)) void dealloc(char *p, int n) {
+    if (n) {
+        if (n * 4) func_002B2028(p);
+        else { *(int *)p = D_0040E618[-1]; D_0040E618[-1] = (u32)p; }
+    }
+}
+
+void func_00210138(Vec *v, char *pos, int *value) {
+    char *initial = v->end, *buf, *inend, *out, *newend, *old;
+    int count, bytes, prefix, suffix, sz, t;
     
-    base = *(void ***)arg0;
-    end = *(void ***)(arg0 + 4);
-    cap = *(void ***)(arg0 + 8);
-    
-    if (end != cap) {
-        if (end != NULL) {
-            last_val = *(void **)((char *)end - 4);
-            *(void **)end = last_val;
-        }
-        new_end = end + 1;
-        diff = (s32)((char *)new_end - (char *)arg1) >> 2;
-        diff = diff * 4;
-        src_elem = *arg2;
-        func_003F93CC((char *)new_end - diff, arg1, diff);
-        *(void **)arg1 = src_elem;
+    if (initial != v->cap) {
+        if (initial) *(int *)initial = *(int *)(initial - 4);
+        inend = v->end;
+        v->end = inend + 4;
+        t = *value;
+        shift(pos, inend - 4, inend);
+        *(int *)pos = t;
         return;
     }
     
-    size = (s32)((char *)end - (char *)base) >> 2;
-    new_cap_count = (size != 0) ? (size * 2) : 1;
-    new_cap_bytes = new_cap_count * 4;
+    count = (initial - v->begin) >> 2;
+    count = count ? count * 2 : 1;
+    bytes = count * 4;
+    if (count) buf = alloc4(bytes);
+    else { buf = 0; bytes = 0; }
     
-    new_base = NULL;
-    if (new_cap_count != 0) {
-        if (new_cap_bytes != 0) {
-            alloc = func_002B1FC0(new_cap_bytes);
-            new_base = alloc;
-            if (alloc == NULL) {
-                new_base = func_003D2910(new_cap_bytes);
-            }
-        } else if (*(void **)((char *)&D_0040E618 - 4) != NULL) {
-            new_base = *(void **)((char *)&D_0040E618 - 4);
-            *(void **)((char *)&D_0040E618 - 4) = *(void **)new_base;
-        } else {
-            new_base = func_00152D28(0);
-        }
-    } else {
-        new_base = NULL;
-        new_cap_bytes = 0;
+    old = v->begin;
+    prefix = pos - old;
+    out = buf + prefix;
+    func_003F93CC(buf, old, (prefix >> 2) * 4);
+    {
+        char *r = 0;
+        if (out) { *(int *)out = *value; r = out; }
+        out = r + 4;
     }
-    
-    copy_count = (s32)((char *)arg1 - (char *)base) >> 2;
-    insert_pos = (void **)((char *)new_base + copy_count * 4);
-    func_003F93CC(new_base, base, copy_count * 4);
-    
-    if (insert_pos != NULL) {
-        *insert_pos = *arg2;
+    suffix = v->end - pos;
+    newend = out + suffix;
+    func_003F93CC(out, pos, (suffix >> 2) * 4);
+    {
+        char *d = v->begin;
+        sz = (v->cap - d) >> 2;
+        dealloc(d, sz);
     }
-    
-    after_insert = insert_pos + 1;
-    remaining = (s32)((char *)end - (char *)arg1) >> 2;
-    func_003F93CC(after_insert, arg1, remaining * 4);
-    
-    old_cap = (s32)((char *)cap - (char *)base) >> 2;
-    
-    if (old_cap != 0) {
-        if (old_cap * 4 != 0) {
-            func_002B2028(base);
-        } else {
-            *(void **)base = *(void **)((char *)&D_0040E618 - 4);
-            *(void **)((char *)&D_0040E618 - 4) = base;
-        }
-    }
-    
-    new_end_final = after_insert + remaining;
-    *(void ***)(arg0 + 4) = new_end_final;
-    *(void ***)(arg0 + 8) = (void **)((char *)new_base + new_cap_bytes);
-    *(void ***)(arg0 + 0) = (void **)new_base;
+    v->begin = buf;
+    v->end = newend;
+    v->cap = buf + bytes;
 }
