@@ -1,4 +1,0 @@
-void *func_003AB7F8(register void *arg0) {
-    (*(s32 *)((s8 *)arg0 + 4))++;
-    return arg0;
-}
