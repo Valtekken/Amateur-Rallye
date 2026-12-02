@@ -75,21 +75,19 @@ void func_003416E8(V *v, E *pos, E *value)
     E *mem;
     E *out;
     E *i;
-    E *vend;
     {
       int n = v->end - v->begin;
       size = (n) ? (n * 2) : (1);
     }
     mem = allocate(size);
     out = func_002C5160(v->begin, pos, mem, 0);
-    vend = v->end;
     new_var = out;
     if (out)
     {
       __builtin_memcpy(out, value, 24);
       new_var = out + 1;
     }
-    pos = func_002C5160(pos, vend, new_var, 0);
+    pos = func_002C5160(pos, v->end, new_var, 0);
     out = v->begin;
     for (i = out; i < v->end; ++i)
     {
@@ -117,4 +115,3 @@ void func_003416E8(V *v, E *pos, E *value)
     v->cap = mem + size;
   }
 }
-

@@ -8,6 +8,10 @@ extern u8 D_00428978[];
 extern char D_00480328[];
 extern char D_00480350[];
 
+typedef struct __attribute__((packed)) {
+    s32 val;
+} unaligned_s32;
+
 void func_002BBEA8(s32 arg1) {
     void *var_16;
     s32 temp_3;
@@ -24,7 +28,7 @@ void func_002BBEA8(s32 arg1) {
         temp_3 = *(s32 *)((u8*)var_16 + 4);
         if (temp_3 != 0 && (u32)temp_3 != 0xFFFFFFFFu) {
             temp_3_2 = *(void **)((u8*)var_16 + 0);
-            temp_2 = *(s32 *)((u8*)temp_3_2 + 8);
+            temp_2 = ((const unaligned_s32 *)((u8*)temp_3_2 + 8))->val;
             if (temp_2 >= 0) {
                 var_f0 = (f32) temp_2;
             } else {

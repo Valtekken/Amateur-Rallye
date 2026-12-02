@@ -1,17 +1,15 @@
-void *func_0039BAF8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    volatile s32 count;
-    s64 *src = (s64 *)arg1;
-    s64 *dst = (s64 *)arg2;
+void *func_0039BAF8(register void *arg0, register void *arg1, register void *arg2, register void *arg3, register void *arg4) {
+    s32 count;
     (void)arg3;
     (void)arg4;
-    count = (s32)((char *)arg1 - (char *)arg0) >> 3;
-loop:
-    if (count > 0) {
-        dst--;
-        src--;
-        *dst = *src;
+    count = ((s32)arg1 - (s32)arg0) >> 3;
+    while (count > 0) {
+        register long long *d;
+        arg2 = (char *)arg2 - 8;
+        d = (long long *)arg2;
+        arg1 = (char *)arg1 - 8;
+        *d = *(long long *)arg1;
         count--;
-        goto loop;
     }
-    return dst;
+    return arg2;
 }

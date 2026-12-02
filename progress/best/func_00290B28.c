@@ -1,20 +1,19 @@
-extern f32 func_003F33C8(f32);
-extern void func_003F3E80(f32);
+extern float func_003F33C8(float);
+extern float func_003F3E80(float);
 
-typedef struct {
-    f32 x;
-    f32 y;
-} Vec2f;
+float func_00290B28(float *arg0)
+{
+    float sum = arg0[0] * arg0[0] + arg0[1] * arg0[1];
+    float len = __builtin_sqrtf(sum);
 
-void func_00290B28(Vec2f *arg0) {
-    f32 x = arg0->x;
-    f32 y = arg0->y;
-    f32 sum_sq = (x * x) + (y * y);
-    
-    if (sum_sq == 0.0f) {
-        func_003F3E80(sum_sq);
+    if (len < 1.0e-5f) {
+        return 0.0f;
     }
-
-    // The assembly shows some complex float logic with 0x3727C5AC...
-    // Let's try a simpler approach for now.
+    {
+        float ang = func_003F33C8(arg0[0] / len) * 180.0f / 3.1415927f;
+        if (arg0[1] >= 0.0f) {
+            return ang;
+        }
+        return 360.0f - ang;
+    }
 }

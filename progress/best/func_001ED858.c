@@ -1,5 +1,3 @@
-#include "context.h"
-
 typedef struct TreeNode {
     u32 pad0;
     struct TreeNode *parent;
@@ -16,11 +14,11 @@ void **func_001ED858(void **arg0, void **arg1, s32 *arg2) {
     if (p != 0) {
         s32 key = *arg2;
         do {
-            if (p->key < key) {
-                p = p->right;
-            } else {
+            if (key <= p->key) {
                 h = p;
                 p = h->left;
+            } else {
+                p = p->right;
             }
         } while (p != 0);
     }
@@ -31,14 +29,9 @@ void **func_001ED858(void **arg0, void **arg1, s32 *arg2) {
         found.n = h;
         end.n = e;
         if (h != e) {
-            if (*arg2 < h->key) {
-                *arg0 = e;
-            } else {
-                *arg0 = h;
-            }
-        } else {
-            *arg0 = e;
+            if (*arg2 >= h->key) { *arg0 = h; return arg0; }
         }
+        *arg0 = e;
     }
     return arg0;
 }

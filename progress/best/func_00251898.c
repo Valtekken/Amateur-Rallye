@@ -1,36 +1,26 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Node {
+    struct Node *next;   /* 0x0 */
+    /* 0x4: unknown */
+    void *obj;           /* 0x8 — attached object */
+} Node;
 
-s32 func_00251898(void ***arg0) {
-    s32 var_2;
-    void **temp_2;
-    void *var_3;
+typedef struct Obj {
+    /* 0x0: unknown */
+    s32 field_4;         /* 0x4 */
+} Obj;
 
-    temp_2 = *arg0;
-    var_3 = *temp_2;
-    var_2 = 0;
-    if (var_3 != temp_2) {
-loop_1:
-        var_2 = M2C_FIELD(M2C_FIELD(var_3, void **, 8), s32 *, 4);
-        if (var_2 == 0) {
-            var_3 = M2C_FIELD(var_3, void **, 0);
-            if (var_3 == temp_2) {
-                var_2 = 0;
-            } else {
-                goto loop_1;
-            }
-        }
+typedef struct Container {
+    Node *head;          /* 0x0 — sentinel */
+} Container;
+
+s32 func_00251898(Container *c) {
+    Node *head = c->head;
+    Node *n;
+    s32 v;
+    for (n = head->next; n != head; n = n->next) {
+        v = ((Obj *)n->obj)->field_4;
+        if (v != 0)
+            return v;
     }
-    return var_2;
+    return 0;
 }

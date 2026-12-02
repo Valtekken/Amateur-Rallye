@@ -1,10 +1,10 @@
-typedef s32 (*FnA)(void *, s32, s32, void *);
+typedef s32 (*FnA)(void *, s32, s32, s32);
 typedef s32 (*FnB)(void *);
 typedef s32 (*FnC)(void *, s32);
 
 extern void *func_001F1948(void *);
 
-s32 func_001F08F8(void *arg0) {
+s32 func_001F08F8(void *arg0, s32 arg1) {
     void *base;
     void *vt;
     s32 r;
@@ -13,7 +13,7 @@ s32 func_001F08F8(void *arg0) {
     base = *(void **)arg0;
     vt = *(void **)((char *)base + 8);
     r = ((FnA)*(void **)((char *)vt + 0x4C))(
-        (char *)base + *(s16 *)((char *)vt + 0x48), 0, 1, base);
+        (char *)base + *(s16 *)((char *)vt + 0x48), arg1, 0, 1);
     if (r == 0) {
         return 0;
     }

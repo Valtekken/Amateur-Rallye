@@ -1,48 +1,46 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern f32 sqrtf(f32);
 
-f32 func_003F3E80(f32);                             /* extern */
+typedef struct {
+    u8 pad[0x10];
+    f32 f10;
+    s32 w14;
+    f32 f18;
+    s32 w1C;
+    u8 pad20[0x10];
+    f32 x30;
+    f32 y34;
+    f32 z38;
+} S0;
 
-s32 func_001FD110(void *arg0, void *arg1) {
-    f32 temp_f0;
-    f32 temp_f1;
-    f32 temp_f2;
-    f32 var_f1;
-    s32 var_2;
-    void *temp_2;
-    void *temp_3;
+typedef struct {
+    u8 pad[0x40];
+    f32 x40;
+    f32 y44;
+    f32 z48;
+} S1;
 
-    temp_3 = arg1 + 0x40;
-    if ((M2C_FIELD(arg0, s32 *, 0x14) != 0) || (var_2 = 1, (M2C_FIELD(arg0, s32 *, 0x1C) != 0))) {
-        temp_2 = arg0 + 0x30;
-        temp_f0 = M2C_FIELD(arg0, f32 *, 0x30) - M2C_FIELD(arg1, f32 *, 0x40);
-        temp_f2 = M2C_FIELD(temp_2, f32 *, 4) - M2C_FIELD(temp_3, f32 *, 4);
-        temp_f1 = M2C_FIELD(temp_2, f32 *, 8) - M2C_FIELD(temp_3, f32 *, 8);
-        var_f1 = temp_f1 * temp_f1;
-        M2C_ERROR(/* unknown instruction: c1 0xc0044 */);
-        if (var_f1 != var_f1) {
-            var_f1 = func_003F3E80((temp_f0 * temp_f0) + (temp_f2 * temp_f2) + var_f1);
-        }
-        if ((M2C_FIELD(arg0, s32 *, 0x14) == 0) || (var_2 = 0, !(M2C_FIELD(arg0, f32 *, 0x10) <= var_f1))) {
-            var_2 = 1;
-            if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-                var_2 = 0;
-                if (!(var_f1 <= M2C_FIELD(arg0, f32 *, 0x18))) {
-                    var_2 = 1;
-                }
-            }
+s32 func_001FD110(S0 *a, S1 *b) {
+    f32 dx, dy, dz;
+    f32 dist;
+
+    if (a->w14 != 0) goto calc;
+    if (a->w1C == 0) return 1;
+
+calc:
+    dx = a->x30 - b->x40;
+    dy = a->y34 - b->y44;
+    dz = a->z38 - b->z48;
+    dist = sqrtf(dx * dx + dy * dy + dz * dz);
+
+    if (a->w14 != 0) {
+        if (a->f10 <= dist) {
+            return 0;
         }
     }
-    return var_2;
+    if (a->w1C != 0) {
+        if (dist <= a->f18) {
+            return 0;
+        }
+    }
+    return 1;
 }

@@ -1,42 +1,33 @@
-extern void D_002AD390(s32);
-extern void *D_0044DCD8;
-
-void func_001CFE10(void *arg0, s32 arg1) {
-    *(void **)((u8 *)arg0 + 0x8) = &D_0044DCD8;
-    if (arg1 & 1) {
-        D_002AD390(1);
+void func_001CF790(void *a0, s32 a1) {
+    u8 *b = (u8 *)a0;
+    f32 t0 = *(f32 *)(b + 0xC0);
+    f32 *p0 = (f32 *)(b + 0xC0);
+    f32 *p1 = (f32 *)(b + 0xCC);
+    f32 *p2 = (f32 *)(b + 0xD8);
+    s32 *iptr = (s32 *)(b + 0xBC);
+    s32 *e4ptr = (s32 *)(b + 0xE4);
+    s32 stride = 12;
+    *iptr = a1;
+    p1[0] = t0;
+    p1[1] = p0[1];
+    p1[2] = p0[2];
+    {
+        s32 idx = *iptr;
+        f32 *src = (f32 *)((u8 *)*(s32 *)(b + 0xB0) + (u32)idx * stride);
+        p0[0] = src[0];
+        p0[1] = src[1];
+        p0[2] = src[2];
     }
-}
-
-void func_001CF848(void *arg0, void *arg1) {
-    void *p = (void *)((u8 *)arg0 + 0xD8);
-    *(f32 *)((u8 *)arg0 + 0xD8) = *(f32 *)((u8 *)arg1 + 0x0);
-    *(f32 *)((u8 *)p + 0x4) = *(f32 *)((u8 *)arg1 + 0x4);
-    *(f32 *)((u8 *)p + 0x8) = *(f32 *)((u8 *)arg1 + 0x8);
-}
-
-void func_001CF828(void *arg0, void *arg1) {
-    void *p = (void *)((u8 *)arg0 + 0xC0);
-    *(f32 *)((u8 *)arg0 + 0xC0) = *(f32 *)((u8 *)arg1 + 0x0);
-    *(f32 *)((u8 *)p + 0x4) = *(f32 *)((u8 *)arg1 + 0x4);
-    *(f32 *)((u8 *)p + 0x8) = *(f32 *)((u8 *)arg1 + 0x8);
-}
-
-void func_001CF790(void *arg0, s32 arg1) {
-    void *p0 = (void *)((u8 *)arg0 + 0xC0);
-    void *p1 = (void *)((u8 *)arg0 + 0xCC);
-    void *p2 = (void *)((u8 *)arg0 + 0xD8);
-    *(s32 *)((u8 *)arg0 + 0xBC) = arg1;
-    *(f32 *)((u8 *)arg0 + 0xCC) = *(f32 *)((u8 *)arg0 + 0xC0);
-    *(f32 *)((u8 *)p1 + 0x4) = *(f32 *)((u8 *)p0 + 0x4);
-    *(f32 *)((u8 *)p1 + 0x8) = *(f32 *)((u8 *)p0 + 0x8);
-    void *src1 = (void *)((u8 *)(*(s32 *)((u8 *)arg0 + 0xB0)) + arg1 * 0xC);
-    *(f32 *)((u8 *)arg0 + 0xC0) = *(f32 *)((u8 *)src1 + 0x0);
-    *(f32 *)((u8 *)p0 + 0x4) = *(f32 *)((u8 *)src1 + 0x4);
-    *(f32 *)((u8 *)p0 + 0x8) = *(f32 *)((u8 *)src1 + 0x8);
-    void *src2 = (void *)((u8 *)(*(s32 *)((u8 *)arg0 + 0xB4)) + arg1 * 0xC);
-    *(f32 *)((u8 *)arg0 + 0xD8) = *(f32 *)((u8 *)src2 + 0x0);
-    *(f32 *)((u8 *)p2 + 0x4) = *(f32 *)((u8 *)src2 + 0x4);
-    *(f32 *)((u8 *)p2 + 0x8) = *(f32 *)((u8 *)src2 + 0x8);
-    *(s32 *)((u8 *)arg0 + 0xE4) = *(s32 *)((u8 *)(*(s32 *)((u8 *)arg0 + 0xB8)) + arg1 * 4);
+    {
+        s32 idx = *iptr;
+        f32 *src = (f32 *)((u8 *)*(s32 *)(b + 0xB4) + (u32)idx * stride);
+        p2[0] = src[0];
+        p2[1] = src[1];
+        p2[2] = src[2];
+    }
+    {
+        s32 idx = *iptr;
+        s32 *src = (s32 *)((u8 *)*(s32 *)(b + 0xB8) + (u32)idx * 4);
+        *e4ptr = src[0];
+    }
 }

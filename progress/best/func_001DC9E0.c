@@ -1,37 +1,34 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct S_001DC9E0 {
+    char pad0[8];
+    unsigned char *unk8;
+    int unkC;
+    int unk10;
+} S_001DC9E0;
 
-s32 func_001DC9E0(void *arg0) {
-    s32 temp_14;
-    s32 temp_2;
-    s32 var_3;
-    s32 var_5;
-    s32 var_7;
-    s32 var_9;
+int func_001DC9E0(S_001DC9E0 *arg0) {
+    int var_9;
+    int var_7;
+    int temp_14;
+    int var_5;
+    int var_3;
+    int temp_2;
+    int temp_13;
 
     var_9 = 1;
     var_7 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x10) > 0) {
-        temp_14 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (arg0->unk10 > 0) {
+        temp_14 = arg0->unkC;
 loop_2:
         var_5 = 0;
+        temp_13 = arg0->unk10;
         if ((temp_14 > 0) && (var_9 != 0)) {
+            unsigned char *base = arg0->unk8;
+            int limit = 0xEF;
             var_3 = var_7 * temp_14;
 loop_5:
             temp_2 = (var_3 + var_5) * 4;
             var_5 += 1;
-            var_9 = ((u8) M2C_FIELD((temp_2 + M2C_FIELD(arg0, s32 *, 8)), u8 *, 3) <= 0xEFU) ? 0 : var_9;
+            var_9 = (base[temp_2 + 3] <= (unsigned char)limit) ? 0 : var_9;
             if (var_5 < temp_14) {
                 if (var_9 != 0) {
                     var_3 = var_7 * temp_14;
@@ -40,7 +37,7 @@ loop_5:
             }
         }
         var_7 += 1;
-        if ((var_7 < M2C_FIELD(arg0, s32 *, 0x10)) && (var_9 != 0)) {
+        if ((var_7 < temp_13) && (var_9 != 0)) {
             goto loop_2;
         }
     }

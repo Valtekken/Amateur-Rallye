@@ -5,7 +5,7 @@ extern void D_002AD390(void *);
 extern s32 D_0040E618[];
 extern s32 D_0044CFE8[];
 extern s32 D_0044DCD8[];
-typedef struct 
+typedef struct
 {
   s32 unk0;
   s32 unk4;
@@ -59,7 +59,7 @@ void func_00134C80(S_func_00134C80_arg0 *arg0, s32 arg1)
     }
     else
     {
-      s1[0] = D_0040E618[-1];
+      *(s32 *) s2 = D_0040E618[-1];
       D_0040E618[-1] = s2;
     }
   }
@@ -69,4 +69,3 @@ void func_00134C80(S_func_00134C80_arg0 *arg0, s32 arg1)
     D_002AD390(s3);
   }
 }
-

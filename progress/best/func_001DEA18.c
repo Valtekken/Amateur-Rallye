@@ -1,25 +1,39 @@
-extern void func_001EAA00(void *, void **, void *);
+extern void func_001EAA00(void *, void *, void *);
 
-typedef struct S_func_001DEA18_arg0 {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-} S_func_001DEA18_arg0;
+typedef struct { s32 *begin; s32 *end; s32 *cap; } Sub;
+typedef struct { s32 count; Sub s; } Vec;
 
-typedef struct S_func_001DEA18_arg1_4 {
-    u8 unk_00[0x10];
-    s16 unk_10;
-    u8 unk_12[0x2];
-    s32 unk_14;
-} S_func_001DEA18_arg1_4;
+void func_001DEA18(Vec *v, void *obj) {
+    Sub *a = &v->s;
+    s32 *endp;
+    s32 n;
+    void *local = obj;
 
-typedef struct S_func_001DEA18_arg1 {
-    u8 unk_00[0x4];
-    S_func_001DEA18_arg1_4 *unk_04;
-} S_func_001DEA18_arg1;
+    endp = a->end;
+    n = endp - a->begin;
+    if (n != 0 && (u32)v->count < (u32)n) {
+        endp = endp - 1;
+        do {
+            a->end = endp;
+            n = endp - a->begin;
+            if (n == 0) break;
+            if ((u32)v->count < (u32)n) { endp--; continue; }
+            break;
+        } while (1);
+    }
 
-void func_001DEA18(S_func_001DEA18_arg0 *arg0, S_func_001DEA18_arg1 *arg1) {
-    S_func_001DEA18_arg1_4 *base = arg0->unk_04; // This doesn't match the layout guess
-    // Let's use raw offsets from assembly for now to get a match.
+    endp = a->end;
+    if (endp != a->cap) {
+        if (endp != 0) *endp = (s32)local;
+        a->end = endp + 1;
+    } else {
+        func_001EAA00(a, endp, &local);
+    }
+
+    v->count = v->count + 1;
+    {
+        u8 *o = (u8 *)local;
+        u8 *vt = *(u8 **)(o + 4);
+        ((void (*)(u8 *))*(u32 *)(vt + 0x14))(o + *(s16 *)(vt + 0x10));
+    }
 }

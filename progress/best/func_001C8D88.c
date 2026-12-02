@@ -1,23 +1,28 @@
 typedef struct { f32 key; u32 v; } __attribute__((packed)) E8;
-extern void func_001C8C10(s32, s32, s32, u64);
+extern void func_001C8C10(void *, s32, s32, E8);
 
 void func_001C8D88(u8 *base, u8 *end) {
     E8 tmp;
-    E8 val8;
-    u8 *base2 = base;
-    u8 *p = end;
-    u8 *q = end;
+    E8 val;
+    u8 *first;
+    u8 *last;
+    u8 *base2;
+    u8 *p;
     s32 bytes;
-    if ((((s32)(end - base)) >> 3) < 2) return;
+
+    first = base;
+    last = end;
+    if (((s32)(last - first)) >> 3 < 2) return;
     bytes = (s32)(end - base);
-    p -= 8;
+    base2 = base;
+    p = last;
     do {
+        p -= 8;
         bytes -= 8;
         tmp = *(E8 *)p;
-        q -= 8;
-        val8 = tmp;
-        *(E8 *)p = *(E8 *)base;
-        func_001C8C10((s32)base2, 0, bytes >> 3, *(u64 *)&val8);
-        p -= 8;
-    } while (((s32)(q - base)) >> 3 >= 2);
+        val = tmp;
+        *(E8 *)p = *(E8 *)base2;
+        func_001C8C10(base2, 0, bytes >> 3, val);
+        last -= 8;
+    } while (((s32)(last - first)) >> 3 >= 2);
 }

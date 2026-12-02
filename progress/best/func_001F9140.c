@@ -1,62 +1,35 @@
-/* machine draft (m2c) for ee-gcc-2.95.3 -O1 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+int func_001F9140(int *a, int *b) {
+    int ac = a[3];
+    int bc = b[3];
+    if (ac < bc) return 1;
+    if (bc < ac) return 0;
 
-s32 func_001F9140(void *arg0, void *arg1) {
-    s32 temp_2;
-    s32 temp_3;
-    s32 temp_3_2;
-    s32 temp_3_3;
-    s32 temp_6;
-
-    temp_6 = M2C_FIELD(arg0, s32 *, 0xC);
-    temp_3 = M2C_FIELD(arg1, s32 *, 0xC);
-    if (temp_6 >= temp_3) {
-        if (temp_3 >= temp_6) {
-            temp_2 = M2C_FIELD(arg1, s32 *, 0);
-            if (M2C_FIELD(arg0, s32 *, 0) == -1) {
-                if (temp_2 != -1) {
-                    /* Duplicate return node #7. Try simplifying control flow for better match */
-                    return 1;
-                }
-                goto block_9;
-            }
-            if (temp_2 != -1) {
-block_9:
-                temp_3_2 = M2C_FIELD(arg0, s32 *, 0x10);
-                if ((temp_3_2 != -1) || (M2C_FIELD(arg1, s32 *, 0x10) == temp_3_2)) {
-                    if ((temp_3_2 == -1) || (M2C_FIELD(arg1, s32 *, 0x10) != -1)) {
-                        temp_3_3 = M2C_FIELD(arg0, s32 *, 0x28);
-                        if ((temp_3_3 != -1) || (M2C_FIELD(arg1, s32 *, 0x28) == temp_3_3)) {
-                            if ((temp_3_3 == -1) || (M2C_FIELD(arg1, s32 *, 0x28) != -1)) {
-                                return M2C_FIELD(arg0, s32 *, 0x1C) < M2C_FIELD(arg1, s32 *, 0x1C);
-                            }
-                            /* Duplicate return node #4. Try simplifying control flow for better match */
-                            return 0;
-                        }
-                        /* Duplicate return node #7. Try simplifying control flow for better match */
-                        return 1;
-                    }
-                    /* Duplicate return node #4. Try simplifying control flow for better match */
-                    return 0;
-                }
-                /* Duplicate return node #7. Try simplifying control flow for better match */
-                return 1;
-            }
-            /* Duplicate return node #4. Try simplifying control flow for better match */
-            return 0;
+    {
+        int av = a[0];
+        int bv = b[0];
+        if (av == -1) {
+            if (bv != -1) return 1;
+        } else {
+            if (bv == -1) return 0;
         }
-        return 0;
     }
-    return 1;
+    {
+        int av = a[4];
+        int bv = b[4];
+        if (av == -1) {
+            if (bv != -1) return 1;
+        } else {
+            if (bv == -1) return 0;
+        }
+    }
+    {
+        int av = a[10];
+        int bv = b[10];
+        if (av == -1) {
+            if (bv != -1) return 1;
+        } else {
+            if (bv == -1) return 0;
+        }
+    }
+    return a[7] < b[7];
 }

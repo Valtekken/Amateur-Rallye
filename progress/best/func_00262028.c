@@ -60,8 +60,8 @@ void func_00262028(void *arg0)
       *((void **) t2_3) = t16;
       *((void **) (((s8 *) t16) + 4)) = t2_3;
       func_002B2028(h[2].p);
-      h[0].p = t16;
       h[1].p = t16;
+      h[0].p = t16;
       if (t18)
       {
         func_00262D58(t18, 3);
@@ -104,16 +104,15 @@ void func_00262028(void *arg0)
       *((void **) t2_4) = t16_2;
       *((void **) (((s8 *) t16_2) + 4)) = t2_4;
       func_002B2028(h[3].p);
-      h[1].p = t16_2;
       h[2].p = t16_2;
+      h[1].p = t16_2;
       if (t18_2)
       {
         func_00262B00(t18_2, 3);
       }
-      t2_4 = *((void **) (((s8 *) arg0) + 0xC));
-      h[2].p = t2_4;
+      h[2].p = *((void **) (((s8 *) arg0) + 0xC));
     }
-    while (h[1].p != t2_4);
+    while (h[1].p != h[2].p);
   }
   func_00152E30(((char *) arg0) + 4);
   func_00152E98(((char *) arg0) + 0xC);

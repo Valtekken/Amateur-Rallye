@@ -1,39 +1,52 @@
-extern void *func_001F0248(void *, void *);
-extern s32 func_001D6278(void *, void *, s32);
-extern void func_001D2CD8(void *, void *);
+typedef struct Elem {
+    s32 pad0;
+    s32 pad1;
+    s32 key;
+} Elem;
 
-typedef struct S_func_002AEF08_arg1_data {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-} S_func_002AEF08_arg1_data;
+typedef struct Vec {
+    Elem **data;
+    s32 len;
+} Vec;
 
-typedef struct S_func_002AEF08_arg1 {
-    void *unk_00;
-    s32 unk_04;
-} S_func_002AEF08_arg1;
+void func_002AEF08(Vec *a, Vec *b) {
+    s32 n;
+    n = b->len;
+    if (n != 0) {
+        Elem **ad = a->data;
+        s32 m = a->len;
+        Elem **bd = b->data;
+        Elem **pb = bd + n;
+        Elem **pd = ad + n;
+        Elem **pa = ad + m - 1;
+        s32 i = m;
+        s32 j = n;
 
-typedef struct S_func_002AEF08_arg0 {
-    void *unk_00;
-    s32 unk_04;
-    void *unk_08;
-    s32 unk_0C;
-} S_func_002AEF08_arg0;
-
-void func_002AEF08(S_func_002AEF08_arg0 *arg0, S_func_002AEF08_arg1 *arg1) {
-    if (arg1->unk_04 != 0) {
-        void *p16 = (void*)arg1;
-        s32 val_04 = *(s32*)((u8*)p16 + 0x4);
-        if (val_04 != 0) {
-            void *p0 = arg0->unk_00;
-            void *p4 = (void*)((u8*)p16 + 0x4);
-            s32 val_00 = *(s32*)p4;
-            void *res = func_001F0248(p0, (void*)arg1);
-            if (res != NULL) {
-                s32 spD0 = (s32)((u8*)arg1 + 0xD0); // This is a guess for local var
-                // ...
+        do {
+            Elem *be;
+            pb--;
+            pd--;
+            be = *pb;
+            j--;
+            if (i != 0) {
+                Elem *ae = *pa;
+                if (ae->key - be->key > 0) {
+                    Elem **ps = pa;
+                    Elem **pt = pd + i;
+                    do {
+                        Elem *tmp = *ps;
+                        ps--;
+                        pa--;
+                        *pt = tmp;
+                        pt--;
+                        i--;
+                        if (i == 0) break;
+                        ae = *ps;
+                    } while (ae->key - be->key > 0);
+                }
             }
-        }
+            ad[i + j] = be;
+        } while (j != 0);
+        a->len = m + n;
     }
 }

@@ -1,52 +1,52 @@
-/* func_001DC080.c */
 typedef struct {
-    void *unk0;   /* 0x0 */
-    s32  unk4;    /* 0x4 */
-    void *unk8;   /* 0x8 */
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
 } S_node;
 
-s32 func_001DC080(S_node *node, S_node *key, s32 idx, s32 limit, s32 *out) {
-    s32 var_4;
-    s32 var_9;
-    S_node *var_6;
+typedef struct {
+    S_node *begin;
+    S_node *end;
+} S_list;
 
-    if (idx >= limit) {
+s32 func_001DC080(S_list *node, S_node *key, s32 idx, s32 limit, s32 *out)
+{
+    S_node *start;
+    S_node *cur;
+    S_node *last;
+    s32 count;
+    s32 match;
+
+    if (idx >= limit)
         return 0;
-    }
 
     if (idx < 0) {
-        var_6 = node->unk0;
+        start = node->begin;
+        cur = start;
     } else {
-        var_6 = (S_node*)((char*)node->unk0 + idx * 0xC);
+        start = node->begin;
+        cur = start + idx;
     }
 
-    var_4 = node->unk4;
-    if (((var_4 - (s32)node->unk0) * 0xAAAAAAAB) >> 2 < (s32)limit) {
-        /* empty */
+    last = node->end;
+    count = (s32)((u32)((u8 *)node->end - (u8 *)start) * 0xAAAAAAABu) >> 2;
+    if ((u32)count < (u32)limit) {
     } else {
-        var_4 = (limit * 0xC) + (s32)node->unk0;
+        last = start + limit;
     }
 
-    if (var_6 != (void*)(var_4)) {
-        var_9 = 0;
-        if (var_6->unk0 == key->unk0 && var_6->unk4 == key->unk4) {
-            var_9 = ((s32)var_6->unk8 ^ (s32)key->unk8) != 0 ? 0 : 1;
+    while (cur != last) {
+        match = 0;
+        if (cur->unk0 == key->unk0 &&
+            cur->unk4 == key->unk4 &&
+            cur->unk8 == key->unk8) {
+            match = 1;
         }
-        if (var_9 == 0) {
-            var_6 = (S_node*)((char*)var_6 + 0xC);
-            if ((s32)var_6 == (s32)(var_4)) {
-                return 0;
-            }
-            while (1) {
-                if ((s32)var_6 == (s32)(var_4)) {
-                    return 0;
-                }
-                break;
-            }
-            *out = (s32)(((s32)var_6 - (s32)node->unk0) * 0xAAAAAAAB) >> 2;
+        if (match) {
+            *out = (s32)((u32)((u8 *)cur - (u8 *)start) * 0xAAAAAAABu) >> 2;
             return 1;
         }
-        return 0;
+        cur++;
     }
     return 0;
 }

@@ -1,18 +1,25 @@
-typedef struct {
-    void *begin;
-    int unk4;
-    void *unk0;
-} S1E35D0;
-int func_001E35D0(S1E35D0 *arg0) {
-    void **p = (void**)arg0->unk0;
-    void **end = (void**)arg0->unk4;
-    int count = 0;
+typedef struct E {
+    s32 unk0;
+    s32 unk4;
+    s32 field8;
+    u8 pad[0x10];
+} E;
+
+typedef struct A0 {
+    E *begin;
+    E *end;
+} A0;
+
+s32 func_001E35D0(A0 *arg0) {
+    E *p = arg0->begin;
+    E *end = arg0->end;
+    s32 count = 0;
     if (p != end) {
         do {
-            if (((int)*(int*)(p + 2)) != 0xC) {
-                count++;
-            }
-            p = (void**)((int)p + 0x1C);
+            s32 v = p->field8;
+            s32 n = count + 1;
+            p++;
+            if (v != 0xC) count = n;
         } while (p != end);
     }
     return count;
