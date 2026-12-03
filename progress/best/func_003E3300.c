@@ -1,6 +1,56 @@
-void func_003DF4B0(void*a,s32 b){if(b){s32 f=*(s32*)a;if(f&2)*(s32*)a=f&~2;}else if(!(*(s32*)a&2)){char*v=*(char**)((char*)a+0x50);((void(*)(void*,s32,s32))*(u32*)(v+0x54))((char*)a+*(s16*)(v+0x50),0,0);}}
-void func_003DF830(void*a,s32 b){func_003DF4B0((char*)a+8,b);}
-typedef struct Blend{u16*out;s32 offset,rows,extra,stride;u8*a,*b;}Blend;
-void func_003E3300(Blend*p){u8*a=p->a,*b=p->b;u16*out=p->out;int pass,extra,row,i;for(pass=0;pass<2;pass++){for(extra=0;extra<1+!!p->extra;extra++){for(row=p->rows;row>0;row--){u8 v[16];for(i=0;i<16;i++)v[i]=i<8?a[i]:b[i-8];for(i=0;i<8;i++)out[i]=(v[(i+p->offset)&15]+v[(i+p->offset+1)&15]+1)>>1;a+=p->stride;b+=p->stride;out=(u16*)((char*)out+p->stride*2);}a+=320;b+=320;}a=p->a+64;b=p->b+64;out=p->out+64;}}
-extern s32*func_003DB190(s32,s32);
-s32*func_003DB558(s32 a,s32 b){s32*p=func_003DB190(a,1);p[5]=b;p[4]=1;return p;}
+typedef struct {
+    /* 0x00 */ u16 *out;
+    /* 0x04 */ s32  offset;     // byte shift amount for qfsrv
+    /* 0x08 */ s32  rows;
+    /* 0x0C */ s32  extra;      // 0 or non-zero → do one extra inner loop
+    /* 0x10 */ s32  stride;     // bytes to advance a/b each row
+    /* 0x14 */ u8  *a;
+    /* 0x18 */ u8  *b;
+} Blend;
+
+void func_003E3300(Blend *p)
+{
+    u8  *a   = p->a;
+    u8  *b   = p->b;
+    u16 *out = p->out;
+    s32  stride = p->stride;
+    s32  pass, extra, row, i;
+
+    /* two vertical passes (the $12 loop) */
+    for (pass = 0; pass < 2; pass++) {
+
+        /* extra = 0, then maybe 1 if p->extra != 0 */
+        for (extra = 0; extra < 1 + (p->extra != 0); extra++) {
+
+            for (row = p->rows; row > 0; row--) {
+                /* load 8 bytes from a and 8 bytes from b → 16 bytes */
+                u8 v[16];
+                for (i = 0; i < 8; i++) {
+                    v[i]     = a[i];
+                    v[i + 8] = b[i];
+                }
+
+                /* average neighbouring bytes with rounding
+                   (the qfsrv + pextlb + paddh + psrlh sequence) */
+                for (i = 0; i < 8; i++) {
+                    s32 idx = (i + p->offset) & 15;
+                    u16 avg = (v[idx] + v[(idx + 1) & 15] + 1) >> 1;
+                    out[i] = avg;
+                }
+
+                a   += stride;
+                b   += stride;
+                out  = (u16 *)((u8 *)out + stride * 2);   /* 16-bit destination */
+            }
+
+            /* after a block of rows, skip 320 bytes (one PS2 line) */
+            a += 0x140;
+            b += 0x140;
+        }
+
+        /* second pass starts 64 bytes later in each buffer */
+        a   = p->a + 0x40;
+        b   = p->b + 0x40;
+        out = p->out + 0x40;          /* 64 halfwords = 128 bytes */
+    }
+}

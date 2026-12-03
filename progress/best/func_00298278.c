@@ -1,59 +1,57 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad[0xC];
+    s32 field_C;
+    u8 pad2[0x24];
+    s32 field_34;
+    s32 field_38;
+    u8 pad3[0x14];
+    s32 field_50;
+    s32 field_54;
+} Struct_298278;
 
-s32 func_002971B0(s32);                             /* extern */
-s32 func_00297340(s32, s32);                        /* extern */
-s32 func_00297500();                                /* extern */
+extern s32 func_002971B0(s32);
+extern s32 func_00297340(s32, s32);
+extern s32 func_00297500(void);
 
-void func_00298278(void *arg0) {
-    s32 temp_2;
-    s32 temp_3;
-    s32 temp_3_2;
-    s32 var_2;
-
-    if (func_00297340(func_00297500(), M2C_FIELD(arg0, s32 *, 0xC)) == 0) {
-        if (func_002971B0(func_00297500()) != M2C_FIELD(arg0, s32 *, 0xC)) {
-            M2C_FIELD(arg0, s32 *, 0x50) = 0;
-        } else {
-            goto block_4;
-        }
+void func_00298278(Struct_298278 *arg0) {
+    s32 v0, v1;
+    
+    v0 = func_00297500();
+    if (func_00297340(v0, arg0->field_C) != 0) {
+        goto L_2982C0;
+    }
+    
+    v0 = func_00297500();
+    v1 = func_002971B0(v0);
+    if (v1 != arg0->field_C) {
+        arg0->field_50 = 0;
     } else {
-block_4:
-        if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
-            temp_3 = M2C_FIELD(arg0, s32 *, 0x54);
-            if (temp_3 == M2C_FIELD(arg0, s32 *, 0x34)) {
-                M2C_FIELD(arg0, s32 *, 0x50) = 0;
-            } else if (temp_3 == 0) {
-                goto block_10;
+        goto L_2982C0;
+    }
+    
+L_2982C0:
+    if (arg0->field_38 == 0) {
+        arg0->field_50 = 1;
+    } else {
+        if (arg0->field_54 != arg0->field_34) {
+            if (arg0->field_54 == 0) {
+                arg0->field_50 = 1;
+            } else {
+                goto L_2982E8;
             }
         } else {
-block_10:
-            M2C_FIELD(arg0, s32 *, 0x50) = 1;
+            arg0->field_50 = 0;
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x50) == 0) {
-        temp_2 = M2C_FIELD(arg0, s32 *, 0x54);
-        var_2 = temp_2 - 1;
-        if (temp_2 > 0) {
-            goto block_17;
+    
+L_2982E8:
+    if (arg0->field_50 == 0) {
+        if (arg0->field_54 > 0) {
+            arg0->field_54--;
         }
     } else {
-        temp_3_2 = M2C_FIELD(arg0, s32 *, 0x54);
-        var_2 = temp_3_2 + 1;
-        if (temp_3_2 < M2C_FIELD(arg0, s32 *, 0x34)) {
-block_17:
-            M2C_FIELD(arg0, s32 *, 0x54) = var_2;
+        if (arg0->field_54 < arg0->field_34) {
+            arg0->field_54++;
         }
     }
 }

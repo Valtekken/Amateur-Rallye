@@ -1,172 +1,155 @@
-typedef struct { void *p0; s32 i4; void *p8; } S0;
-typedef struct { s32 i0; s32 i4; } S3;
+typedef struct {
+    void *begin;    /* 0x00 */
+    void *end;      /* 0x04 */
+    void *capacity; /* 0x08 */
+} Vec12;
 
-extern u8 D_0040E618[];
-#define FH (*(void**)((u8*)D_0040E618 - 4))
+typedef struct {
+    void *begin;
+    void *end;
+} Range;
 
-extern u32 func_00152D28(s32, u32, void*, u32);
-extern void func_00219DA8(s32, s32);
-extern u32 func_00275B08(u32, u32, u32, s32);
-extern void func_00275C30(u32, u32, void*);
-extern u32 func_00275C90(u32, u32, void*, s32);
-extern u32 func_002B1FC0(s32, u32, s32*, u32);
-extern void func_002B2028(void*);
-extern u32 func_003D2910(s32);
-extern void func_003F93CC(void*, s32, s32);
+extern void *D_0040E618;
+#define FREE_HEAD (*(void **)((char *)&D_0040E618 - 4))
 
-void func_0034BB28(S0 *arg0, u32 arg1, u32 arg2, S3 *arg3) {
-    u32 sp24;
-    u32 temp_7;
-    s32 temp_2;
-    u32 temp_5;
-    s32 sp20;
-    s32 temp_23;
-    void *var_19;
-    s32 temp_16;
-    u32 t;
-    u32 temp_17;
-    u32 temp_21;
-    void *var_16;
-    void *temp_4;
-    s32 temp_2_3;
-    void *temp_4_2;
-    s32 temp_3;
-    s32 temp_2_4;
-    s32 sp8;
-    void *var_17;
-    s32 var_18;
-    u32 temp_5_2;
-    void *sp0;
-    s32 sp4;
-    u32 temp_16_2;
-    u32 temp_18;
-    s32 temp_17_2;
-    u32 temp_3_2;
-    s32 var_16_2;
-    void *var_19_2;
-    u32 temp_3_3;
-    s32 temp_2_6;
-    void *sp;
-    void *var_17_2;
+extern void *func_002B1FC0(s32 size);
+extern void *func_003D2910(s32 size);
+extern void *func_00152D28(s32 a0);
+extern void  func_002B2028(void *p);
+extern void  func_003F93CC(void *dst, void *src, s32 nbytes);
+extern void *func_00275B08(void *dst, void *src_end, void *dst_end, s32 unused);
+extern void *func_00275C90(void *dst, s32 count, void *src_range, s32 unused);
+extern void  func_00275C30(void *dst, void *src, void *tmp_range);
+extern void  func_00219DA8(void *a, void *b);
 
-    sp24 = arg2;
-    if (arg2 != 0) {
-        temp_7 = (u32)arg0->i4;
-        if ((u32)(((s32)((u32)arg0->p8 - temp_7) * (s32)0xAAAAAAAB) >> 2) < arg2) {
-            temp_2 = (s32)(((s32)(temp_7 - (u32)arg0->p0) * (s32)0xAAAAAAAB) >> 2);
-            temp_5 = (u32)temp_2 < arg2;
-            sp20 = temp_2;
-            temp_23 = temp_2 + (temp_5 ? (s32)sp24 : sp20);
-            if (temp_23 != 0) {
-                temp_16 = temp_23 * 0xC;
-                if (temp_16 != 0) {
-                    t = func_002B1FC0(temp_16, temp_5, &sp20, temp_7);
-                    var_19 = (void*)t;
-                    if (t == 0) var_19 = (void*)func_003D2910(temp_16);
-                } else if (FH != NULL) {
-                    var_19 = FH;
-                    FH = *(void**)FH;
-                } else {
-                    var_19 = (void*)func_00152D28(0, temp_5, FH, temp_7);
-                }
+void func_0034BB28(Vec12 *vec, void *pos, u32 count, Range *src)
+{
+    u32 old_size, old_cap;
+    void *tmp_begin, *tmp_end, *tmp_cap;
+    s32 src_elems, elems_after, n, bytes;
+    void *new_buf, *mid;
+    char *p, *old_end;
+
+    if (count == 0)
+        return;
+
+    old_size = (((u32)vec->end - (u32)vec->begin) * 0xAAAAAAAB) >> 2;
+    old_cap  = (((u32)vec->capacity - (u32)vec->begin) * 0xAAAAAAAB) >> 2;
+
+    /* -------------------- fast path: enough capacity -------------------- */
+    if (old_cap - old_size >= count) {
+        tmp_begin = 0;
+        tmp_end   = 0;
+        tmp_cap   = 0;
+        src_elems = ((u32)src->end - (u32)src->begin) >> 2;
+
+        if (src_elems != 0) {
+            bytes = src_elems * 4;
+            if (bytes != 0) {
+                tmp_begin = func_002B1FC0(bytes);
+                if (tmp_begin == 0)
+                    tmp_begin = func_003D2910(bytes);
             } else {
-                var_19 = NULL;
-            }
-            temp_17 = (u32)arg0->i4;
-            temp_21 = func_00275B08(arg1, temp_17, func_00275C90(func_00275B08((u32)arg0->p0, arg1, (u32)var_19, 0), sp24, arg3, 0), 0);
-            var_16 = arg0->p0;
-            if ((u32)var_16 < temp_17) {
-                do {
-                    temp_4 = *(void**)var_16;
-                    temp_2_3 = (s32)((u32)*(void**)((u8*)var_16+8) - (u32)temp_4) >> 2;
-                    if (temp_2_3 != 0) {
-                        if ((temp_2_3 * 4) == 0) {
-                            *(void**)temp_4 = FH;
-                            FH = temp_4;
-                        } else {
-                            func_002B2028(temp_4);
-                        }
-                    }
-                    var_16 = (void*)((u8*)var_16 + 0xC);
-                } while ((u32)var_16 < temp_17);
-            }
-            temp_4_2 = arg0->p0;
-            temp_3 = (s32)(((u32)arg0->p8 - (u32)temp_4_2) * 0xAAAAAAAB) >> 2;
-            if (temp_3 != 0) {
-                if ((temp_3 * 0xC) != 0) {
-                    func_002B2028(temp_4_2);
+                if (FREE_HEAD) {
+                    tmp_begin = FREE_HEAD;
+                    FREE_HEAD = *(void **)FREE_HEAD;
                 } else {
-                    *(void**)temp_4_2 = FH;
-                    FH = temp_4_2;
+                    tmp_begin = func_00152D28(0);
                 }
             }
-            arg0->i4 = temp_21;
-            arg0->p0 = var_19;
-            arg0->p8 = (void*)((u32)var_19 + temp_23 * 0xC);
+            tmp_end = (char *)tmp_begin + ((u32)src->end - (u32)src->begin);
+            tmp_cap = (char *)tmp_begin + bytes;
+            func_003F93CC(tmp_begin, src->begin, ((u32)src->end - (u32)src->begin));
+        }
+
+        elems_after = (((u32)vec->end - (u32)pos) * 0xAAAAAAAB) >> 2;
+
+        if (count < (u32)elems_after) {
+            func_00275B08((char *)vec->end - count * 0xC, vec->end, vec->end, 0);
+
+            n = elems_after - (s32)count;
+            {
+                char *srcp = (char *)vec->end - count * 0xC;
+                char *dstp = (char *)vec->end - 0xC;
+                while (n-- > 0) {
+                    srcp -= 0xC;
+                    func_00219DA8(dstp, srcp);
+                    dstp -= 0xC;
+                }
+            }
+            vec->end = (char *)vec->end + count * 0xC;
+            func_00275C30(pos, (char *)pos + count * 0xC, &tmp_begin);
         } else {
-            sp0 = NULL;
-            sp4 = 0;
-            temp_2_4 = (s32)(arg3->i4 - arg3->i0) >> 2;
-            sp8 = 0;
-            if (temp_2_4 != 0) {
-                var_18 = temp_2_4 * 4;
-                if (var_18 != 0) {
-                    t = func_002B1FC0(var_18, arg2, (s32*)temp_7, temp_7);
-                    var_17 = (void*)t;
-                    if (t == 0) var_17 = (void*)func_003D2910(var_18);
-                } else if (FH != NULL) {
-                    var_17 = FH;
-                    FH = *(void**)FH;
-                } else {
-                    var_17 = (void*)func_00152D28(0, arg2, FH, temp_7);
-                }
-            } else {
-                var_17 = NULL;
-                var_18 = 0;
-            }
-            temp_5_2 = (u32)arg3->i0;
-            sp = (void*)&sp0;
-            *(void**)sp = var_17;
-            temp_16_2 = (u32)(arg3->i4 - arg3->i0);
-            *((void**)sp + 1) = (void*)((u32)var_17 + temp_16_2);
-            *((void**)sp + 2) = (void*)((u32)var_17 + var_18);
-            func_003F93CC(var_17, (s32)temp_5_2, (temp_16_2 >> 2) * 4);
-            temp_18 = (u32)arg0->i4;
-            temp_17_2 = (s32)(((s32)(temp_18 - arg1) * (s32)0xAAAAAAAB) >> 2);
-            *((void**)sp + 1) = (void*)((u32)var_17 + temp_16_2);
-            if (sp24 < (u32)temp_17_2) {
-                func_00275B08(temp_18 - (sp24 * 0xC), temp_18, temp_18, 0);
-                temp_3_2 = sp24 * 0xC;
-                var_17_2 = (void*)(temp_18 - temp_3_2);
-                var_16_2 = (s32)(((s32)((u32)var_17_2 - arg1) * (s32)0xAAAAAAAB) >> 2);
-                arg0->i4 = (u32)(arg0->i4 + temp_3_2);
-                if (var_16_2 > 0) {
-                    var_19_2 = (void*)(temp_18 - 0xC);
-                    do {
-                        var_17_2 = (void*)((u8*)var_17_2 - 0xC);
-                        func_00219DA8((s32)var_19_2, (s32)var_17_2);
-                        var_16_2 -= 1;
-                        var_19_2 = (void*)((u8*)var_19_2 - 0xC);
-                    } while (var_16_2 > 0);
-                }
-                func_00275C30(arg1, (sp24 * 0xC) + arg1, sp);
-            } else {
-                func_00275C90(temp_18, sp24 - (u32)temp_17_2, sp, 0);
-                temp_3_3 = (u32)arg0->i4 + ((sp24 - (u32)temp_17_2) * 0xC);
-                arg0->i4 = temp_3_3;
-                func_00275B08(arg1, temp_18, temp_3_3, 0);
-                arg0->i4 = (u32)(arg0->i4 + ((u32)temp_17_2 * 0xC));
-                func_00275C30(arg1, temp_18, sp);
-            }
-            temp_2_6 = (s32)((s32)sp8 - (s32)sp0) >> 2;
-            if (temp_2_6 != 0) {
-                if ((temp_2_6 * 4) != 0) {
-                    func_002B2028(sp0);
-                } else {
-                    *(void**)sp0 = FH;
-                    FH = sp0;
-                }
+            func_00275C90(vec->end, count - elems_after, &tmp_begin, 0);
+            vec->end = (char *)vec->end + (count - elems_after) * 0xC;
+            func_00275B08(pos, (char *)vec->end - count * 0xC, vec->end, 0);
+            vec->end = (char *)vec->end + elems_after * 0xC;
+            func_00275C30(pos, (char *)vec->end - count * 0xC, &tmp_begin);
+        }
+
+        /* free temporary buffer */
+        n = ((u32)tmp_cap - (u32)tmp_begin) >> 2;
+        if (n != 0) {
+            if (n * 4 != 0)
+                func_002B2028(tmp_begin);
+            else {
+                *(void **)tmp_begin = FREE_HEAD;
+                FREE_HEAD = tmp_begin;
             }
         }
+        return;
+    }
+
+    /* -------------------- slow path: reallocate -------------------- */
+    {
+        u32 new_cap = old_size + count;
+        bytes = (s32)(new_cap * 0xC);
+
+        if (bytes != 0) {
+            new_buf = func_002B1FC0(bytes);
+            if (new_buf == 0)
+                new_buf = func_003D2910(bytes);
+        } else {
+            if (FREE_HEAD) {
+                new_buf = FREE_HEAD;
+                FREE_HEAD = *(void **)FREE_HEAD;
+            } else {
+                new_buf = func_00152D28(0);
+            }
+        }
+
+        mid = func_00275B08(vec->begin, pos, new_buf, 0);
+        mid = func_00275C90(mid, count, src, 0);
+        mid = func_00275B08(pos, vec->end, mid, 0);
+
+        /* destroy + free old elements */
+        p = (char *)vec->begin;
+        old_end = (char *)vec->end;
+        while (p < old_end) {
+            void *blk = *(void **)p;
+            s32 nn = ((u32)*(void **)(p + 8) - (u32)blk) >> 2;
+            if (nn != 0) {
+                if (nn * 4 == 0) {
+                    *(void **)blk = FREE_HEAD;
+                    FREE_HEAD = blk;
+                } else {
+                    func_002B2028(blk);
+                }
+            }
+            p += 0xC;
+        }
+
+        if (old_cap != 0) {
+            if (old_cap * 0xC != 0)
+                func_002B2028(vec->begin);
+            else {
+                *(void **)vec->begin = FREE_HEAD;
+                FREE_HEAD = vec->begin;
+            }
+        }
+
+        vec->begin    = new_buf;
+        vec->end      = mid;
+        vec->capacity = (char *)new_buf + new_cap * 0xC;
     }
 }

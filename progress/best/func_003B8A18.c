@@ -1,59 +1,55 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern f32 D_00426508[];
+extern void *D_002AD530(void *, void *, s32);
+extern s32 *D_002AD5A8(s32);
 
-M2C_UNK D_002AD530(void *, void *, s32);            /* extern */
-s32 *D_002AD5A8(s32);                               /* extern */
-extern M2C_UNK D_00426508;
+typedef struct {
+    f32 a, b, c;
+    s32 d;
+    s32 e;
+} Elem;
 
-void *func_003B8A18(void *arg0, s32 arg1) {
+void *func_003B8A18(u8 *arg0, s32 arg1) {
+    Elem *old;
     s32 *temp_2_2;
+    Elem *data;
     s32 temp_6;
     s32 var_4;
-    void *temp_2;
-    void *temp_5;
-    void *temp_5_2;
-    void *var_2;
-    void *var_3;
+    Elem *var_3;
+    Elem *var_2;
+    Elem *temp_2;
+    f32 z0, z1, z2;
 
-    temp_5_2 = M2C_FIELD(arg0, void **, 0x4C);
-    if (temp_5_2 != NULL) {
-        temp_6 = M2C_FIELD(temp_5_2, s32 *, -0x10) * 0x14;
-        temp_2 = temp_6 + temp_5_2;
-        var_2 = temp_2 - 0x14;
-        if (temp_5_2 != temp_2) {
+    old = *(Elem **)(arg0 + 0x4C);
+    if (old != NULL) {
+        temp_6 = *(s32 *)((u8 *)old - 0x10) * (s32)sizeof(Elem);
+        temp_2 = (Elem *)((u8 *)old + temp_6);
+        var_2 = (Elem *)((u8 *)temp_2 - sizeof(Elem));
+        if (old != temp_2) {
             do {
-                var_2 -= 0x14;
-            } while (temp_5_2 != var_2);
+                var_2 = (Elem *)((u8 *)var_2 - sizeof(Elem));
+            } while (old != var_2);
         }
-        D_002AD530(temp_5_2 - 0x10, temp_5_2, temp_6);
+        D_002AD530((u8 *)old - 0x10, old, temp_6);
     }
-    temp_2_2 = D_002AD5A8((arg1 * 0x14) + 0x10);
-    temp_5 = temp_2_2 + 0x10;
+    temp_2_2 = D_002AD5A8(arg1 * (s32)sizeof(Elem) + 0x10);
+    data = (Elem *)(temp_2_2 + 4);
     var_4 = arg1 - 1;
     *temp_2_2 = arg1;
-    var_3 = temp_5;
+    var_3 = data;
     if (arg1 != 0) {
+        z0 = D_00426508[0];
+        z1 = D_00426508[1];
+        z2 = D_00426508[2];
         do {
-            M2C_FIELD(var_3, f32 *, 0) = (f32) M2C_FIELD(&D_00426508, f32 *, 0);
+            var_3->a = z0;
             var_4 -= 1;
-            M2C_FIELD(var_3, f32 *, 4) = (f32) M2C_FIELD(&D_00426508, f32 *, 4);
-            M2C_FIELD(var_3, f32 *, 8) = (f32) M2C_FIELD(&D_00426508, f32 *, 8);
-            M2C_FIELD(var_3, s32 *, 0xC) = 0;
-            M2C_FIELD(var_3, s32 *, 0x10) = -1;
-            var_3 += 0x14;
+            var_3->b = z1;
+            var_3->c = z2;
+            var_3->d = 0;
+            var_3->e = -1;
+            var_3 += 1;
         } while (var_4 != -1);
     }
-    M2C_FIELD(arg0, void **, 0x4C) = temp_5;
-    return temp_5;
+    *(Elem **)(arg0 + 0x4C) = data;
+    return data;
 }

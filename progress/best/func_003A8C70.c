@@ -1,36 +1,22 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O0 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { s32 *begin, *end, *cap; } V;
+extern u32 func_003AF400(V *);
+extern s32 func_003A8640(V *);
+extern s32 *func_003AF580(V *, u32, s32 *, s32 *);
+extern void func_003A5A48(s32 *, s32 *);
+extern void func_003A8C10(V *, s32 *, s32);
 
-M2C_UNK func_003A5A48(s32, s32);                    /* extern */
-s32 func_003A8640(void *);                          /* extern */
-M2C_UNK func_003A8C10(void *, s32, s32);            /* extern */
-u32 func_003AF400(void *);                          /* extern */
-s32 func_003AF580(void *, u32, s32, s32);           /* extern */
-
-void func_003A8C70(void *arg0, u32 arg1) {
-    s32 sp0;
-    s32 sp4;
-    s32 temp_2;
-
+void func_003A8C70(register V *arg0, register u32 arg1) {
+    register s32 sp0;
+    s32 sp0_spill;
+    s32 *sp4;
     if (func_003AF400(arg0) < arg1) {
         sp0 = func_003A8640(arg0);
-        temp_2 = func_003AF580(arg0, arg1, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4));
-        sp4 = temp_2;
-        func_003A5A48(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4));
-        func_003A8C10(arg0, M2C_FIELD(arg0, s32 *, 0), (s32) (M2C_FIELD(arg0, s32 *, 8) - M2C_FIELD(arg0, s32 *, 0)) >> 3);
-        M2C_FIELD(arg0, s32 *, 0) = temp_2;
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (sp4 + (sp0 * 8));
-        M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 0) + (arg1 * 8));
+        sp0_spill = sp0;
+        sp4 = func_003AF580(arg0, arg1, arg0->begin, arg0->end);
+        func_003A5A48(arg0->begin, arg0->end);
+        func_003A8C10(arg0, arg0->begin, ((s32)(s8*)arg0->cap - (s32)(s8*)arg0->begin) >> 3);
+        arg0->begin = sp4;
+        arg0->end = (s32 *)((s32)(s8*)sp4 + sp0_spill * 8);
+        arg0->cap = (s32 *)((s32)(s8*)arg0->begin + arg1 * 8);
     }
 }

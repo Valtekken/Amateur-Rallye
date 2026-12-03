@@ -1,53 +1,85 @@
-typedef struct S { u64 unk00; u8 pad08[0xC]; u8 *p14; s32 unk18, unk1C, unk20; } S;
+typedef struct S {
+    u64  flags;
+    u8   pad[12];
+    u8  *unk14;
+    u8  *unk18;
+    u8  *unk1C;
+    u8  *unk20;
+} S;
+
 extern s32 func_003D7F50(S *, s32, u32);
 extern s32 func_003D8418(S *, u8 *, u32);
 extern s32 func_003DE6B8(S *, u8 *, u32);
 extern void func_003F931C(u8 *, u8 *, u32);
-u32 func_003DEFA0(S *arg0, u8 *arg1, u32 arg2) {
-    u8 *p, *src, *dst, *q;
-    u32 v16, v17, v18, v22, rem, i;
+
+u32 func_003DEFA0(S *s, u8 *src, u32 len) {
+    u8 *p14;
+    u32 v22, v16, rem, v17;
     s32 t;
-    v22 = 0; src = arg1; v18 = arg2;
-    if (arg2 == 0) return 0;
-    p = arg0->p14; dst = p;
-    v16 = (u32)(arg0->unk18 - (s32)p);
-    if ((arg0->unk00 & 0xA00) == 0xA00) {
-        v16 = (u32)(arg0->unk20 - (s32)p);
-        if (v16 < arg2) {
-            q = src + arg2;
-            if (src < q) {
-                do {
-                    q--;
-                    if (*q == 0xA) { v22 = 1; v16 = (u32)(q - src) + 1; break; }
-                } while (src < q);
+    u8 *walk;
+
+    if (len == 0) {
+        return 0;
+    }
+    v22 = 0;
+    rem = len;
+    p14 = s->unk14;
+    walk = src;
+
+    if (((u32)s->flags & 0xA00u) == 0xA00u) {
+        v16 = (u32)(s->unk18 - p14);
+        v16 = (u32)(s->unk20 - p14);
+        if (v16 < len) {
+            u8 *q = src + len;
+            while (src < q) {
+                q--;
+                if (*q == 0x0A) {
+                    v22 = 1;
+                    v16 = (u32)(q - src) + 1u;
+                    break;
+                }
             }
         }
     }
+
     if (v16 != 0) {
-        if (arg2 < v16) v16 = arg2;
-        if (v16 >= 0x15) {
-            func_003F931C(dst, src, v16);
-            src += v16;
-            rem = arg2 - v16;
-        } else {
-            i = v16 - 1;
-            rem = arg2 - v16;
-            if ((s32)i >= 0) {
-                do { *dst = *src; i--; dst++; src++; } while ((s32)i >= 0);
-            }
+        if (len < v16) {
+            v16 = len;
         }
-        v18 = rem;
-        arg0->p14 = p + v16;
+        rem = len - v16;
+        if (v16 >= 0x15u) {
+            func_003F931C(p14, src, v16);
+            walk = src + v16;
+        } else {
+            s32 i = (s32)v16 - 1;
+            if (i >= 0) {
+                do {
+                    *p14++ = *walk++;
+                } while (--i >= 0);
+            }
+            walk = src + v16;
+        }
+        s->unk14 = p14 + v16;
     }
-    if (v18 + v22 != 0) {
-        if (func_003D7F50(arg0, -1, rem) == -1) return arg2 - v18;
-        v17 = 0;
-        t = arg0->unk20 - arg0->unk1C;
-        if ((u32)t >= 0x80) v17 = v18 % (u32)t;
-        v16 = v18 - v17;
-        if (func_003DE6B8(arg0, src, v16) == -1) return arg2 - v18;
-        v18 = v17;
-        if (v18 != 0) v18 -= func_003D8418(arg0, src + v16, v18);
+
+    if (rem + v22 != 0) {
+        if (func_003D7F50(s, -1, rem) == -1) {
+            return len - rem;
+        }
+        t = (s32)(s->unk20 - s->unk1C);
+        if ((u32)t >= 0x80u) {
+            v17 = rem % (u32)t;
+        } else {
+            v17 = 0;
+        }
+        v16 = rem - v17;
+        if (func_003DE6B8(s, walk, v16) == -1) {
+            return len - rem;
+        }
+        rem = v17;
+        if (rem != 0) {
+            rem -= func_003D8418(s, walk + v16, rem);
+        }
     }
-    return arg2 - v18;
+    return len - rem;
 }

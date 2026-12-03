@@ -18,6 +18,9 @@ void *func_003ADA88(register void *arg0, register s32 arg1) {
     *(s32 *)((char *)arg0 + 4) = s.ret;
     func_003B2048(&s.ret, (char *)arg0 + 4, 0);
     register void *r = arg0;
+    goto L1;
+L1: goto L2;
+L2:
     func_003A4418(arg1, 2);
     return r;
 }

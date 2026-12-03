@@ -1,19 +1,10 @@
-/* machine draft (m2c) for ee-gcc-2.95.3 -O1 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK func_003F94D0(s32, s8, s32, s8);            /* extern */
+extern s8 func_003F94D0(s32, s8, s32, s32);
 
 void func_003D09E0(s32 arg0, s32 arg1, s8 arg2, s32 arg3) {
-    func_003F94D0(arg0 + 0x10 + arg1, arg2, arg3, arg2);
+    volatile s8 dead;
+    arg0 += 0x10;
+    s32 ext = (s32)(s8)arg2;
+    arg0 += arg1;
+    dead = ext;
+    func_003F94D0(arg0, ext, arg3, arg3);
 }

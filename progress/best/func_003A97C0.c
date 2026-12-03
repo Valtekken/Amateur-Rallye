@@ -1,20 +1,7 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 x, y, z; } Vec3;
+extern void func_003A5BC8(s32, f32, f32, f32);
 
-M2C_UNK func_003A5BC8(s32, f32, f32, f32);          /* extern */
-
-s32 func_003A97C0(s32 arg0, void *arg1, void *arg2) {
-    func_003A5BC8(arg0, M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(arg2, f32 *, 0), M2C_FIELD(arg1, f32 *, 4) - M2C_FIELD(arg2, f32 *, 4), M2C_FIELD(arg1, f32 *, 8) - M2C_FIELD(arg2, f32 *, 8));
+s32 func_003A97C0(register s32 arg0, register Vec3 *arg1, register Vec3 *arg2) {
+    func_003A5BC8(arg0, arg1->x - arg2->x, arg1->y - arg2->y, arg1->z - arg2->z);
     return arg0;
 }

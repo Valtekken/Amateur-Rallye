@@ -1,130 +1,130 @@
 #include "context.h"
 
-typedef struct TreeNode00212A48 {
-    /* 0x00 */ struct TreeNode00212A48 *unk0;
-    /* 0x04 */ struct TreeNode00212A48 *unk4;
-    /* 0x08 */ struct TreeNode00212A48 *unk8;
-    /* 0x0C */ struct TreeNode00212A48 *unkC;
-    /* 0x10 */ u32 unk10;
-} TreeNode00212A48;
+typedef struct TreeNode {
+    /* 0x00 */ struct TreeNode *unk0;
+    /* 0x04 */ struct TreeNode *parent;
+    /* 0x08 */ struct TreeNode *left;
+    /* 0x0C */ struct TreeNode *right;
+    /* 0x10 */ u32              key;
+} TreeNode;
 
 typedef struct {
-    /* 0x00 */ TreeNode00212A48 *unk0;
-} TreeRoot00212A48;
+    /* 0x00 */ TreeNode *root;          // header node
+} TreeRoot;
 
 typedef struct {
-    /* 0x00 */ TreeNode00212A48 *node;
-    /* 0x04 */ s32 found;
-} SearchResult00212A48;
+    /* 0x00 */ TreeNode *node;
+    /* 0x04 */ s32       found;
+} SearchResult;
 
-extern void func_002126C8(TreeNode00212A48 **out_node);
+extern void func_002126C8(TreeNode **out);
 
-SearchResult00212A48 *func_00212A48(SearchResult00212A48 *arg0, TreeRoot00212A48 *arg1, u32 *arg2) {
-    TreeNode00212A48 *head = arg1->unk0;
-    TreeNode00212A48 *cur = head;
-    TreeNode00212A48 *node = head->unk4;
-    TreeNode00212A48 *cand;
-    TreeNode00212A48 *walk;
-    s32 is_less = 1;
-    u32 key;
+SearchResult *func_00212A48(SearchResult *result, TreeRoot *tree, u32 *pkey)
+{
+    TreeNode *header = tree->root;
+    TreeNode *cur    = header;
+    TreeNode *node   = header->parent;          // real root
+    s32       is_less = 1;
+    u32       key;
 
+    /* classic BST descent, remembering the last comparison */
     if (node != NULL) {
-        key = *arg2;
+        key = *pkey;
         cur = node;
         do {
-            is_less = (key < cur->unk10);
-            if (is_less) {
-                node = cur->unk8;
-            } else {
-                node = cur->unkC;
-            }
-            if (node != NULL) {
+            is_less = (key < cur->key);
+            node = is_less ? cur->left : cur->right;
+            if (node != NULL)
                 cur = node;
-            }
         } while (node != NULL);
     }
 
-    cand = cur;
+    TreeNode *cand = cur;
+
     if (is_less) {
-        TreeNode00212A48 *begin = head->unk8;
+        TreeNode *begin = header->left;         // leftmost / begin sentinel
+
+        /* key would be the new minimum */
         if (cur == begin) {
-            TreeNode00212A48 *tmp = begin;
+            TreeNode *tmp;
             func_002126C8(&tmp);
-            arg0->node = tmp;
-            arg0->found = 1;
-            return arg0;
+            result->node  = tmp;
+            result->found = 1;
+            return result;
         }
 
+        /* find the predecessor of cur (the greatest node < key) */
         if (cur->unk0 == NULL) {
-            TreeNode00212A48 *parent = cur->unk4;
-            if (parent->unk4 == cur) {
-                cand = cur->unkC;
+            TreeNode *parent = cur->parent;
+            if (parent->parent == cur) {        // cur is left child of its parent?
+                cand = cur->right;
             } else {
-                walk = cur;
-                if (walk->unk8 == NULL) {
-                    parent = walk->unk4;
+                /* walk up while we are a left child, then take the parent */
+                TreeNode *walk = cur;
+                if (walk->left == NULL) {
+                    parent = walk->parent;
+                    while (parent->left == walk) {
+                        walk   = parent;
+                        parent = parent->parent;
+                    }
+                    cand = parent;
                 } else {
-                    walk = walk->unk8;
-                    if (walk->unkC == NULL) {
-                        while (parent->unk8 == walk) {
-                            walk = parent;
-                            parent = parent->unk4;
+                    /* go left, then as far right as possible */
+                    walk = walk->left;
+                    if (walk->right == NULL) {
+                        parent = cur->parent;
+                        while (parent->left == walk) {
+                            walk   = parent;
+                            parent = parent->parent;
                         }
                         cand = parent;
                     } else {
-                        walk = walk->unkC;
-                        while (walk->unkC != NULL) {
-                            walk = walk->unkC;
-                        }
+                        walk = walk->right;
+                        while (walk->right != NULL)
+                            walk = walk->right;
                         cand = walk;
                     }
                 }
-                if (walk->unk8 == NULL) {
-                    while (parent->unk8 == walk) {
-                        walk = parent;
-                        parent = parent->unk4;
-                    }
-                    cand = parent;
-                }
             }
         } else {
-            walk = cur;
-            if (walk->unk8 == NULL) {
-                TreeNode00212A48 *parent = walk->unk4;
-                while (parent->unk8 == walk) {
-                    walk = parent;
-                    parent = parent->unk4;
+            /* same predecessor walk, slightly different entry point */
+            TreeNode *walk = cur;
+            if (walk->left == NULL) {
+                TreeNode *parent = walk->parent;
+                while (parent->left == walk) {
+                    walk   = parent;
+                    parent = parent->parent;
                 }
                 cand = parent;
             } else {
-                walk = walk->unk8;
-                if (walk->unkC == NULL) {
-                    TreeNode00212A48 *parent = cur->unk4;
-                    while (parent->unk8 == walk) {
-                        walk = parent;
-                        parent = parent->unk4;
+                walk = walk->left;
+                if (walk->right == NULL) {
+                    TreeNode *parent = cur->parent;
+                    while (parent->left == walk) {
+                        walk   = parent;
+                        parent = parent->parent;
                     }
                     cand = parent;
                 } else {
-                    walk = walk->unkC;
-                    while (walk->unkC != NULL) {
-                        walk = walk->unkC;
-                    }
+                    walk = walk->right;
+                    while (walk->right != NULL)
+                        walk = walk->right;
                     cand = walk;
                 }
             }
         }
     }
 
-    if (cand->unk10 < *arg2) {
-        TreeNode00212A48 *tmp = cand;
+    /* final decision: is cand still strictly less than the search key? */
+    if (cand->key < *pkey) {
+        TreeNode *tmp;
         func_002126C8(&tmp);
-        arg0->node = tmp;
-        arg0->found = 1;
-        return arg0;
+        result->node  = tmp;
+        result->found = 1;
+    } else {
+        result->node  = cand;
+        result->found = 0;
     }
 
-    arg0->node = cand;
-    arg0->found = 0;
-    return arg0;
+    return result;
 }
