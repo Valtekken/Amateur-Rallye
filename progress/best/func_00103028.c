@@ -32,6 +32,7 @@ typedef struct {
 } Arg1;
 
 void func_00103028(Obj *o, Arg1 *a1) {
+    volatile char pad[0x10];
     char buf[32];
     f32 sp20, sp24, sp28;
     f32 row[4];
@@ -42,7 +43,6 @@ void func_00103028(Obj *o, Arg1 *a1) {
     f32 qx, qy, qz, qw;
     f32 *p;
     f32 *m_out;
-    f32 *r;
 
     if (o->field28 == 0) {
         key = func_001E3650(func_001E4280(), (s32)((char *)o + 0x10));
@@ -75,7 +75,6 @@ void func_00103028(Obj *o, Arg1 *a1) {
     if (o->field18 != 0) o->field20 = o->field20 + o->field1C;
     else o->field20 = o->field20 - o->field1C;
 
-    r = row;
     row[0] = 1.0f; row[1] = 0.0f; row[2] = 0.0f; row[3] = 0.0f;
     m_out = (f32 *)((char *)a1->ptr50 + 0x20);
     m_out[0] = row[0]; m_out[1] = row[1]; m_out[2] = row[2]; m_out[3] = row[3];
@@ -118,12 +117,11 @@ void func_00103028(Obj *o, Arg1 *a1) {
     func_00152108((char *)a1->ptr50 + 0x20, mat, (char *)a1->ptr50 + 0x20);
 
     m_out = (f32 *)((char *)a1->ptr50 + 0x20);
-    m_out[12] = sp20; m_out[13] = sp24; m_out[14] = sp28; m_out[15] = 1.0f;
+    m_out[12] = sp20; m_out[13] = sp24; m_out[15] = 1.0f;
 
     if (o->field24 != 0) {
         row[0] = 0.0f; row[1] = -1.0f; row[2] = 0.0f; row[3] = 0.0f;
         m_out = (f32 *)((char *)a1->ptr50 + 0x30);
         m_out[0] = row[0]; m_out[1] = row[1]; m_out[2] = row[2]; m_out[3] = row[3];
     }
-    (void)r;
 }

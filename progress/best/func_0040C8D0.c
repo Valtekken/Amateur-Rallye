@@ -1,4 +1,13 @@
-s64 func_0040C8D0(s64 arg0, s64 arg1, s32 arg2, s32 arg3) {
-    s64 r = arg0 + arg1;
-    return r;
+extern u8 D_0048CDF0[256];
+
+s32 func_0040C8D0(s32 a0_lo, s32 a1_lo, s32 a2, s32 a3) {
+    s32 neg0 = 0;
+    s32 neg1 = 0;
+    s32 r_lo = 0, r_hi = 0;
+    
+    if (a0_lo < 0) {
+        neg0 = 1;
+    }
+    
+    return r_lo;
 }

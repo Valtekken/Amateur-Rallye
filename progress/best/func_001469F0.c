@@ -1,105 +1,80 @@
-typedef struct {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-} Vec2f;
+typedef struct { f32 x, y; } Vec2f;
+typedef struct { void *pad; Vec2f *cur, *end; } Vec2fList;
+extern f32 D_0040E5E0;
+extern f32 D_0040E5E4;
+extern void func_001565D0(Vec2fList *, const Vec2f *);
 
-typedef struct {
-    /* 0x00 */ u8               pad[4];
-    /* 0x04 */ Vec2f           *cur;
-    /* 0x08 */ Vec2f           *end;
-} Vec2fList;
-
-extern f32 D_0040E5E0;   // hx
-extern f32 D_0040E5E4;   // hy
-extern void func_001565D0(Vec2fList *list, const Vec2f *pt);
-
-static s32 calc_outcode(f32 x, f32 y, f32 hx, f32 hy)
+void func_001469F0(const Vec2f *p0, const Vec2f *p1, Vec2fList *list, f32 ox, f32 oy)
 {
-    s32 code = 0;
+    Vec2f s0, s1, pt0, pt1;
+    s32 code0, code1;
 
-    if (y > hy)
-        code = 1;               // top
-    else if (y < -hy)
-        code = 2;               // bottom
+    s0.y = p0->y;
+    s0.x = p0->x;
+    s1.y = p1->y;
+    s1.x = p1->x;
 
-    if (x > hx)
-        code |= 4;              // right
-    else if (x < -hx)
-        code |= 8;              // left
+    code0 = 0;
+    if (s0.y > D_0040E5E4) code0 = 1;
+    else if (s0.y < -D_0040E5E4) code0 = 2;
+    if (s0.x > D_0040E5E0) code0 |= 4;
+    else if (s0.x < -D_0040E5E0) code0 |= 8;
 
-    return code;
-}
-
-static void push_vec2f(Vec2fList *list, const Vec2f *pt)
-{
-    Vec2f *cur = list->cur;
-
-    if (cur != list->end) {
-        if (cur != NULL) {
-            *cur = *pt;
-        }
-        list->cur = (Vec2f *)((u8 *)cur + 8);
-    } else {
-        func_001565D0(list, pt);
-    }
-}
-
-void func_001469F0(const Vec2f *p0, const Vec2f *p1, Vec2fList *list,
-                   f32 ox, f32 oy)
-{
-    f32 hx = D_0040E5E0;
-    f32 hy = D_0040E5E4;
-
-    f32 x0 = p0->x;
-    f32 y0 = p0->y;
-    f32 x1 = p1->x;
-    f32 y1 = p1->y;
-
-    s32 code0 = calc_outcode(x0, y0, hx, hy);
-    s32 code1 = calc_outcode(x1, y1, hx, hy);
+    code1 = 0;
+    if (s1.y > D_0040E5E4) code1 = 1;
+    else if (s1.y < -D_0040E5E4) code1 = 2;
+    if (s1.x > D_0040E5E0) code1 |= 4;
+    else if (s1.x < -D_0040E5E0) code1 |= 8;
 
     for (;;) {
-        s32 out;
         f32 cx, cy;
+        s32 out;
 
-        /* completely inside → emit both endpoints (with offset) */
         if ((code0 | code1) == 0) {
-            Vec2f a = { x0 + ox, y0 + oy };
-            Vec2f b = { x1 + ox, y1 + oy };
-            push_vec2f(list, &a);
-            push_vec2f(list, &b);
+            pt0.x = s0.x + ox;
+            pt0.y = s0.y + oy;
+            pt1.x = s1.x + ox;
+            pt1.y = s1.y + oy;
+
+            { Vec2f *cur = list->cur;
+              if (cur != list->end) {
+                  if (cur != NULL) { cur->x = pt0.x; cur->y = pt0.y; }
+                  list->cur = cur + 1;
+              } else {
+                  func_001565D0(list, &pt0);
+              } }
+            { Vec2f *cur = list->cur;
+              if (cur != list->end) {
+                  if (cur != NULL) { cur->x = pt1.x; cur->y = pt1.y; }
+                  list->cur = cur + 1;
+              } else {
+                  func_001565D0(list, &pt1);
+              } }
             return;
         }
+        if ((code0 & code1) != 0) return;
 
-        /* trivial reject */
-        if ((code0 & code1) != 0)
-            return;
-
-        /* pick an endpoint that is outside */
         out = code0 ? code0 : code1;
 
-        if (out & 1) {                  /* top */
-            cy = hy;
-            cx = x0 + (x1 - x0) * (hy - y0) / (y1 - y0);
-        } else if (out & 2) {           /* bottom */
-            cy = -hy;
-            cx = x0 + (x1 - x0) * (-hy - y0) / (y1 - y0);
-        } else if (out & 4) {           /* right */
-            cx = hx;
-            cy = y0 + (y1 - y0) * (hx - x0) / (x1 - x0);
-        } else {                        /* left */
-            cx = -hx;
-            cy = y0 + (y1 - y0) * (-hx - x0) / (x1 - x0);
-        }
+        if (out & 1) { cy = D_0040E5E4; cx = s0.x + (s1.x - s0.x) * (D_0040E5E4 - s0.y) / (s1.y - s0.y); }
+        else if (out & 2) { cy = -D_0040E5E4; cx = s0.x + (s1.x - s0.x) * (-D_0040E5E4 - s0.y) / (s1.y - s0.y); }
+        else if (out & 4) { cx = D_0040E5E0; cy = s0.y + (s1.y - s0.y) * (D_0040E5E0 - s0.x) / (s1.x - s0.x); }
+        else { cx = -D_0040E5E0; cy = s0.y + (s1.y - s0.y) * (-D_0040E5E0 - s0.x) / (s1.x - s0.x); }
 
         if (out == code0) {
-            x0 = cx;
-            y0 = cy;
-            code0 = calc_outcode(x0, y0, hx, hy);
+            s0.x = cx; s0.y = cy;
+            code0 = 0;
+            if (s0.y > D_0040E5E4) code0 = 1;
+            else if (s0.y < -D_0040E5E4) code0 = 2;
+            if (s0.x > D_0040E5E0) code0 |= 4;
+            else if (s0.x < -D_0040E5E0) code0 |= 8;
         } else {
-            x1 = cx;
-            y1 = cy;
-            code1 = calc_outcode(x1, y1, hx, hy);
+            s1.x = cx; s1.y = cy;
+            code1 = 0;
+            if (s1.y > D_0040E5E4) code1 = 1;
+            else if (s1.y < -D_0040E5E4) code1 = 2;
+            if (s1.x > D_0040E5E0) code1 |= 4;
+            else if (s1.x < -D_0040E5E0) code1 |= 8;
         }
     }
 }
