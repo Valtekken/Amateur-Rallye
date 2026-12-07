@@ -14,7 +14,6 @@ typedef struct Vec { s32 *begin; s32 *end; s32 *cap; } Vec;
 void func_00138A08(void) {
     Vec *v;
     s32 i;
-    char sp[0x10];
     char buf[0x10];
     s32 k;
 
@@ -28,17 +27,17 @@ void func_00138A08(void) {
         s32 (*fn)(void *, s32, s32) = *(s32 (**)(void *, s32, s32))((char *)vt + 0x2C);
         s32 r = fn((char *)obj + *(s16 *)((char *)vt + 0x28), 0x4C, i);
         s32 *end;
-        func_001D2458(sp, (const char *)r);
+        func_001D2458(buf, (const char *)r);
         end = v->end;
         if (end != v->cap) {
             if (end != 0) {
-                func_001D2488((s32)end, sp);
+                func_001D2488((s32)end, buf);
             }
             v->end = end + 1;
         } else {
-            func_001535C8(v, (s32)end, sp);
+            func_001535C8(v, (s32)end, buf);
         }
-        D_002AD390((void *)*(s32 *)sp);
+        D_002AD390((void *)*(s32 *)buf);
     }
     k = func_001E4280();
     func_001D4040(buf, D_0044ABC0);

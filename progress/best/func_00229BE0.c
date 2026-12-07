@@ -1,33 +1,41 @@
-extern void func_002B2028(void *);
-extern void *D_002AD408(s32);
-extern void *func_002B1FC0(s32);
-extern void *func_003D2910(s32);
-
-void func_00229C98(void **arg0) {
-    void *node = *arg0;
-    void *next = *(void **)((u8 *)node + 4);
-    void *prev = *(void **)node;
-    *(void **)next = prev;
-    *(void **)((u8 *)prev + 4) = next;
-    func_002B2028(node);
-}
+extern void *D_002AD408(int);
+extern void *func_002B1FC0(int);
+extern void *func_003D2910(int);
 
 void func_00229BE0(void *arg0, void *arg1) {
-    void *newnode = D_002AD408(0xC);
-    *(f32 *)newnode = *(f32 *)arg1;
-    *(f32 *)((u8 *)newnode + 4) = *(f32 *)((u8 *)arg1 + 4);
-    *(f32 *)((u8 *)newnode + 8) = *(f32 *)((u8 *)arg1 + 8);
-    void *list = *(void **)((u8 *)arg0 + 4);
-    void *result = func_002B1FC0(0xC);
-    if (result == 0) {
-        result = func_003D2910(0xC);
+    struct {
+        void *sp0;
+        int pad[3];
+        void *head;
+    } stk;
+    void *node;
+    void *p;
+    void *payload;
+    void *list;
+    f32 f0, f1, f2;
+
+    payload = D_002AD408(0xC);
+    f2 = *(float *)((char *)arg1 + 8);
+    f0 = *(float *)((char *)arg1 + 0);
+    f1 = *(float *)((char *)arg1 + 4);
+    list = *(void **)((char *)arg0 + 4);
+    *(float *)((char *)payload + 0) = f0;
+    *(float *)((char *)payload + 4) = f1;
+    *(float *)((char *)payload + 8) = f2;
+    stk.head = list;
+
+    node = func_002B1FC0(0xC);
+    p = (char *)node + 8;
+    if (node == 0) {
+        node = func_003D2910(0xC);
+        p = (char *)node + 8;
     }
-    void *inner = (u8 *)result + 8;
-    if (inner != 0) {
-        *(void **)((u8 *)result + 8) = newnode;
+    if (p != 0) {
+        *(void **)((char *)node + 8) = payload;
     }
-    *(void **)result = list;
-    *(void **)((u8 *)result + 4) = *(void **)((u8 *)list + 4);
-    **(void ***)((u8 *)list + 4) = result;
-    *(void **)((u8 *)list + 4) = result;
+    *(void **)node = stk.head;
+    *(void **)((char *)node + 4) = *(void **)((char *)stk.head + 4);
+    *(void **)(*(void **)((char *)stk.head + 4)) = node;
+    *(void **)((char *)stk.head + 4) = node;
+    stk.sp0 = node;
 }

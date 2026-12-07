@@ -68,12 +68,11 @@ s32 func_0020DB28(V3 *out, s32 n, V3 *in, s32 m, V3 *clip) {
                     p->x = b[0];
                     p->y = b[1];
                     p->z = b[2];
-                    count += 1;
                 } else {
                     func_0020DA20(a, b, c, d, (f32 *)o);
                     o++;
-                    count += 1;
                 }
+                count += 1;
             } else if (in2) {
                 func_0020DA20(a, b, c, d, (f32 *)o);
                 o++;

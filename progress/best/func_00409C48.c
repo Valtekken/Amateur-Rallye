@@ -9,10 +9,11 @@ s32 func_00409C48(void) {
     goto check;
 loop:
     {
-        volatile s32 i = 0x100000;
+        s32 i = 0x100000;
+        s32 end = -1;
         do {
             i--;
-        } while (i != -1);
+        } while (i != end);
     }
 check:
     res = func_00405CC0(p, 0x80000003, 0);

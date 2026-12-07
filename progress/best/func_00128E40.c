@@ -1,21 +1,23 @@
 extern void *D_002AD408(s32);
-extern void *func_0011DA70(void *);
-extern s32 func_00194C40(void *, s32);
-extern void func_00194BB0(s32, s32);
 extern void D_002AD390(void *);
-extern void func_00129530(void *);
 extern void func_00129038(void *);
 extern void func_00129068(void *);
-extern void func_003F9698(char *);
+extern void func_00129530(void *);
 extern void *func_0017E620(void);
 extern volatile unsigned char func_001D2458(void *, const char *);
 extern void func_001E3FE0(s32, void *, void *);
+extern s32 func_001E4280(void);
+extern void *func_00194C40(void);
+extern void func_00194BB0(void *, s32);
 extern char D_004486D8[];
 extern char D_00448BF8[];
 extern char D_00444878[];
 extern char D_00448C20[];
 
-void func_00128E40(void *arg0) {
+typedef struct { s32 a, b, c, d; } Obj4;
+extern Obj4 *func_0011DA70(Obj4 *, s32);
+
+void func_00128E40(char *arg0) {
     s32 sp0[4];
     s32 sp10[4];
     s32 sp20[4];
@@ -26,12 +28,12 @@ void func_00128E40(void *arg0) {
     void *sp10p;
     void *sp20p;
     char *str;
-    void *h;
-    s32 r;
+    Obj4 *h;
+    void *r;
 
-    h = func_0011DA70(D_002AD408(0x10));
-    r = func_00194C40(h, 0x1A);
-    ((s32 *)arg0)[0xC / 4] = r;
+    h = func_0011DA70((Obj4 *)D_002AD408(0x10), 0x1A);
+    *(void **)(arg0 + 0xC) = h;
+    r = func_00194C40();
     func_00194BB0(r, 0);
     k = func_001E4280();
     func_001D2458(sp0, D_004486D8);

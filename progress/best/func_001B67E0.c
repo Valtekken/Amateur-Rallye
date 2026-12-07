@@ -17,12 +17,7 @@ s32 func_001B67E0(void *arg0) {
     *(f32 *)(temp_3 + 4) = temp_f5;
     f32 temp_f3 = *(f32 *)((char *)temp_2_3 + 8);
     *(f32 *)(temp_3 + 8) = temp_f3;
-    if (*(s32 *)((char *)arg0 + 0xA4) != 0) {
-        *(f32 *)((char *)arg0 + 0x70) = 0.0f;
-        void *temp_2_4 = (char *)arg0 + 0x70;
-        *(s32 *)((char *)temp_2_4 + 8) = 0;
-        *(s32 *)((char *)temp_2_4 + 4) = 0;
-    } else {
+    if (*(s32 *)((char *)arg0 + 0xA4) == 0) {
         void *temp_2_5 = (char *)arg0 + 0x94;
         void *temp_3_2 = (char *)arg0 + 0x70;
         f32 temp_f4 = 1.0f / *(f32 *)((char *)arg0 + 0xA0);
@@ -33,6 +28,11 @@ s32 func_001B67E0(void *arg0) {
         *(f32 *)((char *)arg0 + 0x70) = temp_f0 * temp_f4;
         *(f32 *)((char *)temp_3_2 + 4) = temp_f1 * temp_f4;
         *(f32 *)((char *)temp_3_2 + 8) = sp8;
+    } else {
+        *(f32 *)((char *)arg0 + 0x70) = 0.0f;
+        void *temp_2_4 = (char *)arg0 + 0x70;
+        *(s32 *)((char *)temp_2_4 + 8) = 0;
+        *(s32 *)((char *)temp_2_4 + 4) = 0;
     }
     return 1;
 }

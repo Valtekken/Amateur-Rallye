@@ -1,24 +1,21 @@
-s32 func_003CE868(void **arg0, s8 *arg1, u32 arg2, u32 arg3) {
-    void *p = *arg0;
-    s32 lim = *(s32 *)((u8 *)p - 0x10);
-    if (lim == 0) return 0xFFFFFFFF;
-    s32 t = lim - 1;
-    if (arg2 < (u32)t) t = arg2;
-    t = t + 1;
-    s32 i = t - 1;
-    if (t == 0) return 0xFFFFFFFF;
-    while (i >= 0) {
-        u8 c = *(u8 *)((u8 *)p + i);
-        s32 found = 0xFFFFFFFF;
-        if (arg3 != 0) {
-            u32 j = 0;
-            do {
-                if (arg1[j] == (s8)c) { found = j; break; }
-                j++;
-            } while (j < arg3);
-        }
-        if (found != 0xFFFFFFFF) return i;
+static inline int eqchar(const signed char *a,const signed char *b){return *a==*b;}
+static inline unsigned find(const signed char *set,unsigned n,const signed char *c){
+    unsigned k=0;
+    if(n!=0){ do { if(eqchar(set+k,c)) return k; k++; } while(k<n); }
+    return ~0u;
+}
+unsigned func_003CE868(char **a,signed char *set,unsigned arg2,unsigned n){
+    unsigned char *p=(unsigned char*)*a;
+    unsigned len=*(unsigned*)(p-16);
+    unsigned i; unsigned char tmp;
+    if(len==0) return ~0u;
+    i=(arg2 < len-1)?arg2:(len-1);
+    i=i+1; if(i==0) return ~0u; i=i-1;
+    for(;;){
+        tmp=p[i];
+        if(find(set,n,(const signed char*)&tmp)==~0u) return i;
+        if(i==0) break;
         i--;
     }
-    return 0xFFFFFFFF;
+    return ~0u;
 }

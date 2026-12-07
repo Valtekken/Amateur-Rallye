@@ -17,7 +17,7 @@ void func_00241460(S *arg0) {
 
     n1 = (arg0->e0 - arg0->b0) >> 2;
     if (n1 > 0) {
-        i = arg0->e1;
+        i = n1;
         do { i--; } while (i != 0);
     }
     n2 = (arg0->e1 - arg0->b1) >> 2;

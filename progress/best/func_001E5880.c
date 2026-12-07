@@ -1,33 +1,45 @@
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-typedef s32 M2C_UNK;
-void *D_002AD408(M2C_UNK);
-M2C_UNK func_001E5C58(void *, M2C_UNK, M2C_UNK);
+extern void *D_002AD408(s32);
+extern void func_001E5C58(void *, void *, s32);
+
 void func_001E5880(void *arg0, void *arg1) {
     s32 var_3;
-    void *temp_2;
-    void *temp_2_2;
-    void *temp_3;
-    if (M2C_FIELD(arg0, s32 *, 8) != 5) {
+    float *p;
+    float *dst;
+    float a, b, c, d;
+    s32 counter;
+
+    if (*(s32 *)((u8 *)arg0 + 8) != 5) {
         func_001E5C58(arg0, arg0, 5);
-        temp_2 = D_002AD408(0x10);
-        M2C_FIELD(arg0, void **, 4) = temp_2;
-        M2C_FIELD(temp_2, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-        M2C_FIELD(temp_2, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-        M2C_FIELD(temp_2, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
-        M2C_FIELD(temp_2, f32 *, 0xC) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
+        p = D_002AD408(0x10);
+        a = ((float *)arg1)[0];
+        b = ((float *)arg1)[1];
+        c = ((float *)arg1)[2];
+        d = ((float *)arg1)[3];
+        *(float **)((u8 *)arg0 + 4) = p;
+        p[0] = a;
+        p[1] = b;
+        p[2] = c;
+        p[3] = d;
     } else {
-        temp_2_2 = M2C_FIELD(arg0, void **, 4);
+        p = *(float **)((u8 *)arg0 + 4);
         var_3 = 0;
-        if ((M2C_FIELD(temp_2_2, f32 *, 0) == M2C_FIELD(arg1, f32 *, 0)) && (M2C_FIELD(temp_2_2, f32 *, 4) == M2C_FIELD(arg1, f32 *, 4)) && (M2C_FIELD(temp_2_2, f32 *, 8) == M2C_FIELD(arg1, f32 *, 8)) && (M2C_FIELD(temp_2_2, f32 *, 0xC) == M2C_FIELD(arg1, f32 *, 0xC))) {
-            var_3 = 1;
+        if (p[0] == ((float *)arg1)[0]) {
+            if (p[1] == ((float *)arg1)[1]) {
+                if (p[2] == ((float *)arg1)[2]) {
+                    if (p[3] == ((float *)arg1)[3]) {
+                        var_3 = 1;
+                    }
+                }
+            }
         }
         if (var_3 == 0) {
-            temp_3 = M2C_FIELD(arg0, void **, 4);
-            M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + 1);
-            M2C_FIELD(temp_3, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-            M2C_FIELD(temp_3, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-            M2C_FIELD(temp_3, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
-            M2C_FIELD(temp_3, f32 *, 0xC) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
+            counter = *(s32 *)((u8 *)arg0 + 0x10);
+            dst = *(float **)((u8 *)arg0 + 4);
+            *(s32 *)((u8 *)arg0 + 0x10) = counter + 1;
+            dst[0] = ((float *)arg1)[0];
+            dst[1] = ((float *)arg1)[1];
+            dst[2] = ((float *)arg1)[2];
+            dst[3] = ((float *)arg1)[3];
         }
     }
 }

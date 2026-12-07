@@ -1,72 +1,68 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { char *begin; char *end; } S;
 
-s32 func_001FD710(void *arg0, f32 *arg1, f32 *arg2) {
-    f32 *var_2;
-    f32 *var_3;
-    f32 *var_3_2;
-    f32 *var_8;
-    f32 *var_8_2;
-    f32 *var_9;
-    f32 temp_f0;
-    f32 temp_f1;
-    s32 temp_7;
-    s32 var_10;
-    s32 var_7;
-    s32 var_7_2;
+int func_001FD710(S *s, float *min, float *max) {
+    char *begin;
+    char *q;
+    char *p;
+    char *end;
+    float *src;
+    float *dmin;
+    float *dmax;
+    int count;
+    int i;
 
-    temp_7 = M2C_FIELD(arg0, s32 *, 0);
-    if (((s32) ((M2C_FIELD(arg0, s32 *, 4) - temp_7) * 0xCCCCCCCD) >> 4) == 0) {
+    begin = s->begin;
+    end = s->end;
+    count = ((int)(end - begin) * (int)0xCCCCCCCD) >> 4;
+    q = begin + 0x50;
+    if (count == 0) {
         return 0;
     }
-    var_3 = temp_7 + 0x40;
-    var_8 = arg1;
-    var_2 = arg2;
-    var_7 = 2;
+
+    src = (float *)(begin + 0x40);
+    dmin = min;
+    dmax = max;
+    i = 2;
     do {
-        temp_f0 = *var_3;
-        var_7 -= 1;
-        var_3 += 4;
-        *var_2 = temp_f0;
-        *var_8 = temp_f0;
-        var_2 += 4;
-        var_8 += 4;
-    } while (var_7 >= 0);
-    var_7_2 = temp_7 + 0x50;
-    if (var_7_2 != M2C_FIELD(arg0, s32 *, 4)) {
-        var_10 = var_7_2 + 0x50;
+        float v = *src;
+        i--;
+        src++;
+        *dmax = v;
+        *dmin = v;
+        dmax++;
+        dmin++;
+    } while (i >= 0);
+
+    end = s->end;
+    p = q;
+    if (p != end) {
+        char *next;
+        float *limit = min + 3;
+        next = p + 0x50;
         do {
-            var_9 = var_7_2 + 0x40;
-            var_3_2 = arg1;
-            var_8_2 = arg2;
-loop_7:
-            temp_f1 = *var_9;
-            if ((*var_8_2 < temp_f1) || (var_7_2 == M2C_FIELD(arg0, s32 *, 0))) {
-                *var_8_2 = temp_f1;
-            }
-            if ((*var_9 < *var_3_2) || (var_7_2 == M2C_FIELD(arg0, s32 *, 0))) {
-                *var_3_2 = *var_9;
-            }
-            var_3_2 += 4;
-            var_9 += 4;
-            var_8_2 += 4;
-            if ((s32) var_3_2 < (s32) (arg1 + 0xC)) {
-                goto loop_7;
-            }
-            var_7_2 = var_10;
-            var_10 = var_7_2 + 0x50;
-        } while (var_7_2 != M2C_FIELD(arg0, s32 *, 4));
+            float *s2 = (float *)(p + 0x40);
+            float *pmin = min;
+            float *pmax = max;
+            do {
+                float sv = *s2;
+                if (*pmax < sv) {
+                    *pmax = sv;
+                } else if (p == s->begin) {
+                    *pmax = sv;
+                }
+                sv = *s2;
+                if (sv < *pmin) {
+                    *pmin = sv;
+                } else if (p == s->begin) {
+                    *pmin = sv;
+                }
+                pmin++;
+                s2++;
+                pmax++;
+            } while ((int)pmin < (int)limit);
+            p = next;
+            next = p + 0x50;
+        } while (p != s->end);
     }
     return 1;
 }

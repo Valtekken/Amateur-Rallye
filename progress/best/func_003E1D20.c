@@ -9,8 +9,8 @@ void func_003E1D20(void *p, s32 a, u32 addr) {
     cmd[0] = 2;
     func_003E0EA0(*(s32 *)((u8*)p + 0x858), cmd);
     func_003E4F70(p);
-    *(volatile u32 *)0x10002000 = 0;
     func_003E4F70(p);
+    *(volatile u32 *)0x10002000 = 0;
     func_0040AF58();
     *(volatile u32 *)0x1000B410 = addr & 0xFFFFFFF;
     *(volatile u32 *)0x1000B420 = 4;

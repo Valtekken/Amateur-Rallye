@@ -1,8 +1,37 @@
-typedef struct {f32 unk0; f32 unk4; f32 unk8; f32 unkC; f32 unk10; f32 unk14; f32 unk18; f32 unk1C; f32 unk20;} Arg0;
-extern s32 func_00152108(void *, s32 *, s32);
-extern s32 func_00370080(s32, f32, s32, s32, s32);
-void func_0036FB28(void *arg0, s32 arg1){
-Arg0 *a = (Arg0 *)arg0;
-s32 sp[48];
-func_00370080((s32)arg0, 1.0f, 0, 0, 0);
+void func_00370080(f32 *a, f32 *b);
+void func_00152108(f32 *a, f32 *b, f32 *c);
+
+void func_0036FB28(f32 *arg0, f32 *arg1) {
+    f32 m[16];
+    f32 n[16];
+
+    m[0] = 1.0f;
+    m[1] = 0.0f;
+    m[2] = 0.0f;
+    m[3] = 0.0f;
+    m[4] = 0.0f;
+    m[5] = 1.0f;
+    m[6] = 0.0f;
+    m[7] = 0.0f;
+    m[8] = 0.0f;
+    m[9] = 0.0f;
+    m[10] = 1.0f;
+    m[11] = 0.0f;
+    m[12] = 0.0f;
+    m[13] = 0.0f;
+    m[14] = 0.0f;
+    m[15] = 1.0f;
+
+    func_00370080(arg0, n);
+
+    n[3] = 0.0f;
+    n[7] = 0.0f;
+    n[11] = 0.0f;
+
+    m[12] = -arg0[12];
+    m[13] = -arg0[13];
+    m[14] = -arg0[14];
+    m[15] = 1.0f;
+
+    func_00152108(m, n, arg1);
 }

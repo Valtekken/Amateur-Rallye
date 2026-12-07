@@ -1,61 +1,20 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-u32 func_003CE760(void **arg0, s8 *arg1, u32 arg2, u32 arg3) {
-    u8 sp0;
-    s8 *var_2_2;
-    u32 var_2_3;
-    u32 var_6;
-    u32 var_8;
-    u8 *var_2;
-    u8 temp_2;
-    void *temp_4;
-
-    var_6 = arg2;
-    temp_4 = *arg0;
-    if (var_6 < (u32) M2C_FIELD(temp_4, u32 *, -0x10)) {
-        var_2 = temp_4 + var_6;
-loop_2:
-        var_8 = 0;
-        temp_2 = *var_2;
-        sp0 = temp_2;
-        if (arg3 != 0) {
-            var_2_2 = arg1;
-loop_4:
-            var_2_3 = var_8;
-            if (*var_2_2 != (s8) temp_2) {
-                var_8 += 1;
-                var_2_2 = arg1 + var_8;
-                if (var_8 >= arg3) {
-                    goto block_6;
-                }
-                goto loop_4;
-            }
-        } else {
-block_6:
-            var_2_3 = 0xFFFFFFFF;
-        }
-        if (var_2_3 != 0xFFFFFFFF) {
-            var_6 += 1;
-            var_2 = temp_4 + var_6;
-            if (var_6 >= (u32) M2C_FIELD(temp_4, u32 *, -0x10)) {
-                goto block_12;
-            }
-            goto loop_2;
-        }
-        return var_6;
+static inline int eqchar(const signed char *a,const signed char *b){return *a==*b;}
+static inline unsigned find(const signed char *set,unsigned n,const signed char *c){
+    unsigned k=0;
+    if(n!=0){
+        do { if(eqchar(set+k,c)) return k; k++; } while(k<n);
     }
-block_12:
-    return 0xFFFFFFFFU;
+    return ~0u;
+}
+unsigned func_003CE760(char **a,signed char *set,unsigned i,unsigned n){
+    unsigned char *p=(unsigned char*)*a;
+    unsigned char tmp;
+    if(i < *(unsigned*)(p-16)){
+        do {
+            tmp=p[i];
+            if(find(set,n,(const signed char*)&tmp)==~0u) return i;
+            i++;
+        } while(i < *(unsigned*)(p-16));
+    }
+    return ~0u;
 }

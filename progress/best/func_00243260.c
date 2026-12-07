@@ -17,12 +17,10 @@ s32 func_00243260(s32 a0, s32 a1, s32 a2, V *p3, V *p4, D *dst) {
     if (r != 0) {
         q = (F3 *)((char *)dst + 0xC);
         dst->f[0] = A[0];
-        t.f[2] = B[2];
         dst->f[1] = A[1];
         dst->f[2] = A[2];
+        t.f[2] = B[2];
         q->f[0] = B[0];
-        t.f[0] = B[0];
-        t.f[1] = B[1];
         q->f[1] = B[1];
         q->f[2] = t.f[2];
         dst->tail = out;

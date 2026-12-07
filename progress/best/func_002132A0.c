@@ -1,71 +1,53 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Node {
+    struct Node *next;
+    struct Node *prev;
+    s32 value;
+} Node;
 
-M2C_UNK func_001D2CD8(M2C_UNK *, s32, void *);      /* extern */
-M2C_UNK func_00213200(M2C_UNK **, M2C_UNK **, M2C_UNK **, M2C_UNK **); /* extern */
-M2C_UNK func_00213410(M2C_UNK **, M2C_UNK **, void *, void **, M2C_UNK); /* extern */
+typedef struct {
+    Node *n;
+} It;
 
-M2C_UNK **func_002132A0(M2C_UNK **arg0, void ***arg1) {
-    M2C_UNK *sp0;
-    M2C_UNK *sp10;
-    M2C_UNK *sp20;
-    M2C_UNK *sp30;
-    M2C_UNK *sp40;
-    M2C_UNK *sp50;
-    M2C_UNK *sp60;
-    M2C_UNK *temp_2;
-    M2C_UNK *temp_3_2;
-    M2C_UNK *temp_4;
-    M2C_UNK *temp_4_2;
-    s32 temp_5;
-    void **temp_3;
-    void *temp_6;
-    void *var_16;
+extern void func_001D2CD8(s32 *dst, s32 src, Node *node);
+extern It *func_00213200(It *out, void *ctx, It *first, It *last);
+extern void func_00213410(void *unused, Node **pos, Node *first, Node *last, s32 zero);
+
+void *func_002132A0(void *arg0, void *arg1) {
+    It it;
+    It first;
+    It last;
+    Node *cur;
+    Node *src;
 
     if (arg0 != arg1) {
-        temp_2 = *arg0;
-        temp_3 = *arg1;
-        temp_4 = *temp_2;
-        sp10 = temp_2;
-        sp0 = temp_4;
-        var_16 = *temp_3;
-        if ((temp_4 != temp_2) && (var_16 != temp_3)) {
-loop_4:
-            temp_6 = var_16;
-            sp30 = sp0;
-            temp_4_2 = sp0 + 8;
-            temp_3_2 = *sp0;
-            sp20 = sp0;
-            sp0 = temp_3_2;
-            temp_5 = M2C_FIELD(temp_6, s32 *, 8);
-            var_16 = M2C_FIELD(var_16, void **, 0);
-            func_001D2CD8(temp_4_2, temp_5, temp_6);
-            if (temp_3_2 != sp10) {
-                if (var_16 != temp_3) {
-                    goto loop_4;
-                }
-            }
+        Node *head = *(Node **)arg0;
+        Node *other = *(Node **)arg1;
+
+        cur = head->next;
+        it.n = head;
+        src = other->next;
+
+        if (cur != head && src != other) {
+            do {
+                Node *s = src;
+                Node *c = cur;
+                cur = cur->next;
+                src = src->next;
+                func_001D2CD8(&c->value, s->value, s);
+            } while (cur != head && src != other);
         }
-        if (var_16 == temp_3) {
-            sp40 = sp0;
-            sp50 = sp10;
-            func_00213200(&sp20, arg0, &sp40, &sp50);
+
+        if (src == other) {
+            It out;
+            first.n = cur;
+            last.n = head;
+            func_00213200(&it, arg0, &first, &last);
         } else {
-            sp60 = sp10;
-            sp20 = sp10;
-            func_00213410(arg0, &sp60, var_16, temp_3, 0);
+            It pos;
+            pos.n = head;
+            func_00213410(arg0, &pos.n, src, other, 0);
         }
     }
+
     return arg0;
 }

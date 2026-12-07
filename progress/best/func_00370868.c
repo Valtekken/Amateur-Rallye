@@ -1,62 +1,54 @@
 typedef struct {
-    f32 x, y, z;
+    float x, y, z;
 } Vec3;
 
-typedef struct {
-    Vec3 *data;
-} SourceElement;
+void func_00370868(void *arg0, void *arg1, float scale) {
+    s32 count;
+    s32 index;
+    Vec3 **base;
+    Vec3 **end;
+    float f;
 
-typedef struct {
-    SourceElement **base;
-    SourceElement **end;
-} SourceArray;
+    base = *(Vec3 ***)((char *)arg0 + 0);
+    end = *(Vec3 ***)((char *)arg0 + 4);
+    count = (s32)(end - base);
 
-typedef struct {
-    u8 pad[0x20];
-    Vec3 vec;
-} DestElement;
-
-typedef struct {
-    DestElement *base;
-    DestElement *end;
-} DestArray;
-
-void func_00370868(SourceArray *src, DestArray *dst, f32 scale) {
-    s32 count = (s32)((u32)src->end - (u32)src->base) >> 2;
-    f32 fval;
-    
-    if (count >= 0) {
-        fval = (f32)count * scale;
+    if (count < 0) {
+        s32 t = (count & 1) | ((u32)count >> 1);
+        f = (float)t;
+        f = f + f;
+        f = scale * f;
     } else {
-        u32 temp = (count & 1) | (u32)src->base;
-        fval = 2.0f * (f32)temp * scale;
+        f = (float)count;
+        f = scale * f;
     }
-    
-    s32 index = (s32)fval;
-    
+
+    index = (s32)f;
     if (index < 0) return;
-    
-    s32 count2 = (s32)((u32)src->end - (u32)src->base) >> 2;
-    if ((u32)index >= (u32)count2) return;
-    
-    SourceElement *elem = src->base[index];
-    if (dst->base == dst->end) return;
-    
-    Vec3 *src_cur = elem->data;
-    char *dst_counter = (char *)dst->base;
-    char *dst_store = (char *)dst->base + 0x20;
-    
-    while (dst_counter != (char *)dst->end) {
-        f32 x = src_cur->x;
-        f32 y = src_cur->y;
-        f32 z = src_cur->z;
-        src_cur++;
-        
-        *(f32 *)(dst_store + 0) = x;
-        *(f32 *)(dst_store + 4) = y;
-        *(f32 *)(dst_store + 8) = z;
-        
-        dst_counter += 0x30;
-        dst_store += 0x30;
+
+    {
+        Vec3 **base2 = *(Vec3 ***)((char *)arg0 + 0);
+        Vec3 **end2 = *(Vec3 ***)((char *)arg0 + 4);
+        s32 count2 = (s32)(end2 - base2);
+        if ((u32)index >= (u32)count2) return;
+
+        {
+            Vec3 *src = base2[index];
+            char *dst = *(char **)((char *)arg1 + 0);
+            char *dstEnd = *(char **)((char *)arg1 + 4);
+            if (dst != dstEnd) {
+                char *p = dst + 0x20;
+                char *cur = dst;
+                Vec3 *s = src;
+                do {
+                    *(float *)(p + 0) = s->x;
+                    *(float *)(p + 4) = s->y;
+                    *(float *)(p + 8) = s->z;
+                    s++;
+                    cur += 0x30;
+                    p += 0x30;
+                } while (cur != dstEnd);
+            }
+        }
     }
 }

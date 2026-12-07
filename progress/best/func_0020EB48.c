@@ -1,32 +1,22 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 x, y, z; } Vec3;
+extern void func_0020EBC8(s32, f32 *, f32 *, f32 *, f32);
 
-M2C_UNK func_0020EBC8(s32, void *, f32);            /* extern */
-
-void func_0020EB48(void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f3;
+void func_0020EB48(s32 arg0, Vec3 *arg1, Vec3 *arg2, Vec3 *arg3, Vec3 *arg4, Vec3 *arg5) {
+    Vec3 *p3 = arg3;
+    f32 temp_f5 = arg4->x;
+    f32 temp_f3 = p3->z;
+    f32 temp_f7 = arg1->x;
+    f32 temp_f0 = p3->x;
     f32 temp_f4;
+    f32 temp_f0_2;
     f32 temp_f6;
-    f32 temp_f7;
-
-    temp_f3 = M2C_FIELD(arg3, f32 *, 8);
-    temp_f7 = M2C_FIELD(arg1, f32 *, 0);
-    temp_f0 = M2C_FIELD(arg3, f32 *, 0);
-    temp_f6 = M2C_FIELD(arg1, f32 *, 8);
-    temp_f4 = temp_f3 - M2C_FIELD(arg4, f32 *, 8);
-    temp_f0_2 = temp_f0 - M2C_FIELD(arg4, f32 *, 0);
-    func_0020EBC8(arg5, arg3, (((temp_f0 - temp_f7) * temp_f4) - (temp_f0_2 * (temp_f3 - temp_f6))) / (((M2C_FIELD(arg2, f32 *, 0) - temp_f7) * temp_f4) - (temp_f0_2 * (M2C_FIELD(arg2, f32 *, 8) - temp_f6))));
+    f32 num;
+    f32 den;
+    temp_f4 = temp_f3 - arg4->z;
+    temp_f6 = arg1->z;
+    temp_f0_2 = temp_f0 - temp_f5;
+    temp_f3 = temp_f3 - temp_f6;
+    num = (temp_f0 - temp_f7) * temp_f4 - temp_f0_2 * temp_f3;
+    den = (arg2->x - temp_f7) * temp_f4 - temp_f0_2 * (arg2->z - temp_f6);
+    func_0020EBC8(arg0, (f32 *)arg1, (f32 *)arg2, (f32 *)arg5, num / den);
 }

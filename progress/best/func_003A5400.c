@@ -1,24 +1,15 @@
-extern s32 D_0043C3B0[];
-
-void func_003F0B30(s32 arg0, s32 arg1, s32 arg2) {
-    register s32 *p = D_0043C3B0;
-    p[1] = arg1;
-    p[2] = arg2;
-    p[3] = arg0;
-}
-
-void func_003A54B8(u64 *arg0, f32 arg1) {
-    s32 val;
-    val = (s32)(arg1 * 1024.0f);
-    if (val > 0xFFFF) val = 0xFFFF;
-    if (val < 1) val = 1;
-    *arg0 = (*arg0 & 0xFFF0000FFFFFFFFFULL) | (((u64)(u32)val & 0xFFFF) << 36);
-}
-
-void func_003A5458(u64 *arg0, s32 arg1) {
-    *arg0 = (*arg0 & 0xFFF7FFFFFFFFFFFFULL) | (((u64)(arg1 & 1)) << 35);
-}
-
 void func_003A5400(u64 *arg0, s32 arg1) {
-    *arg0 = (*arg0 & 0xFFF80000FFFFFFFFULL) | (((u64)(arg1 & 0x7FFFF)) << 16);
+    u64 a0 = (u64)arg1;
+    u64 t4;
+    u64 t5;
+    u64 t6;
+    t4 = a0 & 0x7FFFF;
+    t4 = t4 << 16;
+    t5 = *arg0;
+    t6 = (u64)0x8000 << 16;
+    t6 = t6 << 4;
+    t6 = t6 | 0xFFFF;
+    t5 = t5 & t6;
+    t5 = t5 | t4;
+    *arg0 = t5;
 }

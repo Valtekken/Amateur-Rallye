@@ -1,29 +1,37 @@
-typedef struct {
-    void **begin;
-    void **end;
-    void **cap;
+extern void func_001CAED8(void *, void **, void **);
+typedef struct 
+{
+  void **begin;
+  void **end;
+  void **cap;
 } Vec;
-
-extern void func_001CAED8(Vec *, void *, void *, int);
-
-void func_00247640(int arg0, int arg1, Vec *arg2) {
-    Vec *sp28 = arg2;
-    void **p = arg2->begin;
-    int n = (int)(arg2->end - arg2->begin);
-    int i = 0;
-    if (n > 0) {
-        do {
-            if (*p == (void *)arg1) break;
-            i++;
-            p++;
-        } while (i < n);
-    }
-    if (arg2->end != arg2->cap) {
-        if (arg2->end) {
-            *arg2->end = (void *)arg1;
-        }
-        arg2->end++;
+void func_00247640(void *arg0, void *arg1, Vec *arg2)
+{
+  void **p = arg2->begin;
+  s32 n = ((s32) (((u8 *) arg2->end) - ((u8 *) arg2->begin))) >> 2;
+  s32 i = 0;
+  if (n > 0)
+  {
+    do
+    {
+      if ((*p) == arg1)
+      {
         return;
+      }
+      i++;
+      p++;
     }
-    func_001CAED8(arg2, arg2->end, &sp28, i);
+    while (i < n);
+  }
+  if (arg2->end != arg2->cap)
+  {
+    if (arg2->end != 0)
+    {
+ do { } while (0);
+      *arg2->end = arg1;
+    }
+    arg2->end++;
+    return;
+  }
+  func_001CAED8(arg2, arg2->end, &arg1);
 }

@@ -9,11 +9,11 @@ judge accepted them as matches.
 <!-- decompdecomp:details:start -->
 - **Game:** Master Rallye
 - **Platform:** ps2
-- **Compiler:** ee-gcc-2.95.3
+- **Compiler:** ee-gcc-2.95.2
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 8167 matching function(s), 4165 best attempt(s)
-- **Completion:** 8,167 / 12,280 functions (66.5%). 325 set aside, excluded from completion.
+- **Progress:** 8417 matching function(s), 3915 best attempt(s)
+- **Completion:** 8,417 / 12,194 functions (69.0%). 411 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder

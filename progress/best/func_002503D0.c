@@ -1,12 +1,12 @@
 typedef struct Node {
     struct Node *next;   /* 0x0 */
-    /* 0x4: unknown (not accessed here) */
+    u8 _pad4[4];         /* 0x4 */
     s32 value;           /* 0x8 */
 } Node;
 
 typedef struct Container {
-    /* 0x0: unknown */
-    Node *head;          /* 0x4 — sentinel; head->next is first real node, or head if empty */
+    void *unk0;          /* 0x0 */
+    Node *head;          /* 0x4 */
 } Container;
 
 s32 func_002503D0(Container *container, s32 key) {

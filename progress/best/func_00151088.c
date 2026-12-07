@@ -1,29 +1,29 @@
 f32 func_00151088(void *arg0, s32 arg1) {
-    s32 var_5;
-    s32 var_6;
     s32 count;
-    f32 **arr;
-    var_5 = arg1;
-    var_6 = 0;
+    f32 *arr;
+    s32 i;
     count = *(s32 *)((char *)arg0 + 0xB0);
-    arr = *(f32 ***)((char *)arg0 + 0x88);
-    if (count <= 0) {
-        return arr[count - 1][0];
-    }
-    do {
-        if (var_5 == 0) {
-            return arr[var_6][0];
+    if (count <= 0) goto end;
+    i = 0;
+    while (1) {
+        if (arg1 == 0) {
+            count = *(s32 *)((char *)arg0 + 0xB0);
+            arr = *(f32 **)((char *)arg0 + 0x88);
+            return arr[i];
         }
-        var_6 = var_6 + 1;
-        var_5 = var_5 - 1;
-        if (var_6 < count) {
-            if (arr[var_6][0] == -1.0f) {
-                var_5 = var_5 - 1;
+        count = *(s32 *)((char *)arg0 + 0xB0);
+        i = i + 1;
+        arg1 = arg1 - 1;
+        if (i < count) {
+            arr = *(f32 **)((char *)arg0 + 0x88);
+            if (arr[i] == -1.0f) {
+                arg1 = arg1 - 1;
             }
         }
-        if (var_6 >= count) {
-            break;
-        }
-    } while (1);
-    return arr[count - 1][0];
+        if (i >= count) break;
+    }
+end:
+    count = *(s32 *)((char *)arg0 + 0xB0);
+    arr = *(f32 **)((char *)arg0 + 0x88);
+    return arr[count - 1];
 }

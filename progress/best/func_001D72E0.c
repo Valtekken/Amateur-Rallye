@@ -14,5 +14,5 @@ void func_001D72E0(void) {
             *countp = *countp + 1;
         } while (node != head);
     }
-    func_003F9698(fmt, *countp, countp, head);
+    func_003F9698(fmt, count, countp, head);
 }

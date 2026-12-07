@@ -1,50 +1,62 @@
-typedef struct { s32 *f0; s32 f4; s32 f8; s32 fC; s32 f10[2]; s32 f14; } Vec;
-typedef struct { s32 f0; s32 *cur; s32 *end; } Glob;
-extern s32 D_0043C000;
-extern Glob D_0042DB58;
-extern u8 D_78[];
-extern void D_002AD530(s32);
-extern s32 D_002AD5A8(s32, s32);
-extern void func_003F931C(void *, void *, s32);
-extern void func_001D7D00(Glob *, s32 *, s32 *);
+/* identical to func_0031DA60 (matched), with its names changed by decompdecomp */
+typedef struct { u32 *data; void *allocation; int capacity, count, tag; } Packet;
 
-void func_0031D7C8(void *arg0, s32 arg1, s32 arg2) {
-    Glob *g = &D_0042DB58;
-    Vec *p = ((Vec **)arg0)[5];
-    if ((p->f8 - p->fC) < 8) {
-        s32 one = 1;
-        u32 size = p->fC + 0x28;
-        s32 i = 0;
-        s32 power, cap, raw, aligned;
-        D_0043C000 = p->f10[0];
-        while ((u32)(one << i) < size) i++;
-        power = one << i;
-        cap = power - 0x20;
-        raw = D_002AD5A8(power << 2, size);
-        aligned = (raw + 0x7F) & 0xFFFFFF80;
-        if (p->fC > 0) func_003F931C((void *)aligned, (void *)p->f0, p->fC << 2);
-        if (p->f4 != 0) D_002AD530(p->f4);
-        p->f4 = raw;
-        p->f0 = (s32 *)aligned;
-        p->f8 = cap;
+typedef struct { u32 *begin, *end, *end_cap; } PtrList;
+
+typedef struct { s32 f00; void *f04; s32 f08, f0c; void *f10; Packet *pkt; s32 f18; s32 pad1c; f32 f20[4]; s32 f30; s32 f34; } Ctx;
+
+extern void func_003F931C(u32 *, u32 *, int);
+extern void func_001D7D00(PtrList *, u32 *, void *);
+extern u32 *D_002AD5A8(int);
+extern void D_002AD530(void *);
+extern PtrList D_0042DB58;
+extern u32 D_0043C000;
+extern u8 D_2248[];
+
+void func_0031D7C8(Ctx *ctx, u32 arg1, s32 arg2)
+{
+    Packet *p = ctx->pkt;
+    if (p->capacity - p->count < 8) {
+        unsigned want = p->count + 0x28;
+        int shift = 0, size, capacity;
+        void *raw;
+        u32 *aligned;
+        D_0043C000 = p->tag;
+        while ((1u << shift) < want) shift++;
+        size = 1 << shift;
+        capacity = size - 0x20;
+        raw = D_002AD5A8(size * 4);
+        aligned = (u32 *)(((u32)raw + 127) & ~127);
+        if (p->count > 0) func_003F931C(aligned, p->data, p->count * 4);
+        if (p->allocation) D_002AD530(p->allocation);
+        p->allocation = raw;
+        p->data = aligned;
+        p->capacity = capacity;
         D_0043C000 = 0;
     }
-    p->f0[p->fC++] = (arg2 << 2) | 0x30000000;
     {
-        s32 tmp = p->fC;
-        if (g->cur != g->end) {
-            if (g->cur != 0) *g->cur = tmp;
-            g->cur += 1;
-        } else {
-            func_001D7D00(g, g->cur, &tmp);
+        u32 v = (u32)arg2 << 2;
+        p->data[p->count++] = 0x30000000 | v;
+        {
+            PtrList *l = &D_0042DB58;
+            int val = ctx->pkt->count;
+            if (l->end != l->end_cap) {
+                if (l->end) *l->end = val;
+                l->end++;
+            } else {
+                func_001D7D00(l, l->end, &val);
+            }
         }
+        p->data[p->count++] = arg1;
+        p->data[p->count++] = 0x01000404;
+        {
+            u32 hi = 0x6C008000 | (v << 16);
+            p->data[p->count++] = hi;
+        }
+        ctx->f34 = ctx->pkt->count;
+        p->data[p->count++] = 0x10000000;
+        p->data[p->count++] = 0;
+        p->data[p->count++] = 0x14000000 | (((u32)D_2248) >> 3);
+        p->data[p->count++] = 0;
     }
-    p->f0[p->fC++] = arg1;
-    p->f0[p->fC++] = 0x01000404;
-    p->f0[p->fC++] = (arg2 << 0x10) | 0x6C008000;
-    *(s32 *)((u8 *)arg0 + 0x34) = ((Vec **)arg0)[5]->fC;
-    p->f0[p->fC++] = 0x10000000;
-    p->f0[p->fC++] = 0;
-    p->f0[p->fC++] = ((u32)&D_78 >> 3) | 0x14000000;
-    p->f0[p->fC++] = 0;
 }

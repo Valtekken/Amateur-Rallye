@@ -1,49 +1,56 @@
-extern void ***func_001D6E40(void);
-extern s32 func_002AD350(f32);
-extern s32 func_003F9698(s32 *, s32, s32);
-extern s32 D_0047B0C8;
+extern void *func_001D6E40(void);
+extern s32 func_002AD350(float);
+extern void func_003F9698(char *, s32, s32);
+extern char D_0047B0C8[];
 
-void func_00287930(void *arg1) {
-    f32 temp_f0;
-    f32 var_f20;
-    f32 var_f21;
-    s32 temp_17_2;
-    void **temp_16;
-    void *temp_17;
-    void *temp_3;
-    void *temp_3_2;
-    void *temp_3_3;
-    void *temp_3_4;
+typedef struct {
+    u8 pad[0x28];
+    s16 off28; u8 p28[2]; s32 (*fn2C)(void *);
+    u8 pad2[0x88 - 0x30];
+    s16 off88; u8 p88[2]; s32 (*fn8C)(void *);
+    s16 off90; u8 p90[2]; s32 (*fn94)(void *);
+    s16 off98; u8 p98[2]; s32 (*fn9C)(void *);
+} VT;
 
-    var_f20 = 0.0f;
-    temp_17 = *(void**)((char*)arg1 + 0x4C);
-    temp_16 = *func_001D6E40();
-    var_f21 = 0.0f;
-    if (temp_17 != NULL) {
-        if (temp_16 != NULL) {
-            temp_3 = *temp_16;
-            temp_3_2 = *temp_16;
-            if (((s32(*)(void*))((char*)temp_3 + 0x8C))((void*)((char*)temp_16 + *(s16*)((char*)temp_3 + 0x88))) != 0) {
-                var_f21 = -2.0f;
-            }
-            temp_3_3 = *temp_16;
-            if (((s32(*)(void*))((char*)temp_3_2 + 0x94))((void*)((char*)temp_16 + *(s16*)((char*)temp_3_2 + 0x90))) != 0) {
-                var_f21 = 2.0f;
-            }
-            temp_3_4 = *temp_16;
-            if (((s32(*)(void*))((char*)temp_3_3 + 0x9C))((void*)((char*)temp_16 + *(s16*)((char*)temp_3_3 + 0x98))) != 0) {
-                var_f20 = 2.0f;
-            }
-            if (((s32(*)(void*))((char*)temp_3_4 + 0x2C))((void*)((char*)temp_16 + *(s16*)((char*)temp_3_4 + 0x28))) != 0) {
-                var_f20 = -2.0f;
-            }
-            if ((var_f21 != 0.0f) || (var_f20 != 0.0f)) {
-                temp_f0 = *(f32*)((char*)temp_17 + 0x50) + var_f21;
-                *(f32*)((char*)temp_17 + 0x50) = temp_f0;
-                *(f32*)((char*)temp_17 + 0x54) = *(f32*)((char*)temp_17 + 0x54) + var_f20;
-                temp_17_2 = func_002AD350(temp_f0);
-                func_003F9698(&D_0047B0C8, temp_17_2, func_002AD350(*(f32*)((char*)temp_17 + 0x54)));
-            }
-        }
+typedef struct { VT *vt; } Obj;
+
+typedef struct {
+    u8 pad[0x50];
+    float x;
+    float y;
+} Pos;
+
+typedef struct {
+    u8 pad[0x4C];
+    Pos *pos;
+} A1;
+
+void func_00287930(void *arg0, A1 *arg1) {
+    float dy = 0.0f;
+    float dx = 0.0f;
+    Pos *pos = arg1->pos;
+    Obj **p = (Obj **)func_001D6E40();
+    Obj *obj = *p;
+
+    if (pos == 0) return;
+    if (obj == 0) return;
+
+    if (obj->vt->fn8C((u8 *)obj + obj->vt->off88)) {
+        dx = -2.0f;
+    }
+    if (obj->vt->fn94((u8 *)obj + obj->vt->off90)) {
+        dx = 2.0f;
+    }
+    if (obj->vt->fn9C((u8 *)obj + obj->vt->off98)) {
+        dy = 2.0f;
+    }
+    if (obj->vt->fn2C((u8 *)obj + obj->vt->off28)) {
+        dy = -2.0f;
+    }
+
+    if (dx != 0.0f || dy != 0.0f) {
+        pos->x += dx;
+        pos->y += dy;
+        func_003F9698(D_0047B0C8, func_002AD350(pos->x), func_002AD350(pos->y));
     }
 }

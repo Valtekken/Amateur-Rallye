@@ -1,41 +1,15 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -Os -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+void func_00220AF8(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
+    f32 t[3];
+    f32 d;
 
-void func_00220AF8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    f32 sp0;
-    f32 sp4;
-    f32 sp8;
-    f32 temp_f2;
-    f32 temp_f3;
-    f32 temp_f3_2;
-    f32 temp_f5;
-    f32 temp_f6;
-    f32 temp_f7;
-
-    temp_f7 = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
-    temp_f5 = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
-    temp_f3 = M2C_FIELD(arg2, f32 *, 0);
-    temp_f6 = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
-    sp0 = temp_f5;
-    sp4 = temp_f7;
-    sp8 = temp_f6;
-    temp_f2 = (temp_f3 * temp_f5) + (M2C_FIELD(arg2, f32 *, 4) * temp_f7) + (M2C_FIELD(arg2, f32 *, 8) * temp_f6);
-    temp_f3_2 = temp_f3 * temp_f2;
-    M2C_FIELD(arg3, f32 *, 0) = temp_f3_2;
-    M2C_FIELD(arg3, f32 *, 4) = (f32) (M2C_FIELD(arg2, f32 *, 4) * temp_f2);
-    M2C_FIELD(arg3, f32 *, 8) = (f32) (M2C_FIELD(arg2, f32 *, 8) * temp_f2);
-    M2C_FIELD(arg4, f32 *, 0) = (f32) (temp_f3_2 - temp_f5);
-    M2C_FIELD(arg4, f32 *, 4) = (f32) (M2C_FIELD(arg3, f32 *, 4) - temp_f7);
-    M2C_FIELD(arg4, f32 *, 8) = (f32) (M2C_FIELD(arg3, f32 *, 8) - temp_f6);
+    t[1] = arg0[1] - arg1[1];
+    t[0] = arg0[0] - arg1[0];
+    t[2] = arg0[2] - arg1[2];
+    d = arg2[0] * t[0] + arg2[1] * t[1] + arg2[2] * t[2];
+    arg3[0] = arg2[0] * d;
+    arg3[1] = arg2[1] * d;
+    arg3[2] = arg2[2] * d;
+    arg4[0] = arg3[0] - t[0];
+    arg4[1] = arg3[1] - t[1];
+    arg4[2] = arg3[2] - t[2];
 }

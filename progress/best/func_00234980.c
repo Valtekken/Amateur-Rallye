@@ -1,49 +1,48 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0 -fno-schedule-insns, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 x, y, z; } Vec;
+typedef struct {
+    Vec *a;
+    Vec *b;
+    Vec dir;
+    f32 len;
+    void *unk18;
+    void *unk1C;
+    void *unk20;
+    s32 unk24;
+} Obj;
 
-f32 func_001CF4C0(void *, f32, f32);                /* extern */
 extern f32 D_00478468;
+extern f32 func_001CF4C0(Vec *);
 
-void func_00234980(void *arg0, void *arg1, void *arg2) {
-    f32 sp8;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f1;
-    void *temp_17;
+void func_00234980(Obj *p, Vec *a, Vec *b) {
+    Vec tmp;
+    Vec *d;
+    d = &p->dir;
+    p->a = a;
+    p->b = b;
 
-    temp_17 = arg0 + 8;
-    M2C_FIELD(arg0, void **, 0) = arg1;
-    M2C_FIELD(arg0, void **, 4) = arg2;
-    temp_f0 = M2C_FIELD(arg2, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
-    sp8 = M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
-    temp_f1 = M2C_FIELD(arg2, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = temp_f0;
-    M2C_FIELD(temp_17, f32 *, 4) = temp_f1;
-    M2C_FIELD(temp_17, f32 *, 8) = sp8;
-    temp_f0_2 = func_001CF4C0(temp_17, temp_f0, temp_f1);
-    if (!(temp_f0_2 < D_00478468)) {
-        M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 8) / temp_f0_2);
-        M2C_FIELD(temp_17, f32 *, 4) = (f32) (M2C_FIELD(temp_17, f32 *, 4) / temp_f0_2);
-        M2C_FIELD(temp_17, f32 *, 8) = (f32) (M2C_FIELD(temp_17, f32 *, 8) / temp_f0_2);
-    } else {
-        M2C_FIELD(arg0, f32 *, 8) = 0.0f;
-        M2C_FIELD(temp_17, f32 *, 8) = 0.0f;
-        M2C_FIELD(temp_17, f32 *, 4) = 0.0f;
+    tmp.x = b->x - a->x;
+    tmp.y = b->y - a->y;
+    tmp.z = b->z - a->z;
+    d->x = tmp.x;
+    d->y = tmp.y;
+    d->z = tmp.z;
+
+    {
+        f32 n;
+        n = func_001CF4C0(d);
+        if (n < D_00478468) {
+            d->x = 0.0f;
+            d->z = 0.0f;
+            d->y = 0.0f;
+        } else {
+            d->x = d->x / n;
+            d->y = d->y / n;
+            d->z = d->z / n;
+        }
+        p->len = n;
     }
-    M2C_FIELD(arg0, f32 *, 0x14) = temp_f0_2;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, void **, 0x20) = arg0;
+    p->unk24 = 0;
+    p->unk18 = 0;
+    p->unk1C = 0;
+    p->unk20 = p;
 }

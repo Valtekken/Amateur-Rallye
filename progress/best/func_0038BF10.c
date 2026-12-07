@@ -25,8 +25,9 @@ extern void *func_003D2910(u32);
 
 Pair *func_0038BF10(Table *t, Pair *arg1) {
     s16 key;
-    Node *node;
+    Node *cur;
     Node *old;
+    Node *node;
     Pair *value;
     u32 index;
 
@@ -34,23 +35,18 @@ Pair *func_0038BF10(Table *t, Pair *arg1) {
     key = arg1->key;
     index = (u32)key % (u32)(t->buckets_end - t->buckets);
     old = t->buckets[index];
-    node = old;
     if (old != NULL) {
-        while (node->value[0].key != key) {
-            node = node->next;
-            if (node == NULL)
-                goto alloc;
-        }
-        return node->value;
+        cur = old;
+        do {
+            if (cur->value[0].key == key) return cur->value;
+            cur = cur->next;
+        } while (cur != NULL);
     }
-alloc:
     node = (Node *)func_002B1FC0(8);
-    if (node == NULL)
-        node = (Node *)func_003D2910(8);
+    if (node == NULL) node = (Node *)func_003D2910(8);
     value = node->value;
     node->next = NULL;
-    if (value != NULL)
-        *value = *arg1;
+    if (value != NULL) *value = *arg1;
     node->next = old;
     t->buckets[index] = node;
     t->count = t->count + 1;

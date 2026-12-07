@@ -1,34 +1,42 @@
-extern void func_003F9698(const char *, ...);
-extern const char D_0048A910[];
+extern void func_003F9698(char *, int);
+extern char D_0048A910[];
 
-void func_003EEC60(void *arg0) {
-    u32 *p = (u32 *)arg0;
-    u32 *next;
-    s32 used = 0;
-    s32 bad = 0;
-    s32 lastFlag = 0;
-    do {
-        next = (u32 *)((char *)p + p[1]);
-        if (next[2] == 0xDEADF00D) {
+void func_003EEC60(unsigned int *arg0) {
+    unsigned int *p = arg0;
+    unsigned int *next = arg0;
+    int used = 0;
+    int bad = 0;
+    int lastFlag = 0;
+
+    while (1) {
+        unsigned int t0 = p[1];
+        unsigned int t2 = next[2];
+        p = (unsigned int *)((char *)p + t0);
+        if (t2 == 0xDEADF00Du) {
             used += next[1];
         }
-        s32 flag = ((p[0] >> 30) & 1);
-        s32 tagBad = ((next[2] ^ 0xDEAFBEEF) == 0) ? 0 : 1;
-        s32 tagGood = ((next[2] ^ 0xDEAFBEEF) == 0);
-        s32 bit1 = ((p[0] >> 30) >> 1) & 1;
-        if (flag != lastFlag) {
-            if (p != next) bad = 1;
+        {
+            unsigned int v = next[0];
+            unsigned int bit30 = (v >> 30) & 1;
+            unsigned int bit31 = (v >> 31);
+            unsigned int tag = ((t2 ^ 0xDEAFBEEFu) == 0);
+            if (bit30 != (unsigned)lastFlag) {
+                if (bit31 != tag) { }
+            }
+            if ((unsigned)lastFlag != bit30) {
+                if (next != p) bad = 1;
+            } else {
+                if (bit31 == tag) {
+                    /* ok */
+                } else if (next != p) {
+                    bad = 1;
+                }
+            }
+            lastFlag = bit30;
         }
-        if ((p[0] >> 31) != ((next[2] ^ 0xDEAFBEEF) == 0 ? 0 : 0)) { /* dummy */ }
-        if (bit1 != tagGood) {
-            if (p != next) bad = 1;
-        }
-        if (p == next) break;
-        p = next;
-        lastFlag = flag;
-    } while (p != next);
-    if (bad) {
-        /* can't emit break easily in pure C; try to force */ 
+        if (next == p) break;
+        next = p;
     }
+
     func_003F9698(D_0048A910, used);
 }

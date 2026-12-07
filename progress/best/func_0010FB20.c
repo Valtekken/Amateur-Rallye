@@ -1,12 +1,12 @@
 extern s32 func_00191710(s32);
-extern s32 func_00193B60();
+extern s32 func_00193B60(void);
 extern s32 func_00194738(s32);
 extern s32 func_00194C40(void);
 extern void func_00194CD0(s32, s32, s32);
 extern s32 func_00194D58(s32, s32);
-extern void func_00195C68(s32, f32, s32);
+extern void func_00195C68(s32, s32, f32);
 extern f32 func_00195CF0(s32, s32);
-extern s32 func_00196028();
+extern s32 func_00196028(void);
 extern f32 func_001969A0(s32, s32);
 extern s32 func_00196B40(s32, s32);
 extern s32 func_00196E10(void);
@@ -24,6 +24,7 @@ void func_0010FB20(void)
   s32 G;
   s32 H;
   s32 acc;
+  s32 acc2;
   s32 I;
   s32 K;
   s32 L;
@@ -53,12 +54,12 @@ void func_0010FB20(void)
     G = func_00191710(func_00193B60());
     acc = E2 * 11;
     acc = acc + 61;
-    acc = G + acc;
+    acc2 = G + acc;
     H = func_00196028();
-    I = func_00194D58(H, acc);
+    I = func_00194D58(H, acc2);
     if ((var_17 < I) || (I == 0))
     {
- do { func_00194CD0(func_00196028(), acc, var_17); } while (0);
+      func_00194CD0(func_00196028(), acc2, var_17);
     }
   }
   K = func_00193B60();
@@ -68,7 +69,7 @@ void func_0010FB20(void)
   P = func_001969A0(func_00196E10(), 0);
   if (P <= N)
   {
-    func_00195C68(func_00196028(), P, M);
+    func_00195C68(func_00196028(), M, P);
   }
   if (func_00194738(func_00194C40()) != 0)
   {
@@ -76,7 +77,7 @@ void func_0010FB20(void)
     P2 = func_001969A0(func_00196E10(), 1);
     if (P2 <= N2)
     {
-      func_00195C68(func_00196028(), P2, M);
+      func_00195C68(func_00196028(), M, P2);
     }
   }
 }

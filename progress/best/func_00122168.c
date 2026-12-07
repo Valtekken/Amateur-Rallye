@@ -12,8 +12,12 @@ typedef struct { char pad[0x70]; s64 f70; } B;
 
 void *func_00122168(void) {
     A *a; void *b; B *t6; s32 sp[4];
+    u64 mask; u64 orv;
     a = (A*)func_00205BF8(D_002AD408(0x90));
-    a->f78 = (a->f78 & -3 & -2 & -5) | 4;
+    a->f78 = a->f78 & -3;
+    a->f78 = a->f78 & -2;
+    a->f78 = a->f78 & -5;
+    a->f78 = a->f78 | 4;
     b = func_0021E290(D_002AD408(0x7C));
     *(s32*)((char*)b+0x74) = 0;
     func_0021E540(b, a);
@@ -21,6 +25,11 @@ void *func_00122168(void) {
     func_0021E748(b, sp);
     func_0021E740(b, 4);
     t6 = *(B**)((char*)b+0x50);
-    t6->f70 = (t6->f70 & 0xFFFFFFFFBFFFFFFFULL) | 0x40000000ULL;
+    mask = (u64)0xBFFFFFFF;
+    mask = mask << 4;
+    mask = mask | 0xF;
+    orv = (u64)0x8000;
+    orv = orv << 19;
+    t6->f70 = (t6->f70 & mask) | orv;
     return b;
 }

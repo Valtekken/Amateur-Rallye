@@ -1,62 +1,61 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern void func_003F9698(char *, void *, s32, s32);
+extern s32 func_002BE6F8(s32, s32);
+extern void func_002BE8C0(s32, u32, void *, s32, s32, s32, s32);
+extern void func_002BEAA0(s32);
 
-s32 func_002BE6F8(s32, s32);                        /* extern */
-M2C_UNK func_002BE8C0(s32, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_002BEAA0(s32);                         /* extern */
-M2C_UNK func_003F9698(M2C_UNK *, M2C_UNK *, s32, s32); /* extern */
-extern M2C_UNK D_00428DA0;
-extern M2C_UNK D_00480BA0;
-extern M2C_UNK D_00480BE0;
-extern M2C_UNK D_00480C28;
-extern M2C_UNK D_00480C30;
+extern char D_00480BA0[];
+extern char D_00480BE0[];
+extern char D_00480C28[];
+extern char D_00480C30[];
 
-void func_002BE738(s32 arg0, s32 arg1, s32 arg2, M2C_UNK *arg3) {
-    s32 var_16;
-    s32 var_2;
-    s32 var_3;
+typedef struct {
+    u8 pad[0x10];
+    s32 f10;
+    s32 f14;
+} S28DA0;
 
-    if (arg3 != NULL) {
-        func_003F9698(&D_00480BA0, arg3, arg1, arg2);
+extern S28DA0 D_00428DA0;
+
+void func_002BE738(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    s32 count;
+    s32 i;
+    s32 j;
+
+    if (arg3 != 0) {
+        func_003F9698(D_00480BA0, arg3, arg1, arg2);
     }
-    M2C_FIELD(&D_00428DA0, s32 *, 0x10) = arg1;
-    M2C_FIELD(&D_00428DA0, s32 *, 0x14) = arg2;
+
+    D_00428DA0.f10 = arg1;
+    D_00428DA0.f14 = arg2;
     func_002BE8C0(arg0, 0x80000001, &D_00428DA0, 0x18, 0, 0, 0);
-    var_16 = 0;
-loop_12:
-    if (arg2 != func_002BE6F8(arg0, arg1)) {
-        var_2 = 0x12C;
-loop_9:
-        if (var_2 >= 0) {
-            var_2 -= 1;
-            var_3 = 0x30;
-loop_6:
-            var_3 -= 1;
-            if (var_3 >= 0) {
-                goto loop_6;
+
+    count = 0;
+    while (func_002BE6F8(arg0, arg1) != arg2) {
+        i = 0x12C;
+        goto check_i;
+        do {
+            i--;
+            j = 0x30;
+            do {
+                j--;
+            } while (j >= 0);
+check_i:
+            ;
+        } while (i >= 0);
+
+        count++;
+        if (count > 0xD05) {
+            void *msg = arg3;
+            count = 0;
+            if (msg == 0) {
+                msg = D_00480C28;
             }
-            goto loop_9;
+            func_003F9698(D_00480BE0, msg, arg1, arg2);
         }
-        var_16 += 1;
-        if (var_16 > 0xD05) {
-            var_16 = 0;
-            func_003F9698(&D_00480BE0, (arg3 != NULL) ? arg3 : &D_00480C28, arg1, arg2);
-        }
-        goto loop_12;
     }
+
     func_002BEAA0(arg0);
-    if (arg3 != NULL) {
-        func_003F9698(&D_00480C30, arg3, arg1, arg2);
+    if (arg3 != 0) {
+        func_003F9698(D_00480C30, arg3, arg1, arg2);
     }
 }

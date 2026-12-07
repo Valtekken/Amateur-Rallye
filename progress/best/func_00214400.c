@@ -1,32 +1,20 @@
-#include "context.h"
+typedef struct { u8 b[16]; } Elem16;
+extern void func_002142F0(Elem16 *first, s32 idx, s32 count, Elem16 *elem);
 
-typedef struct {
-    /* 0x00 */ u64 word0;
-    /* 0x08 */ u64 word8;
-} Elem00214400;
-
-extern void func_002142F0(Elem00214400 *first, s32 idx, s32 count, Elem00214400 *elem);
-
-void func_00214400(Elem00214400 *arg0, Elem00214400 *arg1) {
+void func_00214400(Elem16 *arg0, Elem16 *arg1) {
     s32 count = arg1 - arg0;
-    s32 idx;
-    Elem00214400 *cur;
-    Elem00214400 tmp;
-
-    if (count < 2) {
-        return;
-    }
-
-    idx = (count - 2) / 2;
-    cur = arg0 + idx;
-
-    for (;;) {
-        tmp = *cur;
-        func_002142F0(arg0, idx, count, &tmp);
-        cur--;
-        if (idx == 0) {
-            break;
-        }
-        idx--;
+    s32 mid;
+    u8 *p;
+    Elem16 tmp;
+    if (count >= 2) {
+        mid = (count - 2) / 2;
+        p = (u8 *)((mid << 4) + (s32)arg0);
+        do {
+            tmp = *(Elem16 *)p;
+            func_002142F0(arg0, mid, count, &tmp);
+            if (mid == 0) break;
+            p -= 16;
+            mid--;
+        } while (1);
     }
 }

@@ -1,72 +1,56 @@
-extern u32 D_004262D0[];
+typedef struct Entry {
+    s32 z[15];
+    f32 f3c;
+    s32 key;
+} Entry;
 
-typedef struct {
-    f32 unk3C;
-    s32 unk40;
-} Arg0Entry;
+extern unsigned char D_004262D0[];
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    f32 unk3C;
-} Arg2Entry;
+void *func_0035EE00(Entry *src, Entry *end, Entry *dst) {
+    Entry *d;
+    char *dw;
+    s32 minus1;
+    volatile s32 pad[4];
 
-s32 func_0035EE00(Arg0Entry *arg0, Arg0Entry *arg1, Arg2Entry *arg2) {
-    Arg2Entry *var_6 = arg2;
-    Arg0Entry *var_7 = arg0;
-    Arg2Entry *var_8 = arg2;
-    
-    if (var_7 != arg1) {
-        var_6 = (Arg2Entry *)((char *)arg2 + 0x40);
+    d = dst;
+    if (src != end) {
+        minus1 = -1;
+        dw = (char *)d + 0x40;
         do {
-            if (var_8 != 0) {
-                var_6[-16].unk0 = 0;
-                var_6[-15].unk0 = 0;
-                var_6[-14].unk0 = 0;
-                var_6[-13].unk0 = 0;
-                var_6[-12].unk0 = 0;
-                var_6[-11].unk0 = 0;
-                var_6[-10].unk0 = 0;
-                var_6[-9].unk0 = 0;
-                var_6[-8].unk0 = 0;
-                var_6[-7].unk0 = 0;
-                var_6[-6].unk0 = 0;
-                var_6[-5].unk0 = 0;
-                var_6[-4].unk0 = 0;
-                var_6[-3].unk0 = 0;
-                var_6[-2].unk0 = 0;
-                var_6[-1].unk0 = -1;
-                
-                var_6[-1].unk3C = var_7->unk3C;
-                
-                s32 temp_5 = var_7->unk40;
-                if (temp_5 != -1) {
-                    var_6[-1].unk0 = temp_5;
-                    if (temp_5 >= 0) {
-                        u32 *ptr = (u32 *)D_004262D0[0];
-                        u32 idx = ptr[temp_5];
-                        Arg2Entry *entry = (Arg2Entry *)((char *)D_004262D0[9] + idx * 8);
-                        entry->unk4++;
+            if (d != 0) {
+                *(s32 *)(dw - 0x40) = 0;
+                *(s32 *)(dw - 0x3C) = 0;
+                *(s32 *)(dw - 0x38) = 0;
+                *(s32 *)(dw - 0x34) = 0;
+                *(s32 *)(dw - 0x30) = 0;
+                *(s32 *)(dw - 0x2C) = 0;
+                *(s32 *)(dw - 0x28) = 0;
+                *(s32 *)(dw - 0x24) = 0;
+                *(s32 *)(dw - 0x20) = 0;
+                *(s32 *)(dw - 0x1C) = 0;
+                *(s32 *)(dw - 0x18) = 0;
+                *(s32 *)(dw - 0x14) = 0;
+                *(s32 *)(dw - 0x10) = 0;
+                *(s32 *)(dw - 0x0C) = 0;
+                *(s32 *)(dw - 0x08) = 0;
+                *(s32 *)(dw + 0x00) = minus1;
+                *(float *)(dw - 0x04) = src->f3c;
+                if (src->key != minus1) {
+                    s32 key = src->key;
+                    *(s32 *)(dw + 0x00) = key;
+                    if (key >= 0) {
+                        s32 *base = *(s32 **)(D_004262D0 + 0);
+                        s32 *arr = *(s32 **)(D_004262D0 + 0x24);
+                        s32 idx = base[key];
+                        s32 *entry = (s32 *)((char *)arr + idx * 8);
+                        entry[1] = entry[1] + 1;
                     }
                 }
             }
-            var_7++;
-            var_6 = (Arg2Entry *)((char *)var_6 + 0x44);
-            var_8 = (Arg2Entry *)((char *)var_8 + 0x44);
-        } while (var_7 != arg1);
+            src = (Entry *)((char *)src + 0x44);
+            dw = dw + 0x44;
+            d = (Entry *)((char *)d + 0x44);
+        } while (src != end);
     }
-    return (s32)var_8;
+    return d;
 }

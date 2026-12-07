@@ -1,34 +1,46 @@
 extern f32 func_00169000(void *, void *);
-
-typedef struct {
-    f32 unk0;
-    f32 unk4;
-    f32 unk8;
-} Entry;
-
-void func_00169218(void *arg0, void *arg1) {
-    Entry *base = *(Entry **)((u8 *)arg1 + 0x0);
-    Entry *end = *(Entry **)((u8 *)arg1 + 0x4);
-    u32 diff = (u8 *)end - (u8 *)base;
-    u32 magic = 0xAAAAAAAB;
-    u32 count = (diff * magic) >> 2;
-    
-    if (count == 0) return;
-    
-    base[0].unk4 = func_00169000(arg0, &base[0]);
-    
-    if (count <= 1) return;
-    
-    u32 i = 1;
-    u32 offset = 0;
-    u32 elem_size = 12;
-    
-    do {
-        f32 val = base[i].unk4;
-        base[i].unk4 = val;
-        base[i].unk4 = func_00169000(arg0, &base[i]);
-        i++;
-        offset += elem_size;
-        count = (diff * magic) >> 2;
-    } while (i < count);
+typedef struct 
+{
+  f32 a;
+  f32 b;
+  f32 c;
+} E_00169218;
+typedef struct 
+{
+  E_00169218 *start;
+  E_00169218 *end;
+} V_00169218;
+void func_00169218(void *arg0, V_00169218 *arg1)
+{
+  E_00169218 *base;
+  s32 count;
+  s32 i;
+  s32 off;
+  s32 off2;
+  i = 1;
+  base = arg1->start;
+  base->b = func_00169000(arg0, base);
+  count = (s32) (((u32) (((u8 *) arg1->end) - ((u8 *) arg1->start))) * 0xAAAAAAABu);
+  count = count >> 2;
+  if (((u32) i) < ((u32) count))
+  {
+    off = 0;
+    off2 = 12;
+    do
+    {
+      E_00169218 *b = arg1->start;
+      *((f32 *) ((((u8 *) b) + off2) + 4)) = *((f32 *) ((((u8 *) b) + off) + 4));
+      b = arg1->start;
+      {
+        E_00169218 *cur = (E_00169218 *) (((u8 *) b) + off2);
+        cur->b = func_00169000(arg0, cur);
+      }
+      i++;
+      off += 12;
+      off2 += 12;
+      count = ((s32) (((u32) (((u8 *) arg1->end) - ((u8 *) arg1->start))) * 0xAAAAAAABu)) >> 2;
+    }
+    while (((u32) i) < ((u32) count));
+  }
 }
+

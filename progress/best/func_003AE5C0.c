@@ -1,4 +1,4 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0 -fno-schedule-insns, tried by autopilot */
+/* machine draft (m2c) for ee-gcc-2.95.2 -O1 -G0 -fno-omit-frame-pointer -fno-delayed-branch, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;

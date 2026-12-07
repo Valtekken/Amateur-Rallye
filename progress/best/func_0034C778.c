@@ -5,8 +5,8 @@ typedef struct S34C778Node {
 
 typedef struct S34C778Inner {
     void *unk0;
-    int *begin;
-    int *end;
+    S34C778Node **begin;
+    S34C778Node **end;
 } S34C778Inner;
 
 typedef struct S34C778Arg0 {
@@ -14,37 +14,37 @@ typedef struct S34C778Arg0 {
     S34C778Inner *inner;
 } S34C778Arg0;
 
-void *func_0034C778(S34C778Arg0 *arg0) {
+S34C778Arg0 *func_0034C778(S34C778Arg0 *arg0) {
     S34C778Node *node;
-    S34C778Node *cur2;
-    S34C778Inner *in;
-    int *begin;
-    int *endp;
-    int *t0;
-    int count;
+    S34C778Node *next;
+    S34C778Inner *inner;
+    S34C778Node **begin;
+    S34C778Node **end;
+    S34C778Node ***t0;
     unsigned int idx;
+    unsigned int count;
 
     node = arg0->cur;
-    cur2 = node->next;
-    arg0->cur = cur2;
-    if (cur2 == 0) {
-        in = arg0->inner;
-        begin = in->begin;
-        t0 = (int *)((char *)in + 4);
-        endp = *(int **)((char *)in + 8);
-        count = (endp - begin);
-        idx = (node->val % (unsigned int)count) + 1;
-        if (idx < (unsigned int)count) {
-            begin = in->begin;
+    next = node->next;
+    arg0->cur = next;
+    if (next == 0) {
+        inner = arg0->inner;
+        t0 = &inner->begin;
+        begin = inner->begin;
+        end = t0[1];
+        count = end - begin;
+        idx = (node->val % count) + 1;
+        if (idx < count) {
+            begin = inner->begin;
 loop:
-            cur2 = (S34C778Node *)begin[idx];
-            arg0->cur = cur2;
-            if (cur2 == 0) {
-                endp = *(int **)((char *)t0 + 4);
+            next = begin[idx];
+            arg0->cur = next;
+            if (next == 0) {
+                end = t0[1];
                 idx++;
-                begin = in->begin;
-                count = (endp - begin);
-                if (idx < (unsigned int)count) goto loop;
+                begin = inner->begin;
+                count = end - begin;
+                if (idx < count) goto loop;
             }
         }
     }

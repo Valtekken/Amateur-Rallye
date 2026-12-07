@@ -1,6 +1,11 @@
-void *func_003F91A8(const void *s, s32 c, s32 n) {
-    const u8 *p = (const u8 *)s;
-    u8 v = (u8)c;
-    while (n-- > 0) { if (*p == v) return (void *)p; p++; }
-    return NULL;
+void *func_003F91A8(const void *s, int c, unsigned int n)
+{
+    const unsigned char *p = (const unsigned char *)s;
+    unsigned char v = (unsigned char)c;
+    while (n != 0) {
+        if (*p == v) return (void *)p;
+        p++;
+        n--;
+    }
+    return (void *)0;
 }

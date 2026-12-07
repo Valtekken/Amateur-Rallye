@@ -1,49 +1,45 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern f32 func_00171518(s32, f32);
 
-f32 func_00171518(s32, f32);                        /* extern */
+typedef struct {
+    u8 pad[0x28];
+    f32 f28;
+    u8 pad2[0x18];
+    f32 f44;
+    u8 pad3[0x8];
+    f32 f50;
+    f32 f54;
+    f32 f58;
+    u8 pad4[0x14];
+    s32 f70;
+} S_001702A0;
 
-f32 func_001702A0(void *arg0, f32 fparg0) {
-    f32 temp_f0;
-    f32 temp_f1;
-    f32 temp_f21;
-    f32 temp_f2;
-    f32 var_f12;
-    f32 var_f20;
-    f32 var_f4;
+f32 func_001702A0(S_001702A0 *arg0, f32 arg1) {
+    f32 f20;
+    f32 f21;
+    f32 f4;
+    f32 t;
 
-    var_f12 = fparg0;
-    if (var_f12 < 0.0f) {
-        var_f12 = 0.0f;
-    } else if (var_f12 > 1.0f) {
-        var_f12 = 1.0f;
+    if (arg1 < 0.0f) {
+        arg1 = 0.0f;
+    } else if (1.0f < arg1) {
+        arg1 = 1.0f;
     }
-    temp_f0 = M2C_FIELD(arg0, f32 *, 0x58);
-    temp_f2 = M2C_FIELD(arg0, f32 *, 0x28);
-    temp_f21 = -(temp_f0 + ((M2C_FIELD(arg0, f32 *, 0x54) - temp_f0) * var_f12)) * temp_f2;
-    if (var_f12 < 0.0f) {
-        var_f20 = 0.0f;
+
+    t = arg0->f58 + ((arg0->f54 - arg0->f58) * arg1);
+    f21 = -(t) * arg0->f28;
+
+    if (arg1 < 0.0f) {
+        f20 = 0.0f;
+    } else if (1.0f < arg1) {
+        f20 = 1.0f;
     } else {
-        var_f20 = var_f12;
-        if (var_f12 > 1.0f) {
-            var_f20 = 1.0f;
-        }
+        f20 = arg1;
     }
-    var_f4 = temp_f21;
-    temp_f1 = var_f20 * M2C_FIELD(arg0, f32 *, 0x50) * func_00171518(M2C_FIELD(arg0, s32 *, 0x70), temp_f2 / M2C_FIELD(arg0, f32 *, 0x44));
-    if (!(M2C_FIELD(arg0, f32 *, 0x44) <= M2C_FIELD(arg0, f32 *, 0x28))) {
-        var_f4 += temp_f1;
+
+    f4 = f21;
+    t = f20 * arg0->f50 * func_00171518(arg0->f70, arg0->f28 / arg0->f44);
+    if (!(arg0->f44 <= arg0->f28)) {
+        f4 += t;
     }
-    return var_f4;
+    return f4;
 }

@@ -1,45 +1,33 @@
 extern void func_001D3B60(void *, s32);
 extern void func_002B2028(void *);
-extern void func_003F93CC(void *, void *, void *);
+extern void func_003F93CC(void *, void *, s32);
 extern void D_002AD390(void *);
 extern u32 D_0040E618[];
 
-typedef struct {
-    void **begin;
-    void **end;
-    void **capacity;
-} Vec;
+typedef struct { void **b, **e, **c; } Vec;
 
-void func_001D3C30(Vec *vec, s32 flags) {
-    void **begin = vec->begin;
-    void **end = vec->end;
-    
-    if (begin != end) {
-        void **cur = begin;
+void func_001D3C30(Vec *v, s32 flags) {
+    void **cur = v->b;
+    if (cur != v->e) {
         do {
-            if (*cur == 0) break;
-            func_001D3B60(cur, 3);
+            if (*cur) func_001D3B60(cur, 3);
             cur++;
-        } while (cur != end);
+        } while (cur != v->e);
     }
-    
-    func_003F93CC(vec->begin, vec->end, 0);
-    
-    vec->end = vec->begin;
-    
-    s32 size = (s32)((char *)vec->capacity - (char *)vec->begin) >> 2;
-    
-    if (size != 0) {
+    void **b = v->b;
+    void **e = v->e;
+    func_003F93CC(b, e, 0);
+    v->e = (void**)((char*)v->e - ((char*)e - (char*)b));
+    void **start = v->b;
+    s32 size = (s32)((char*)v->c - (char*)start) >> 2;
+    if (size) {
         s32 size4 = size << 2;
-        if (size4 != 0) {
-            func_002B2028(vec->begin);
+        if (size4) {
+            func_002B2028(start);
         } else {
-            *vec->begin = (void *)D_0040E618[-1];
-            D_0040E618[-1] = (u32)vec->begin;
+            *start = (void*)D_0040E618[-1];
+            D_0040E618[-1] = (u32)start;
         }
     }
-    
-    if (flags & 1) {
-        D_002AD390(vec);
-    }
+    if (flags & 1) D_002AD390(v);
 }

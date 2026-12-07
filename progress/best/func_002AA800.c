@@ -1,53 +1,47 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern void *func_002B8C18(void *);
 
-void *func_002B8C18();                              /* extern */
+typedef struct {
+    u8 pad[8];
+    s16 off08; u8 p08[2]; void (*fn0C)(void *, s32);
+    u8 pad1[0x48 - 0x10];
+    s16 off48; u8 p48[2]; s32 (*fn4C)(void *, void *, s32, s32);
+    u8 pad2[0x70 - 0x50];
+    s16 off70; u8 p70[2]; s32 (*fn74)(void *, s32, s32);
+    s16 off78; u8 p78[2]; void (*fn7C)(void *, float);
+    u8 pad3[0x88 - 0x80];
+    s16 off88; u8 p88[2]; void (*fn8C)(void *, s32);
+} VT;
 
-s32 func_002AA800(s32 arg1, void *arg2) {
-    s32 var_19;
-    void *temp_2;
-    void *temp_2_2;
-    void *temp_3;
-    void *temp_3_2;
-    void *temp_3_3;
-    void *temp_3_4;
-    void *temp_3_5;
-    void *temp_3_6;
-    void *temp_3_7;
-    void *temp_5;
+typedef struct { u8 pad[8]; VT *vt; } Obj;
 
-    var_19 = 0;
-    temp_2 = func_002B8C18();
-    temp_3 = M2C_FIELD(temp_2, void **, 8);
-    if (M2C_FIELD(temp_3, s32 (**)(void *, s32, M2C_UNK, M2C_UNK), 0x4C)(temp_2 + M2C_FIELD(temp_3, s16 *, 0x48), arg1, 1, 0) != 0) {
-        temp_3_2 = M2C_FIELD(temp_2, void **, 8);
-        M2C_FIELD(temp_3_2, M2C_UNK (**)(void *, f32), 0x7C)(temp_2 + M2C_FIELD(temp_3_2, s16 *, 0x78), M2C_FIELD(arg2, f32 *, 0xC));
-        temp_3_3 = M2C_FIELD(temp_2, void **, 8);
-        M2C_FIELD(temp_3_3, M2C_UNK (**)(void *, s32), 0x8C)(temp_2 + M2C_FIELD(temp_3_3, s16 *, 0x88), M2C_FIELD(M2C_FIELD(arg2, void **, 0), s32 *, 8));
-        temp_3_4 = M2C_FIELD(temp_2, void **, 8);
-        M2C_FIELD(temp_3_4, M2C_UNK (**)(void *, s32), 0x8C)(temp_2 + M2C_FIELD(temp_3_4, s16 *, 0x88), M2C_FIELD(M2C_FIELD(arg2, void **, 0), s32 *, 0xC));
-        temp_3_5 = M2C_FIELD(temp_2, void **, 8);
-        M2C_FIELD(temp_3_5, M2C_UNK (**)(void *, f32), 0x7C)(temp_2 + M2C_FIELD(temp_3_5, s16 *, 0x78), M2C_FIELD(arg2, f32 *, 4));
-        temp_3_6 = M2C_FIELD(temp_2, void **, 8);
-        M2C_FIELD(temp_3_6, M2C_UNK (**)(void *, f32), 0x7C)(temp_2 + M2C_FIELD(temp_3_6, s16 *, 0x78), M2C_FIELD(arg2, f32 *, 8));
-        temp_3_7 = M2C_FIELD(arg2, void **, 0);
-        temp_5 = M2C_FIELD(temp_2, void **, 8);
-        var_19 = M2C_FIELD(temp_5, s32 (**)(void *, s32, s32), 0x74)(temp_2 + M2C_FIELD(temp_5, s16 *, 0x70), M2C_FIELD(temp_3_7, s32 *, 4), M2C_FIELD(temp_3_7, s32 *, 8) * M2C_FIELD(temp_3_7, s32 *, 0xC));
+typedef struct {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+} Inner;
+
+typedef struct {
+    Inner *p0;
+    float f4;
+    float f8;
+    float fC;
+} A2;
+
+s32 func_002AA800(void *arg0, void *arg1, A2 *arg2) {
+    s32 ret = 0;
+    Obj *obj = (Obj *)func_002B8C18(arg0);
+
+    if (obj->vt->fn4C((u8 *)obj + obj->vt->off48, arg1, 1, 0)) {
+        obj->vt->fn7C((u8 *)obj + obj->vt->off78, arg2->fC);
+        obj->vt->fn8C((u8 *)obj + obj->vt->off88, arg2->p0->f8);
+        obj->vt->fn8C((u8 *)obj + obj->vt->off88, arg2->p0->fC);
+        obj->vt->fn7C((u8 *)obj + obj->vt->off78, arg2->f4);
+        obj->vt->fn7C((u8 *)obj + obj->vt->off78, arg2->f8);
+        ret = obj->vt->fn74((u8 *)obj + obj->vt->off70, arg2->p0->f4, arg2->p0->f8 * arg2->p0->fC);
     }
-    if (temp_2 != NULL) {
-        temp_2_2 = M2C_FIELD(temp_2, void **, 8);
-        M2C_FIELD(temp_2_2, M2C_UNK (**)(void *, M2C_UNK), 0xC)(temp_2 + M2C_FIELD(temp_2_2, s16 *, 8), 3);
+    if (obj) {
+        obj->vt->fn0C((u8 *)obj + obj->vt->off08, 3);
     }
-    return var_19;
+    return ret;
 }

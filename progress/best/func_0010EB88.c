@@ -10,4 +10,3 @@ int func_0010EB88(void)
   func_001E3650(0, 0);
   return 0;
 }
-

@@ -9,21 +9,26 @@ void **func_003D3FC8(void **arg0, int arg1) {
     int ok;
     if (f) { ok=0; ((unsigned char*)t)[0x1A]=f|2; }
     else {
-        int x = *(int*)(t+4);
+        int x = *(int*)((char*)t+4);
         if (x) func_003D4D70(x);
         ok=1;
         if (*(long long*)((char*)*arg0+0x10)&1) ok=func_003D4EA0(arg0);
     }
     if (ok) {
-        int c = func_003DA6B8(*(int*)*arg0);
-        if (c==-1) { ((unsigned char*)*arg0)[0x1A] |= 1; }
-        else {
-            while (1) {
-                if (func_003DA700(c,arg1)==-1) { ((unsigned char*)*arg0)[0x1A] |= 2; break; }
-                c = func_003DA6B8(*(int*)*arg0);
-                if (c==-1) { ((unsigned char*)*arg0)[0x1A] |= 1; break; }
-            }
+        int base = *(int*)*arg0;
+        int c;
+        int m1 = -1;
+        goto test;
+loop:
+        if (func_003DA700(c, arg1) == m1) {
+            ((unsigned char*)*arg0)[0x1A] |= 2;
+            goto end;
         }
+test:
+        c = func_003DA6B8(base);
+        if (c != m1) goto loop;
+        ((unsigned char*)*arg0)[0x1A] |= 1;
     }
+end:
     return arg0;
 }

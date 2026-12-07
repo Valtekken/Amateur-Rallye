@@ -1,0 +1,50 @@
+extern float func_003F2F50(float);
+extern float func_003F3140(float);
+void func_002A4948(float *arg0, float *arg1)
+{
+  float cz;
+  float sz;
+  float cy;
+  float sy;
+  float cx;
+  float sx;
+  float x;
+  float y;
+  float new_var;
+  float z;
+  float ncz;
+  float ncx;
+  float t2;
+  float t4;
+  x = arg0[4] * 0.017453292f;
+  y = arg0[3] * 0.017453292f;
+  z = arg0[5] * 0.017453292f;
+  cz = func_003F3140(x);
+  sz = func_003F2F50(x);
+  cy = func_003F3140(y);
+  sy = func_003F2F50(y);
+  cx = func_003F3140(z);
+  sx = func_003F2F50(z);
+  new_var = cz * sx;
+  ncz = -cz;
+  ncx = -cx;
+  t4 = sz * cy;
+  t2 = ncz * cy;
+  arg1[3] = 0.0f;
+  arg1[7] = 0.0f;
+  arg1[11] = 0.0f;
+  arg1[0] = (sz * sx) + (t2 * cx);
+  arg1[4] = new_var + (t4 * cx);
+  arg1[8] = sy * cx;
+  arg1[1] = ncz * sy;
+  arg1[5] = sz * sy;
+  arg1[9] = -cy;
+  arg1[2] = (sz * ncx) + (t2 * sx);
+  arg1[6] = (cz * ncx) + (t4 * sx);
+  arg1[10] = sy * sx;
+  arg1[12] = arg0[0];
+  arg1[13] = arg0[1];
+  arg1[14] = arg0[2];
+  arg1[15] = 1.0f;
+}
+

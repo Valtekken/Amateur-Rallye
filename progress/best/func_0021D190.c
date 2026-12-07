@@ -1,41 +1,40 @@
-void *func_0021D190(void *arg0, void *arg1) {
-    s32 *sp20;
-    s32 *sp40;
-    s32 *sp50;
-    void *var_2;
-    void *var_2_2;
-    s32 *temp_2;
-    s32 *temp_2_2;
-    s32 *temp_2_3;
-    s32 *temp_2_4;
-    s32 *temp_9;
-    s32 *temp_9_2;
+typedef struct Node { struct Node *next; struct Node *prev; } Node;
+typedef struct Obj { void *v0; Node *unk4; Node *unk8; } Obj;
+
+extern void func_001D2488(void);
+extern void *func_002B1FC0(s32);
+extern void *func_003D2910(s32);
+extern void func_00213410(void *a0, void *a1, Node *a2, Node *a3, s32 a4, Node *a5);
+
+void *func_0021D190(Obj *arg0, Obj *arg1) {
+    Node *sp10;
+    Node *sp20;
+    Node *sp40;
+    Node *sp50;
+    Node *p;
+    Node **p4;
+    Node **p8;
 
     func_001D2488();
-    var_2 = func_002B1FC0(0xC);
-    if (var_2 == NULL) {
-        var_2 = func_003D2910(0xC);
-    }
-    *(s32 **)((char*)arg0 + 4) = var_2;
-    *(s32 *)var_2 = (s32)var_2;
-    temp_2 = *(s32 **)((char*)arg0 + 4);
-    temp_2[1] = (s32)temp_2;
-    temp_2_2 = *(s32 **)((char*)arg1 + 4);
-    temp_9 = *(s32 **)temp_2;
-    sp20 = temp_9;
-    func_00213410((char*)arg0 + 4, &sp20, *temp_2_2, temp_2_2, 0, temp_9, temp_9);
-    var_2_2 = func_002B1FC0(0xC);
-    if (var_2_2 == NULL) {
-        var_2_2 = func_003D2910(0xC);
-    }
-    *(s32 **)((char*)arg0 + 8) = var_2_2;
-    *(s32 *)var_2_2 = (s32)var_2_2;
-    temp_2_3 = *(s32 **)((char*)arg0 + 8);
-    temp_2_3[1] = (s32)temp_2_3;
-    temp_2_4 = *(s32 **)((char*)arg1 + 8);
-    temp_9_2 = *(s32 **)temp_2_3;
-    sp40 = temp_9_2;
-    sp50 = temp_9_2;
-    func_00213410((char*)arg0 + 8, &sp50, *temp_2_4, temp_2_4, 0, temp_9_2, temp_9_2);
+    p4 = &arg0->unk4;
+    p = (Node *)func_002B1FC0(12);
+    if (!p) p = (Node *)func_003D2910(12);
+    arg0->unk4 = p;
+    p->next = p;
+    arg0->unk4->prev = arg0->unk4;
+    sp10 = arg0->unk4->next;
+    sp20 = sp10;
+    func_00213410(p4, &sp20, arg1->unk4->next, arg1->unk4, 0, sp10);
+
+    p8 = &arg0->unk8;
+    p = (Node *)func_002B1FC0(12);
+    if (!p) p = (Node *)func_003D2910(12);
+    arg0->unk8 = p;
+    p->next = p;
+    arg0->unk8->prev = arg0->unk8;
+    sp40 = arg0->unk8->next;
+    sp50 = sp40;
+    func_00213410(p8, &sp50, arg1->unk8->next, arg1->unk8, 0, sp40);
+
     return arg0;
 }

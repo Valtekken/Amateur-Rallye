@@ -1,82 +1,72 @@
-/* machine draft (m2c) for ee-gcc-2.95.3 -O1 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { u8 pad[0x24]; f32 f24; f32 f28; } S0_00171220;
+typedef struct { u8 pad[0x1C]; s32 f1C; u8 pad2[0x108]; f32 f128; } S1_00171220;
+typedef struct { u8 pad[0x128]; f32 f128; } S2_00171220;
 
-f32 func_00171220(void *arg0, void *arg1, void *arg2) {
-    f32 temp_f1;
-    f32 temp_f2;
-    f32 temp_f4;
-    f32 var_f0;
-    f32 var_f0_2;
-    f32 var_f0_3;
-    f32 var_f0_4;
-    f32 var_f3;
-    f32 var_f3_2;
-    f32 var_f5;
-    s32 var_2;
-    s32 var_condition_bit;
-    s32 var_condition_bit_2;
-    s32 var_condition_bit_3;
+f32 func_00171220(S0_00171220 *arg0, S1_00171220 *arg1, S2_00171220 *arg2) {
+    f32 f3 = 0.0f;
+    f32 f5;
+    f32 f1;
+    f32 f2;
+    f32 f4;
+    f32 f0;
+    s32 sign;
 
-    var_f3 = 0.0f;
-    if (M2C_FIELD(arg1, s32 *, 0x1C) == 0) {
-        var_f5 = M2C_FIELD(arg0, f32 *, 0x28);
+    if (arg1->f1C != 0) {
+        f5 = arg0->f24;
     } else {
-        var_f5 = M2C_FIELD(arg0, f32 *, 0x24);
+        f5 = arg0->f28;
     }
-    temp_f1 = M2C_FIELD(arg1, f32 *, 0x128);
-    temp_f2 = M2C_FIELD(arg2, f32 *, 0x128);
-    temp_f4 = temp_f1 / temp_f2;
-    var_f0 = temp_f2 / temp_f1;
-    if (var_f0 < temp_f4) {
-        var_f0 = temp_f4;
+
+    f1 = arg1->f128;
+    f2 = arg2->f128;
+    f4 = f1 / f2;
+    f0 = f2 / f1;
+    if (f0 < f4) {
+        f0 = f4;
     }
-    if (var_f5 < var_f0) {
-        var_2 = -1;
-        if (temp_f1 > 0.0f) {
-            var_2 = 1;
+
+    if (f5 < f0) {
+        sign = -1;
+        if (0.0f < f1) {
+            sign = 1;
         }
-        if (var_2 > 0) {
-            var_condition_bit = temp_f2 < temp_f1;
-            var_f3_2 = temp_f2;
-            if (temp_f2 < temp_f1) {
-                var_f3_2 = temp_f1;
-                var_condition_bit = temp_f2 < temp_f1;
+
+        if (sign > 0) {
+            if (f2 < f1) {
+                f3 = f1;
+            } else {
+                f3 = f2;
             }
-            var_f0_2 = temp_f1;
-            if (var_condition_bit) {
-                var_f0_2 = temp_f2;
+            if (f2 < f1) {
+                f0 = f2;
+            } else {
+                f0 = f1;
             }
-            var_condition_bit_2 = temp_f2 < temp_f1;
-            var_f0_3 = var_f5 * var_f0_2;
+            f0 = f5 * f0;
+            if (f2 < f1) {
+                f3 = -(f3 - f0);
+            } else {
+                f3 = f3 - f0;
+            }
         } else {
-            var_condition_bit_3 = temp_f2 < temp_f1;
-            var_f3_2 = temp_f1;
-            if (temp_f2 < temp_f1) {
-                var_f3_2 = temp_f2;
-                var_condition_bit_3 = temp_f2 < temp_f1;
+            if (f2 < f1) {
+                f3 = f2;
+            } else {
+                f3 = f1;
             }
-            var_f0_4 = temp_f2;
-            if (var_condition_bit_3) {
-                var_f0_4 = temp_f1;
+            if (f2 < f1) {
+                f0 = f1;
+            } else {
+                f0 = f2;
             }
-            var_f0_3 = var_f5 * var_f0_4;
-            var_condition_bit_2 = temp_f1 < temp_f2;
-        }
-        var_f3 = var_f3_2 - var_f0_3;
-        if (var_condition_bit_2) {
-            var_f3 = -var_f3;
+            f0 = f5 * f0;
+            if (f1 < f2) {
+                f3 = -(f3 - f0);
+            } else {
+                f3 = f3 - f0;
+            }
         }
     }
-    return var_f3;
+
+    return f3;
 }

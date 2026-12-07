@@ -1,31 +1,3 @@
-#include "context.h"
-
-extern void *D_002AD408(s32 arg0);
-extern void func_001E2460(void *arg0, void *arg1);
-extern void func_001E2C08(void *arg0, const char *arg1, f32 arg2);
-extern char D_0044DD18[];
-extern char D_004719D8[];
-extern char D_004719E8[];
-
-void *func_00196F10(void *arg0) {
-    s32 sp[8];
-    s32 sp2[4];
-    void *obj;
-    void *p14;
-
-    obj = D_002AD408(0x24);
-    *(s32 *)((u8 *)obj + 8) = 0;
-    *(void **)((u8 *)obj + 0x10) = &D_0044DD18;
-    p14 = (u8 *)obj + 0x14;
-    *(s32 *)((u8 *)obj + 0xC) = 0;
-    *(s32 *)((u8 *)obj + 4) = 0;
-    *(s32 *)((u8 *)obj + 0) = 0;
-    *(s32 *)p14 = 0;
-    *(s32 *)((u8 *)p14 + 8) = 0;
-    *(s32 *)((u8 *)p14 + 4) = 0;
-    *(s32 *)((u8 *)obj + 0x20) = 0;
-    func_001E2460(sp2, obj);
-    func_001E2C08(sp2, D_004719D8, *(f32 *)((u8 *)arg0 + 0x10));
-    func_001E2C08(sp2, D_004719E8, *(f32 *)((u8 *)arg0 + 0xC));
-    return obj;
-}
+extern char D_0044DD18[],D_004719D8[],D_004719E8[];
+extern void*D_002AD408(int);extern void func_001E2460(void*,void*);extern void func_001E2C08(void*,const char*,float);
+void*func_00196F10(char*a){int u[4],r[4];int*p;int*v;int vt=(int)D_0044DD18;p=D_002AD408(36);p[2]=0;p[4]=vt;v=p+5;p[3]=0;p[1]=0;p[0]=0;v[0]=0;v[2]=0;v[1]=0;p[8]=0;func_001E2460(r,p);func_001E2C08(r,D_004719D8,*(float*)(a+16));func_001E2C08(r,D_004719E8,*(float*)(a+12));return p;}

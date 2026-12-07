@@ -1,49 +1,37 @@
-extern s32 D_002AD408(s32);
-extern s32 func_001891D0(s32);
-extern s32 func_0018B798(s32, s32);
-extern void func_0018FC48(void **, s32, s32);
+extern void *D_002AD408(u32);
+extern void *func_001891D0(void *);
+extern void func_0018B798(void *, void *);
+extern void func_0018FC48(void **, void *, void *);
 extern s32 func_001E4280(void);
-extern void func_001D4040(void *, void *);
-extern void func_001E3F80(s32, void *, s32);
-extern void func_002B2028(void *, void *);
-extern s32 D_0040E618[];
-extern char D_0044E838[8];
+extern void func_001D4040(void *, const char *);
+extern void func_001E3F80(s32, void *, void *);
+extern void func_002B2028(void *);
+extern char D_0044E838[];
+extern u32 D_0040E618[];
 
-void func_00190278(s32 arg0, s32 arg1, s32 arg2) {
-    char sp10[16];
-    void *sp0;
-    void *var5;
-    s32 field;
-    s32 temp_16;
-    s32 temp_2;
-    s32 temp_3;
-    void *temp_4;
-    s32 field2;
-    s32 field3;
+static inline char *str(char **pp){char *p=*pp;int n=*(int*)(p-16);if(!n)return D_0044E838;p[n]=0;return *pp;}
 
-    func_0018FC48(&sp0, arg0, arg1);
-    temp_16 = func_001891D0(D_002AD408(0x344));
-    temp_2 = func_0018B798(temp_16, arg2);
-    temp_3 = func_001E4280();
-    field = *(s32 *)((u8 *)sp0 - 0x10);
-    if (field == 0) {
-        var5 = D_0044E838;
-    } else {
-        *(u8 *)((u8 *)sp0 + field) = 0;
-        var5 = sp0;
-    }
-    func_001D4040(sp10, var5);
-    func_001E3F80(temp_3, sp10, temp_2);
-    temp_4 = (void *)((u8 *)sp0 - 0x10);
-    field2 = *(s32 *)((u8 *)temp_4 + 8);
-    if (field2 == 1) {
-        *(s32 *)((u8 *)temp_4 + 8) = 0;
-        field3 = *(s32 *)((u8 *)temp_4 + 4);
-        if (field3 + 0x10 == 0) {
-            sp0 = (void *)D_0040E618[-1];
-            D_0040E618[-1] = temp_4;
+void func_00190278(void *arg0, void *arg1, void *arg2) {
+    char *p[4];
+    u32 key[4];
+    void *obj;
+    s32 x;
+    char *h;
+
+    func_0018FC48((void **)p, arg0, arg1);
+    obj = func_001891D0(D_002AD408(0x344));
+    func_0018B798(obj, arg2);
+    x = func_001E4280();
+    func_001D4040(key, str(p));
+    func_001E3F80(x, key, obj);
+
+    h = p[0] - 16;
+    if (--*(s32 *)(h + 8) == 0) {
+        if (*(s32 *)(h + 4) + 16 != 0) {
+            func_002B2028(h);
         } else {
-            func_002B2028(&D_0040E618, sp0);
+            *(u32 *)h = D_0040E618[-1];
+            D_0040E618[-1] = (u32)h;
         }
     }
 }

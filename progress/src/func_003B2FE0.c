@@ -1,19 +1,17 @@
-int func_003B2FE0(int arg0) { return arg0; }
-int func_003B3430(int arg0) { return arg0; }
-int func_003B3458(int arg0) { return arg0; }
+/* machine draft (m2c) for ee-gcc-2.95.2 -O1 -G0 -fno-omit-frame-pointer -fno-delayed-branch, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
 
-typedef struct { int w; int pad1; int pad2; } S_BC740;
-extern S_BC740 D_00428C98[];
-extern int func_003FA580(int, int);
-
-S_BC740 *func_002BC740(int arg0) {
-    S_BC740 *p = D_00428C98;
-    S_BC740 *found = 0;
-    for (;;) {
-        int v = p->w;
-        if (v == 0) break;
-        if (func_003FA580(arg0, v) == 0) { found = p; break; }
-        p++;
-    }
-    return found;
+s32 func_003B2FE0(s32 arg0) {
+    return arg0;
 }

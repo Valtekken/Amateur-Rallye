@@ -1,28 +1,43 @@
-typedef struct { u32 a; s32 b; s32 c; u64 d; } S;
+typedef struct { u32 t; s32 s; s32 e; u64 m; } S;
+
 s32 func_002AC398(S *x, S *y) {
-    u32 a=x->a, b=y->a;
-    if (a<2 || b<2) return 1;
-    if ((a^4)==0) {
-        if ((b^4)!=0) return (x->b==0)?1:-1;
-        return y->b - x->b;
-    }
-    if ((b^4)!=0) {
-        if ((a^2)==0) {
-            if ((b^2)!=0) return (y->b!=0)?1:-1;
-            return 0;
+    u32 xt = x->t;
+    u32 yt;
+    if (xt < 2) return 1;
+    yt = y->t;
+    if (yt < 2) return 1;
+
+    if (xt == 4) {
+        if (yt == 4) {
+            return y->s - x->s;
         }
-        if ((b^2)==0) return (x->b==0)?1:-1;
-        {
-            s32 xb=x->b;
-            if (xb != y->b) return (xb==0)?1:-1;
-            s32 xc=x->c, yc=y->c;
-            if (yc < xc) { if (xb==0) return 1; else return -1; }
-            if (xc < yc) { if (xb==0) return -1; else return 1; }
-            u64 xd=x->d, yd=y->d;
-            if (yd < xd) { if (xb==0) return 1; else return -1; }
-            if (xd < yd) { if (xb==0) return -1; else return 1; }
-            return 0;
-        }
+        return (x->s == 0) ? 1 : -1;
     }
-    return (y->b==0)?-1:1;
+    if (yt == 4) {
+        return (y->s == 0) ? -1 : 1;
+    }
+    if (xt == 2) {
+        if (yt == 2) return 0;
+        return (y->s != 0) ? 1 : -1;
+    }
+    if (yt == 2) {
+        return (x->s == 0) ? 1 : -1;
+    }
+
+    if (x->s != y->s) {
+        return (x->s == 0) ? 1 : -1;
+    }
+    if (y->e < x->e) {
+        return (x->s == 0) ? 1 : -1;
+    }
+    if (x->e < y->e) {
+        return (x->s == 0) ? -1 : 1;
+    }
+    if (y->m < x->m) {
+        return (x->s == 0) ? 1 : -1;
+    }
+    if (x->m < y->m) {
+        return (x->s == 0) ? -1 : 1;
+    }
+    return 0;
 }

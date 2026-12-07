@@ -1,58 +1,47 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0 -fno-schedule-insns, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Node { struct Node *next; struct Node *prev; s32 value; } Node;
+extern void *func_002B1FC0(s32);
+extern void func_002B2028(void *);
+extern void *func_003D2910(s32);
 
-M2C_UNK *func_002B1FC0(M2C_UNK, M2C_UNK *);         /* extern */
-M2C_UNK func_002B2028(M2C_UNK *);                   /* extern */
-M2C_UNK *func_003D2910(M2C_UNK);                    /* extern */
+void func_00239DB8(Node **arg0, s32 arg1) {
+    struct { Node *p; char pad[12]; } sp0, result, at;
+    Node *s;
+    Node *f;
 
-void func_00239DB8(M2C_UNK **arg0, s32 arg1) {
-    M2C_UNK *sp10;
-    M2C_UNK *sp20;
-    M2C_UNK **temp_2_2;
-    M2C_UNK *temp_16;
-    M2C_UNK *temp_16_2;
-    M2C_UNK *temp_2;
-    M2C_UNK *temp_3;
-    M2C_UNK *var_2;
-    M2C_UNK *var_4;
+    s = *arg0;
+    f = s->next;
+    sp0.p = f;
+    while (f->value != arg1) {
+        Node *p;
+        Node *s2;
+        s2 = *arg0;
+        f = s2->next;
+        at.p = s2;
+        sp0.p = f;
+        p = (Node *)func_002B1FC0(12);
+        if (!p) p = (Node *)func_003D2910(12);
+        if (&p->value) p->value = f->value;
+        p->next = at.p;
+        p->prev = at.p->prev;
+        at.p->prev->next = p;
+        at.p->prev = p;
+        result.p = p;
 
-loop_6:
-    if (M2C_FIELD(**arg0, s32 *, 8) != arg1) {
-        temp_2 = *arg0;
-        temp_16 = *temp_2;
-        sp20 = temp_2;
-        var_4 = func_002B1FC0(0xC, temp_16);
-        var_2 = var_4 + 8;
-        if (var_4 == NULL) {
-            var_4 = func_003D2910(0xC);
-            var_2 = var_4 + 8;
+        {
+            Node *cur = (*arg0)->next;
+            Node *prev;
+            Node *next;
+            result.p = cur;
+            prev = cur->prev;
+            next = cur->next;
+            prev->next = next;
+            next->prev = prev;
+            func_002B2028(result.p);
+            sp0.p = next;
         }
-        if (var_2 != NULL) {
-            M2C_FIELD(var_4, s32 *, 8) = (s32) M2C_FIELD(temp_16, s32 *, 8);
-        }
-        M2C_FIELD(var_4, M2C_UNK **, 0) = sp20;
-        M2C_FIELD(var_4, M2C_UNK **, 4) = (M2C_UNK *) M2C_FIELD(sp20, M2C_UNK **, 4);
-        *M2C_FIELD(sp20, M2C_UNK **, 4) = var_4;
-        M2C_FIELD(sp20, M2C_UNK **, 4) = var_4;
-        sp10 = var_4;
-        temp_3 = **arg0;
-        sp10 = temp_3;
-        temp_2_2 = M2C_FIELD(temp_3, M2C_UNK ***, 4);
-        temp_16_2 = M2C_FIELD(temp_3, M2C_UNK **, 0);
-        *temp_2_2 = temp_16_2;
-        M2C_FIELD(temp_16_2, M2C_UNK ***, 4) = temp_2_2;
-        func_002B2028(sp10);
-        goto loop_6;
+
+        s = *arg0;
+        f = s->next;
+        sp0.p = f;
     }
 }

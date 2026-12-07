@@ -1,4 +1,3 @@
-/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,12 +16,12 @@ extern M2C_UNK D_00488AD0;
 extern M2C_UNK D_FFFFFF;
 
 void func_003C9728(void *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK *var_17;
+    s8 *var_17;
     u32 temp_3;
     u32 var_4;
 
     if (M2C_FIELD(arg0, u32 *, 0) & 0x100) {
-        var_17 = &D_FFFFFF;
+        var_17 = (s8 *)&D_FFFFFF;
         do {
             if ((s32) var_17 < 0) {
                 func_003F9698(&D_00488AD0);

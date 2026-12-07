@@ -27,11 +27,12 @@ void **func_001ED858(void **arg0, void **arg1, s32 *arg2) {
         volatile TN found;
         volatile TN end;
         found.n = h;
+        if (h == e) goto Lend;
+        if (*arg2 < h->key) { *arg0 = e; goto Lret; }
+        Lend:
+        *arg0 = h;
+        Lret:;
         end.n = e;
-        if (h != e) {
-            if (*arg2 >= h->key) { *arg0 = h; return arg0; }
-        }
-        *arg0 = e;
     }
     return arg0;
 }

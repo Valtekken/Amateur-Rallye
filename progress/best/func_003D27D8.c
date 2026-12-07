@@ -1,7 +1,7 @@
-extern s32 func_002B2028(u32);extern void *func_003CD828(void*); extern void *func_002B1FC0(u32);extern void *func_003D2910(u32);extern void *func_003D2B48(u32);
-extern u32 D_00488DF8[]; typedef struct Node{struct Node*next;}Node;extern Node*D_00437E18[];
-typedef struct{void*v;char*str;}Obj;typedef struct{u32 next,size;s32 refs,lock;}Pool;
-void *func_003D27D8(Obj*a,Obj*b){char*q=b->str;Pool*p=(Pool*)(q-16);char**dst=&a->str;a->v=D_00488DF8;if(p->lock)q=func_003CD828(p);else p->refs++;*dst=q;return a;}
-s32 func_003D2EB8(u32 a){return func_002B2028(a);}
-void *func_003D2ED8(u32 n){if(n>=129){void*p=func_002B1FC0(n);if(!p)p=func_003D2910(n);return p;}else{u32 z=n+7;Node**s=(Node**)((char*)D_00437E18+(((z>>3)-1)*4));Node*p=*s;if(!p)return func_003D2B48(z&~7u);*s=p->next;return p;}}
-void *func_003D2F68(u32 n){void*p=func_002B1FC0(n);if(!p)p=func_003D2910(n);return p;}
+extern "C" {extern char D_00488DF8[],D_0047D9A8[];char*func_003CD828(void*,char*);void func_002AE2F0(void);void func_002AE718(void);}
+inline void*operator new(unsigned int,void*p){return p;}
+struct Base{void*v;Base(){}~Base(){v=D_0047D9A8;}};
+struct Obj:Base{char*s;__attribute__((always_inline)) Obj(Obj*o){v=D_00488DF8;char*q=o->s;char*p=q-16;char**dst=&s;if(*(s32*)(p+12))q=func_003CD828(p,q);else ++*(s32*)(p+8);*dst=q;}};
+extern "C" void*func_003D27D8(void*a,Obj*b){return new(a)Obj(b);}
+extern "C" void __throw(void) __attribute__((alias("func_002AE2F0")));
+void terminate(void) __attribute__((alias("func_002AE718")));

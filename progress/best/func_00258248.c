@@ -3,7 +3,7 @@ extern s32 func_0024C7B0(s32);
 typedef struct N N;
 struct N { N *next; N *other; s32 val; };
 
-s32 func_00258248(N **p1, N **p2) {
+s32 func_00258248(s32 unused, N **p1, N **p2) {
     volatile s32 count = 0;
     volatile s32 *pc = &count;
     N *list2 = *p2;

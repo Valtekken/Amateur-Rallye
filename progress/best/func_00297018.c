@@ -1,4 +1,3 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,9 +11,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_002971B0(s32);                             /* extern */
-s32 func_00297340(s32, s32);                        /* extern */
-s32 func_00297500();                                /* extern */
+s32 func_002971B0(s32);
+s32 func_00297340(s32, s32);
+s32 func_00297500(void);
 
 void func_00297018(void *arg0) {
     f32 temp_f2;
@@ -30,7 +29,7 @@ void func_00297018(void *arg0) {
         goto block_11;
     }
     if (M2C_FIELD(arg0, s32 *, 0x64) != 0) {
-        if (M2C_FIELD(arg0, f32 *, 0x2C) <= M2C_FIELD(arg0, f32 *, 0x5C)) {
+        if (M2C_FIELD(arg0, f32 *, 0x5C) >= M2C_FIELD(arg0, f32 *, 0x2C)) {
             M2C_FIELD(arg0, s32 *, 0x64) = 0;
         }
 block_8:

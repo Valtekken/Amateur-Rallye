@@ -1,70 +1,65 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern char D_00480FA0[];
+s32 func_002BFCE0(const char *);
 
-s32 func_002BFCE0(M2C_UNK *);                       /* extern */
-extern M2C_UNK D_00480FA0;
+typedef struct Node {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    struct Node *next;
+    unsigned char type0;
+    unsigned char type1;
+} Node;
+
+typedef struct __attribute__((packed)) PNodePtr { Node *p; } PNodePtr;
 
 void func_002BFF88(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_2;
-    s32 temp_2_2;
-    s32 temp_2_3;
-    s32 temp_2_4;
-    s32 temp_7;
-    s32 var_5;
-    s32 var_6;
-    void *temp_3;
-    void *temp_4;
-    void *temp_4_2;
-    void *var_4;
+    s32 type;
+    u8 *hdr;
+    s32 count;
+    s32 i;
 
-    temp_4 = M2C_FIELD(arg0, void **, 0x18);
-    temp_7 = func_002BFCE0(&D_00480FA0);
-    var_6 = 0;
-    if ((((s64) M2C_FIELD(temp_4, u8 *, 1) << 8) | M2C_FIELD(temp_4, u8 *, 0)) & 0xFFFF) {
-        var_5 = 0 * 4;
+    type = func_002BFCE0(D_00480FA0);
+    hdr = *(u8 **)((u8 *)arg0 + 0x18);
+    count = ((hdr[1] << 8) | hdr[0]) & 0xFFFF;
+    if (count != 0) {
+        i = 0;
         do {
-            temp_3 = M2C_FIELD(arg0, void **, 0x18) + var_5;
-            temp_2 = M2C_FIELD(temp_3, s32 *, 4);
-            if (temp_2 != 0) {
-                M2C_FIELD(temp_3, s32 *, 4) = (s32) (temp_2 + arg1);
+            s32 off = i * 4;
+            s32 *entry4 = (s32 *)(hdr + off + 4);
+            if (*entry4 != 0) {
+                *entry4 += arg1;
             }
-            var_4 = M2C_UNALIGNED32(M2C_FIELD((M2C_FIELD(arg0, void **, 0x18) + var_5), M2C_UNK *, 4));
-            var_6 += 1;
-            if (var_4 != NULL) {
-                do {
-                    temp_2_2 = M2C_FIELD(var_4, s32 *, 0x10);
-                    if (temp_2_2 != 0) {
-                        M2C_FIELD(var_4, s32 *, 0x10) = (s32) (temp_2_2 + arg1);
-                    }
-                    temp_2_3 = M2C_FIELD(var_4, s32 *, 0xC);
-                    if (arg2 != 0) {
-
-                    }
-                    if (temp_2_3 != 0) {
-                        M2C_FIELD(var_4, s32 *, 0xC) = (s32) (temp_2_3 + arg1);
-                    }
-                    if (temp_7 == ((((s64) M2C_FIELD(var_4, u8 *, 0x15) << 8) | M2C_FIELD(var_4, u8 *, 0x14)) & 0xFFFF)) {
-                        temp_2_4 = M2C_FIELD(var_4, s32 *, 0);
-                        if (temp_2_4 != 0) {
-                            M2C_FIELD(var_4, s32 *, 0) = (s32) (temp_2_4 + arg1);
+            {
+                Node *node = ((PNodePtr *)(*(u8 **)((u8 *)arg0 + 0x18) + off + 4))->p;
+                i++;
+                if (node != 0) {
+                    do {
+                        Node *next = ((PNodePtr *)&node->next)->p;
+                        s32 v;
+                        v = (s32)node->next;
+                        if (v != 0) {
+                            *(s32 *)&node->next = v + arg1;
                         }
-                    }
-                    var_4 = M2C_UNALIGNED32(M2C_FIELD(var_4, s32 *, 0x10));
-                } while (var_4 != NULL);
+                        if (arg2 != 0) {
+                            next = ((PNodePtr *)&node->next)->p;
+                        }
+                        v = node->fC;
+                        if (v != 0) {
+                            node->fC = v + arg1;
+                        }
+                        if (type == ((((s32)node->type1 << 8) | node->type0) & 0xFFFF)) {
+                            v = node->f0;
+                            if (v != 0) {
+                                node->f0 = v + arg1;
+                            }
+                        }
+                        node = next;
+                    } while (node != 0);
+                }
             }
-            temp_4_2 = M2C_FIELD(arg0, void **, 0x18);
-            var_5 = var_6 * 4;
-        } while (var_6 < ((((s64) M2C_FIELD(temp_4_2, u8 *, 1) << 8) | M2C_FIELD(temp_4_2, u8 *, 0)) & 0xFFFF));
+            hdr = *(u8 **)((u8 *)arg0 + 0x18);
+            count = ((hdr[1] << 8) | hdr[0]) & 0xFFFF;
+        } while (i < count);
     }
 }

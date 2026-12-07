@@ -1,67 +1,66 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0 -fno-schedule-insns, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Inner {
+    char pad[0x50];
+    f32 v1[3];
+    char pad2[0x50];
+    f32 v2[3];
+} Inner;
 
-void func_0026D990(void **arg0, void *arg1, void *arg2) {
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f5;
-    s32 var_12;
-    s8 temp_3_2;
-    s8 temp_9;
-    void **temp_7;
-    void **var_8;
-    void *temp_11;
-    void *temp_2;
-    void *temp_2_2;
-    void *temp_3;
-    void *temp_4;
-    void *temp_5;
+typedef struct Node {
+    struct Node *prev;
+    char pad[0x48];
+    s8 pri;
+    char pad2[0x7];
+    Inner *inner;
+} Node;
 
-    var_8 = arg0;
-    temp_11 = arg2 + 0xC0;
-loop_2:
-    temp_7 = var_8 - 4;
-    temp_2 = *temp_7;
-    var_12 = 0;
-    temp_3 = M2C_FIELD(arg1, void **, 0x50);
-    temp_4 = M2C_FIELD(temp_2, void **, 0x50);
-    temp_5 = temp_3 + 0x50;
-    temp_9 = M2C_FIELD(temp_2, s8 *, 0x48);
-    temp_2_2 = temp_4 + 0x50;
-    temp_f1 = M2C_FIELD(arg2, f32 *, 0xC0);
-    temp_f2 = M2C_FIELD(temp_11, f32 *, 4);
-    temp_f3 = temp_f1 - M2C_FIELD(temp_4, f32 *, 0x50);
-    temp_f5 = temp_f2 - M2C_FIELD(temp_5, f32 *, 4);
-    temp_f1_2 = temp_f1 - M2C_FIELD(temp_3, f32 *, 0x50);
-    temp_f2_2 = temp_f2 - M2C_FIELD(temp_2_2, f32 *, 4);
-    temp_f0 = M2C_FIELD(temp_11, f32 *, 8);
-    temp_3_2 = M2C_FIELD(arg1, s8 *, 0x48);
-    temp_f4 = temp_f0 - M2C_FIELD(temp_2_2, f32 *, 8);
-    temp_f0_2 = temp_f0 - M2C_FIELD(temp_5, f32 *, 8);
-    if ((temp_9 < temp_3_2) || ((temp_3_2 == temp_9) && (((temp_f3 * temp_f3) + (temp_f2_2 * temp_f2_2) + (temp_f4 * temp_f4)) < ((temp_f1_2 * temp_f1_2) + (temp_f5 * temp_f5) + (temp_f0_2 * temp_f0_2))))) {
-        var_12 = 1;
+typedef struct Pos {
+    char pad[0xC0];
+    f32 v[3];
+} Pos;
+
+void func_0026D990(Node **arg0, Node *arg1, Pos *arg2) {
+    Node **cur = arg0;
+    Node *node = arg1;
+    f32 *p = arg2->v;
+    s32 swap = 0;
+
+    goto check;
+
+loop:
+    *cur = ((Node**)cur)[-1];
+    cur = (Node**)((char*)cur - 4);
+
+check:
+    {
+        Node **prevp = (Node**)((char*)cur - 4);
+        Node *prev = *prevp;
+        swap = 0;
+        Inner *a = node->inner;
+        Inner *b = prev->inner;
+        s8 bp = prev->pri;
+        s8 ap = node->pri;
+        
+        f32 dx1 = p[0] - a->v1[0];
+        f32 dy1 = p[1] - a->v2[1];
+        f32 dx2 = p[0] - b->v1[0];
+        f32 dy2 = p[1] - b->v2[1];
+        f32 dz1 = p[2] - a->v2[2];
+        f32 dz2 = p[2] - b->v2[2];
+        
+        f32 d1 = dx1*dx1 + dy1*dy1 + dz1*dz1;
+        f32 d2 = dx2*dx2 + dy2*dy2 + dz2*dz2;
+        
+        if (bp < ap) {
+            swap = 1;
+        } else if (ap == bp) {
+            if (d2 < d1) {
+                swap = 1;
+            }
+        }
+        
+        if (swap) {
+            goto loop;
+        }
     }
-    if (var_12 != 0) {
-        *var_8 = *temp_7;
-        var_8 = temp_7;
-        goto loop_2;
-    }
-    *var_8 = arg1;
+    *cur = node;
 }

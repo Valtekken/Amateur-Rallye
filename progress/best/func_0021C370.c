@@ -1,65 +1,55 @@
-/* machine draft (m2c) for ee-gcc-2.95.3 -O1 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct S {
+    s32 field0;
+    f32 field4;
+    f32 field8;
+    f32 fieldC;
+    f32 field10;
+    f32 field14;
+    f32 field18;
+    f32 field1C;
+    f32 field20;
+} S;
 
-void func_0021C370(void *arg0, void *arg1) {
-    s32 var_2;
-    void *temp_3;
-    void *temp_3_2;
-    void *temp_4;
-    void *temp_4_2;
-    void *temp_5;
-    void *temp_5_2;
-    void *temp_6;
-    void *temp_6_2;
-    void *temp_7;
-    void *var_8;
+void func_0021C370(S *p, S *key) {
+    S *q;
 
-    var_8 = arg0;
-loop_3:
-    temp_7 = var_8 - 0x24;
-    var_2 = 1;
-    if (!(M2C_FIELD(arg1, f32 *, 0x20) < M2C_FIELD(temp_7, f32 *, 0x20))) {
-        var_2 = 0;
+    goto cond;
+loop:
+    {
+        char *q4 = (char*)q + 4;
+        char *p4 = (char*)p + 4;
+        char *q10 = (char*)q + 0x10;
+        char *p10;
+        p->field0 = q->field0;
+        p10 = (char*)p + 0x10;
+        p->field4 = q->field4;
+        *(f32*)(p4 + 4) = *(f32*)(q4 + 4);
+        *(f32*)(p4 + 8) = *(f32*)(q4 + 8);
+        p->field10 = q->field10;
+        *(f32*)(p10 + 4) = *(f32*)(q10 + 4);
+        *(f32*)(p10 + 8) = *(f32*)(q10 + 8);
+        p->field1C = q->field1C;
+        p->field20 = q->field20;
+        p = q;
     }
-    if (var_2 != 0) {
-        temp_3 = temp_7 + 4;
-        temp_4 = var_8 + 4;
-        temp_6 = temp_7 + 0x10;
-        M2C_FIELD(var_8, s32 *, 0) = (s32) M2C_FIELD(temp_7, s32 *, 0);
-        temp_5 = var_8 + 0x10;
-        M2C_FIELD(var_8, f32 *, 4) = (f32) M2C_FIELD(temp_7, f32 *, 4);
-        M2C_FIELD(temp_4, f32 *, 4) = (f32) M2C_FIELD(temp_3, f32 *, 4);
-        M2C_FIELD(temp_4, f32 *, 8) = (f32) M2C_FIELD(temp_3, f32 *, 8);
-        M2C_FIELD(var_8, f32 *, 0x10) = (f32) M2C_FIELD(temp_7, f32 *, 0x10);
-        M2C_FIELD(temp_5, f32 *, 4) = (f32) M2C_FIELD(temp_6, f32 *, 4);
-        M2C_FIELD(temp_5, f32 *, 8) = (f32) M2C_FIELD(temp_6, f32 *, 8);
-        M2C_FIELD(var_8, f32 *, 0x1C) = (f32) M2C_FIELD(temp_7, f32 *, 0x1C);
-        M2C_FIELD(var_8, f32 *, 0x20) = (f32) M2C_FIELD(temp_7, f32 *, 0x20);
-        var_8 = temp_7;
-        goto loop_3;
+cond:
+    q = p - 1;
+    if (key->field20 < q->field20) goto loop;
+
+    {
+        char *k4 = (char*)key + 4;
+        char *p4 = (char*)p + 4;
+        char *k10 = (char*)key + 0x10;
+        char *p10;
+        p->field0 = key->field0;
+        p10 = (char*)p + 0x10;
+        p->field4 = key->field4;
+        *(f32*)(p4 + 4) = *(f32*)(k4 + 4);
+        *(f32*)(p4 + 8) = *(f32*)(k4 + 8);
+        p->field10 = key->field10;
+        *(f32*)(p10 + 4) = *(f32*)(k10 + 4);
+        *(f32*)(p10 + 8) = *(f32*)(k10 + 8);
+        p->field1C = key->field1C;
+        p->field20 = key->field20;
     }
-    temp_3_2 = arg1 + 4;
-    temp_4_2 = var_8 + 4;
-    temp_6_2 = arg1 + 0x10;
-    M2C_FIELD(var_8, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    temp_5_2 = var_8 + 0x10;
-    M2C_FIELD(var_8, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(temp_4_2, f32 *, 4) = (f32) M2C_FIELD(temp_3_2, f32 *, 4);
-    M2C_FIELD(temp_4_2, f32 *, 8) = (f32) M2C_FIELD(temp_3_2, f32 *, 8);
-    M2C_FIELD(var_8, f32 *, 0x10) = (f32) M2C_FIELD(arg1, f32 *, 0x10);
-    M2C_FIELD(temp_5_2, f32 *, 4) = (f32) M2C_FIELD(temp_6_2, f32 *, 4);
-    M2C_FIELD(temp_5_2, f32 *, 8) = (f32) M2C_FIELD(temp_6_2, f32 *, 8);
-    M2C_FIELD(var_8, f32 *, 0x1C) = (f32) M2C_FIELD(arg1, f32 *, 0x1C);
-    M2C_FIELD(var_8, f32 *, 0x20) = (f32) M2C_FIELD(arg1, f32 *, 0x20);
 }

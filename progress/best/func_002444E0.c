@@ -1,61 +1,67 @@
-/* machine draft (m2c) for ee-gcc-2.95.3 -O1 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern float D_00426508[];
 
-extern M2C_UNK D_00426508;
-
-void *func_002444E0(void *arg0) {
-    void *temp_10;
-    void *temp_11;
-    void *temp_2;
-    void *temp_3;
-    void *temp_5;
-    void *temp_9;
-
-    temp_2 = arg0 + 0x1C;
-    M2C_FIELD(arg0, f32 *, 0x14) = 0.4f;
-    temp_9 = arg0 + 0x28;
-    M2C_FIELD(arg0, f32 *, 0x18) = 0.2f;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = -1;
-    temp_3 = arg0 + 0x34;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    temp_10 = arg0 + 0x48;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    temp_5 = arg0 + 0x54;
-    M2C_FIELD(temp_2, s32 *, 8) = 0;
-    temp_11 = arg0 + 0x68;
-    M2C_FIELD(temp_2, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(temp_9, s32 *, 8) = 0;
-    M2C_FIELD(temp_9, s32 *, 4) = 0;
-    M2C_FIELD(arg0, f32 *, 0x34) = (f32) M2C_FIELD(&D_00426508, f32 *, 0);
-    M2C_FIELD(temp_3, f32 *, 4) = (f32) M2C_FIELD(&D_00426508, f32 *, 4);
-    M2C_FIELD(temp_3, s32 *, 0x10) = -1;
-    M2C_FIELD(temp_3, f32 *, 8) = (f32) M2C_FIELD(&D_00426508, f32 *, 8);
-    M2C_FIELD(temp_3, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(temp_10, s32 *, 8) = 0;
-    M2C_FIELD(temp_10, s32 *, 4) = 0;
-    M2C_FIELD(arg0, f32 *, 0x54) = (f32) M2C_FIELD(&D_00426508, f32 *, 0);
-    M2C_FIELD(temp_5, f32 *, 4) = (f32) M2C_FIELD(&D_00426508, f32 *, 4);
-    M2C_FIELD(temp_5, s32 *, 0x10) = -1;
-    M2C_FIELD(temp_5, f32 *, 8) = (f32) M2C_FIELD(&D_00426508, f32 *, 8);
-    M2C_FIELD(temp_5, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
-    M2C_FIELD(temp_11, s32 *, 8) = 0;
-    M2C_FIELD(temp_11, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    return arg0;
+void *func_002444E0(void *p) {
+    float f0 = 0.4f;
+    int m1 = -1;
+    float f1 = 0.2f;
+    char *v0 = (char*)p + 0x1C;
+    *(float*)((char*)p + 0x14) = f0;
+    char *t1 = (char*)p + 0x28;
+    *(float*)((char*)p + 0x18) = f1;
+    {
+        float *dhi = D_00426508;
+        *(int*)p = 0;
+        {
+            float *dlo = dhi;
+            *(int*)((char*)p + 4) = m1;
+            {
+                char *v1 = (char*)p + 0x34;
+                *(int*)((char*)p + 8) = 0;
+                {
+                    char *t2 = (char*)p + 0x48;
+                    *(int*)((char*)p + 0x1C) = 0;
+                    {
+                        char *a1 = (char*)p + 0x54;
+                        *(int*)(v0 + 8) = 0;
+                        {
+                            char *t3 = (char*)p + 0x68;
+                            *(int*)(v0 + 4) = 0;
+                            *(int*)((char*)p + 0x28) = 0;
+                            {
+                                char *ret = (char*)p;
+                                float fv;
+                                *(int*)(t1 + 8) = 0;
+                                *(int*)(t1 + 4) = 0;
+                                f0 = dhi[0];
+                                *(float*)((char*)p + 0x34) = f0;
+                                f1 = dlo[1];
+                                *(float*)(v1 + 4) = f1;
+                                *(int*)(v1 + 0x10) = m1;
+                                fv = dlo[2];
+                                *(float*)(v1 + 8) = fv;
+                                *(int*)(v1 + 0xC) = 0;
+                                *(int*)((char*)p + 0x48) = 0;
+                                *(int*)(t2 + 8) = 0;
+                                *(int*)(t2 + 4) = 0;
+                                f0 = dhi[0];
+                                *(float*)((char*)p + 0x54) = f0;
+                                f1 = dlo[1];
+                                *(float*)(a1 + 4) = f1;
+                                *(int*)(a1 + 0x10) = m1;
+                                fv = dlo[2];
+                                *(float*)(a1 + 8) = fv;
+                                *(int*)(a1 + 0xC) = 0;
+                                *(int*)((char*)p + 0x68) = 0;
+                                *(int*)(t3 + 8) = 0;
+                                *(int*)(t3 + 4) = 0;
+                                *(int*)((char*)p + 8) = 0;
+                                *(int*)((char*)p + 0xC) = 0;
+                                return ret;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

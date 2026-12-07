@@ -1,41 +1,34 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK func_00262548(s32, void *);                 /* extern */
-s32 func_00262838();                                /* extern */
 extern s32 D_004267A8;
+s32 func_00262838(void);
+void func_00262548(s32, void *);
 
 void *func_00262BD8(void *arg0, s32 *arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 1;
-    M2C_FIELD(arg0, f32 *, 0x20) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x28) = 8000.0f;
-    M2C_FIELD(arg0, f32 *, 0x2C) = 9000.0f;
-    M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 1;
-    M2C_FIELD(arg0, f32 *, 0x24) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x40) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x3C) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) *arg1;
+    f32 z = 0.0f;
+    s32 one = 1;
+    f32 o = 1.0f;
+    s32 val = *arg1;
+    f32 f8000 = 8000.0f;
+    f32 f9000 = 9000.0f;
+
+    *(volatile s32 *)((char *)arg0 + 0x4) = 0;
+    *(s32 *)((char *)arg0 + 0x18) = 0;
+    *(s32 *)((char *)arg0 + 0x14) = 0;
+    *(s32 *)((char *)arg0 + 0x10) = 0;
+    *(s32 *)((char *)arg0 + 0x34) = 0;
+    *(s32 *)((char *)arg0 + 0x30) = 0;
+    *(s32 *)((char *)arg0 + 0xC) = 0;
+    *(s32 *)((char *)arg0 + 0x8) = one;
+    *(f32 *)((char *)arg0 + 0x20) = o;
+    *(f32 *)((char *)arg0 + 0x28) = f8000;
+    *(f32 *)((char *)arg0 + 0x2C) = f9000;
+    *(f32 *)((char *)arg0 + 0x38) = z;
+    *(s32 *)((char *)arg0 + 0x1C) = one;
+    *(f32 *)((char *)arg0 + 0x24) = o;
+    *(f32 *)((char *)arg0 + 0x40) = z;
+    *(f32 *)((char *)arg0 + 0x3C) = z;
+    *(s32 *)((char *)arg0 + 0x4) = val;
     func_00262548(func_00262838(), arg0);
-    D_004267A8 += 1;
-    M2C_FIELD(arg0, s32 *, 0) = 0xADADADAD;
+    D_004267A8 = D_004267A8 + 1;
+    *(s32 *)((char *)arg0 + 0x0) = (s32)0xADADADAD;
     return arg0;
 }
