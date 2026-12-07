@@ -1,67 +1,17 @@
-typedef struct Inner {
-    char *begin;
-    char *end;
-    char *cap;
-} Inner;
-
-typedef struct Outer {
-    Inner **begin;
-    Inner **end;
-    Inner **cap;
-} Outer;
-
-extern void D_002AD390(void *);
-extern void func_002B2028(void *, int);
-extern u32 D_0040E618[];
-
-void func_001EF728(Outer *arg0, int arg1)
+typedef struct {char data[12];} Item;
+typedef struct {Item *begin,*end,*cap;} Vec;
+typedef struct {Vec **begin,**end,**cap;} Outer;
+extern void func_002B2028(void *); extern void D_002AD390(void *); extern char D_0040E618[];
+void func_001EF728(Outer *o,int flags)
 {
-    Inner **p;
-    Inner **end;
-
-    end = arg0->end;
-    for (p = arg0->begin; p != end; p++) {
-        Inner *obj = *p;
-        if (obj != 0) {
-            char *q = obj->begin;
-            char *qend = obj->end;
-            char *qcap = obj->cap;
-            while ((unsigned int)q < (unsigned int)qend) {
-                q += 0xC;
-            }
-            {
-                int count = (int)((qcap - obj->begin) * 0xAAAAAAAB) >> 2;
-                if (count != 0) {
-                    int sz = count * 0xC;
-                    if (sz != 0) {
-                        func_002B2028(obj->begin, sz);
-                    } else {
-                        u32 *fb = (u32 *)D_0040E618[-1];
-                        ((u32 *)obj->begin)[0] = (u32)fb;
-                        D_0040E618[-1] = (u32)obj->begin;
-                    }
-                }
-            }
-            D_002AD390(obj);
-        }
-    }
-
-    {
-        int sz = (int)((char *)arg0->cap - (char *)arg0->begin);
-        int count = sz >> 2;
-        if (count != 0) {
-            int bsz = count * 4;
-            if (bsz != 0) {
-                func_002B2028(arg0->begin, bsz);
-            } else {
-                u32 *fb = (u32 *)D_0040E618[-1];
-                ((u32 *)arg0->begin)[0] = (u32)fb;
-                D_0040E618[-1] = (u32)arg0->begin;
-            }
-        }
-    }
-
-    if (arg1 & 1) {
-        D_002AD390(arg0);
-    }
+ Vec **it; Vec *v; Item *p; Item *scan; int n; Vec **q; void *free_list; void *free_list2;
+ for(it=o->begin;it!=o->end;it++) {v=*it; if(v) {
+  p=v->begin; scan=p; while(scan<v->end) scan++;
+  n=v->cap-p;
+  if(n) {if(n*12) func_002B2028(p); else {free_list=(void *)D_0040E618; *(void**)p=*(void **)((char *)free_list - 4); *(void **)((char *)free_list - 4)=p;}}
+  D_002AD390(v);
+ }}
+ n=o->cap-o->begin; q=o->begin;
+ if(n) {if(n*4) func_002B2028(q); else {free_list2=(void *)D_0040E618; *q=*(Vec **)((char *)free_list2 - 4); *(void **)((char *)free_list2 - 4)=q;}}
+ if(flags&1) D_002AD390(o);
 }

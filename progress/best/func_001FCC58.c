@@ -1,92 +1,80 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+void func_001FD0D8(void);
+s32 func_001FDE60(void);
+void *func_001FDBA8(s32, s32 *);
+void *D_002AD408(s32);
 
-void *D_002AD408(M2C_UNK);                          /* extern */
-M2C_UNK func_001FD0D8();                            /* extern */
-void *func_001FDBA8(s32, s32 *);                    /* extern */
-s32 func_001FDE60();                                /* extern */
+typedef struct {
+    s32 a;
+    s32 b;
+    s32 pad0;
+    s32 pad1;
+    f32 m[16];
+} Mat; /* 0x50 bytes */
+
+typedef struct {
+    char *begin;
+    char *end;
+} MatVec;
 
 void func_001FCC58(void *arg0, s32 *arg1, s32 arg2) {
-    M2C_UNK32 sp4;
-    M2C_UNK32 sp8;
-    f32 spC;
-    void *temp_10;
-    void *temp_11;
-    void *temp_12;
-    void *temp_2;
-    void *temp_2_2;
-    void *temp_4;
-    void *temp_5;
-    void *temp_6;
-    void *temp_7;
-    void *temp_8;
-    void *temp_9;
+    f32 zero;
+    MatVec *v;
+    Mat *src;
+    Mat *dst;
 
     func_001FD0D8();
-    temp_2 = func_001FDBA8(func_001FDE60(), arg1);
-    if ((temp_2 != NULL) && (arg2 >= 0) && ((u32) arg2 < (u32) ((s32) ((M2C_FIELD(temp_2, s32 *, 4) - M2C_FIELD(temp_2, s32 *, 0)) * 0xCCCCCCCD) >> 4))) {
-        temp_2_2 = D_002AD408(0x50);
-        sp4 = 0;
-        temp_8 = temp_2_2 + 0x10;
-        temp_9 = temp_2_2 + 0x20;
-        temp_11 = temp_2_2 + 0x30;
-        M2C_FIELD(temp_2_2, s32 *, 0) = 0;
-        temp_12 = temp_2_2 + 0x40;
-        M2C_FIELD(temp_2_2, s32 *, 4) = 0;
-        M2C_FIELD(temp_2_2, f32 *, 0x10) = 1.0f;
-        M2C_FIELD(temp_8, M2C_UNK32 *, 4) = sp4;
-        M2C_FIELD(temp_8, M2C_UNK32 *, 8) = sp4;
-        M2C_FIELD(temp_8, M2C_UNK32 *, 0xC) = sp4;
-        M2C_FIELD(temp_2_2, M2C_UNK32 *, 0x20) = sp4;
-        M2C_FIELD(temp_9, f32 *, 4) = 1.0f;
-        M2C_FIELD(temp_9, M2C_UNK32 *, 8) = sp4;
-        M2C_FIELD(temp_9, M2C_UNK32 *, 0xC) = sp4;
-        M2C_FIELD(arg0, void **, 0) = temp_2_2;
-        M2C_FIELD(arg0, s32 *, 4) = arg2;
-        M2C_FIELD(temp_2_2, M2C_UNK32 *, 0x30) = sp4;
-        M2C_FIELD(temp_11, f32 *, 8) = 1.0f;
-        M2C_FIELD(temp_11, M2C_UNK32 *, 4) = sp4;
-        M2C_FIELD(temp_11, M2C_UNK32 *, 0xC) = sp4;
-        M2C_FIELD(temp_2_2, M2C_UNK32 *, 0x40) = sp4;
-        M2C_FIELD(arg0, s32 *, 8) = (s32) *arg1;
-        M2C_FIELD(temp_12, f32 *, 0xC) = 1.0f;
-        M2C_FIELD(temp_12, M2C_UNK32 *, 8) = sp4;
-        M2C_FIELD(temp_12, M2C_UNK32 *, 4) = sp4;
-        spC = 1.0f;
-        sp8 = sp4;
-        temp_4 = M2C_FIELD(temp_2, s32 *, 0) + (arg2 * 0x50);
-        temp_5 = temp_4 + 0x10;
-        temp_6 = temp_4 + 0x20;
-        temp_7 = temp_4 + 0x30;
-        M2C_FIELD(temp_2_2, s32 *, 0) = (s32) M2C_FIELD(temp_4, s32 *, 0);
-        temp_10 = temp_4 + 0x40;
-        M2C_FIELD(temp_2_2, s32 *, 4) = (s32) M2C_FIELD(temp_4, s32 *, 4);
-        M2C_FIELD(temp_2_2, f32 *, 0x10) = (f32) M2C_FIELD(temp_4, f32 *, 0x10);
-        M2C_FIELD(temp_8, M2C_UNK32 *, 4) = (M2C_UNK32) M2C_FIELD(temp_5, M2C_UNK32 *, 4);
-        M2C_FIELD(temp_8, M2C_UNK32 *, 8) = (M2C_UNK32) M2C_FIELD(temp_5, M2C_UNK32 *, 8);
-        M2C_FIELD(temp_8, M2C_UNK32 *, 0xC) = (M2C_UNK32) M2C_FIELD(temp_5, M2C_UNK32 *, 0xC);
-        M2C_FIELD(temp_2_2, M2C_UNK32 *, 0x20) = (M2C_UNK32) M2C_FIELD(temp_4, M2C_UNK32 *, 0x20);
-        M2C_FIELD(temp_9, f32 *, 4) = (f32) M2C_FIELD(temp_6, f32 *, 4);
-        M2C_FIELD(temp_9, M2C_UNK32 *, 8) = (M2C_UNK32) M2C_FIELD(temp_6, M2C_UNK32 *, 8);
-        M2C_FIELD(temp_9, M2C_UNK32 *, 0xC) = (M2C_UNK32) M2C_FIELD(temp_6, M2C_UNK32 *, 0xC);
-        M2C_FIELD(temp_2_2, M2C_UNK32 *, 0x30) = (M2C_UNK32) M2C_FIELD(temp_4, M2C_UNK32 *, 0x30);
-        M2C_FIELD(temp_11, M2C_UNK32 *, 4) = (M2C_UNK32) M2C_FIELD(temp_7, M2C_UNK32 *, 4);
-        M2C_FIELD(temp_11, f32 *, 8) = (f32) M2C_FIELD(temp_7, f32 *, 8);
-        M2C_FIELD(temp_11, M2C_UNK32 *, 0xC) = (M2C_UNK32) M2C_FIELD(temp_7, M2C_UNK32 *, 0xC);
-        M2C_FIELD(temp_2_2, M2C_UNK32 *, 0x40) = (M2C_UNK32) M2C_FIELD(temp_4, M2C_UNK32 *, 0x40);
-        M2C_FIELD(temp_12, M2C_UNK32 *, 4) = (M2C_UNK32) M2C_FIELD(temp_10, M2C_UNK32 *, 4);
-        M2C_FIELD(temp_12, M2C_UNK32 *, 8) = (M2C_UNK32) M2C_FIELD(temp_10, M2C_UNK32 *, 8);
-        M2C_FIELD(temp_12, f32 *, 0xC) = (f32) M2C_FIELD(temp_10, f32 *, 0xC);
+    v = (MatVec *)func_001FDBA8(func_001FDE60(), arg1);
+    if (v == (MatVec *)0) {
+        return;
     }
+    if (arg2 < 0) {
+        return;
+    }
+    if ((u32)arg2 >= (u32)(((s32)(v->end - v->begin) * (s32)0xCCCCCCCD) >> 4)) {
+        return;
+    }
+
+    dst = (Mat *)D_002AD408(0x50);
+    zero = 0.0f;
+    dst->a = 0;
+    dst->b = 0;
+    dst->m[0] = 1.0f;
+    dst->m[1] = zero;
+    dst->m[2] = zero;
+    dst->m[3] = zero;
+    dst->m[4] = zero;
+    dst->m[5] = 1.0f;
+    dst->m[6] = zero;
+    dst->m[7] = zero;
+    ((void **)arg0)[0] = dst;
+    ((s32 *)arg0)[1] = arg2;
+    dst->m[8] = zero;
+    dst->m[9] = zero;
+    dst->m[10] = 1.0f;
+    dst->m[11] = zero;
+    dst->m[12] = zero;
+    ((s32 *)arg0)[2] = *arg1;
+    dst->m[13] = zero;
+    dst->m[14] = zero;
+    dst->m[15] = 1.0f;
+
+    src = (Mat *)(v->begin + arg2 * 0x50);
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->m[0] = src->m[0];
+    dst->m[1] = src->m[1];
+    dst->m[2] = src->m[2];
+    dst->m[3] = src->m[3];
+    dst->m[4] = src->m[4];
+    dst->m[5] = src->m[5];
+    dst->m[6] = src->m[6];
+    dst->m[7] = src->m[7];
+    dst->m[8] = src->m[8];
+    dst->m[9] = src->m[9];
+    dst->m[10] = src->m[10];
+    dst->m[11] = src->m[11];
+    dst->m[12] = src->m[12];
+    dst->m[13] = src->m[13];
+    dst->m[14] = src->m[14];
+    dst->m[15] = src->m[15];
 }

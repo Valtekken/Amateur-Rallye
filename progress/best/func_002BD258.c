@@ -7,7 +7,7 @@ extern s32 func_002BE550(void);
 extern void func_002BE628(s32, s32);
 extern void *func_002BEC58(void *, char *, s32);
 extern void func_002BF1D0(void *, s32);
-extern void func_002BF428(void *, char *);
+extern s32 func_002BF428(void *, char *);
 extern void func_003F9698(char *);
 
 extern char D_004805D8[];
@@ -33,6 +33,8 @@ typedef struct {
 void func_002BD258(Obj *arg0) {
     void *tmp;
     void *obj;
+    void *reply;
+    s32 r;
 
     if (arg0->f0 == 0) {
         func_003F9698(D_00480670);
@@ -43,30 +45,31 @@ void func_002BD258(Obj *arg0) {
         arg0->fC = func_002BEC58(D_002AD408(8), D_00480690, 0);
 
         tmp = D_002AD408(0x10);
-        ((s32 *)tmp)[0] = 0;
-        ((void **)tmp)[1] = D_00480878;
+        ((volatile s32 *)tmp)[0] = 0;
+        *(void *volatile *)((u8 *)tmp + 4) = D_00480878;
         arg0->f10 = tmp;
-        ((s32 *)tmp)[2] = 0;
-        ((s32 *)tmp)[3] = 0;
+        ((volatile s32 *)tmp)[3] = 0;
+        ((volatile s32 *)tmp)[2] = 0;
 
         obj = D_002AD408(0x2C);
-        func_002BF428(obj, D_004805D8);
+        r = func_002BF428(obj, D_004805D8);
         arg0->f14 = obj;
-        ((void **)obj)[3] = D_004808E8;
-        ((s32 *)obj)[8] = 0;
-        ((s32 *)obj)[10] = 0;
-        ((s32 *)obj)[9] = 0;
+        *(void *volatile *)((u8 *)obj + 0xC) = (void *)((s32)D_004808E8 + r - r);
+        ((volatile s32 *)obj)[9] = 0;
+        ((volatile s32 *)obj)[10] = 0;
+        ((volatile s32 *)obj)[8] = 0;
 
         obj = D_002AD408(0x30);
-        func_002BF428(obj, D_004805E0);
+        r = func_002BF428(obj, D_004805E0);
         arg0->f18 = obj;
-        ((void **)obj)[3] = D_00480898;
-        ((s32 *)obj)[8] = 0;
-        ((s32 *)obj)[10] = 0;
-        ((s32 *)obj)[11] = 0;
-        ((s32 *)obj)[9] = 0;
+        ((volatile s32 *)obj)[8] = 0;
+        reply = *(void *volatile *)&arg0->f14;
+        *(void *volatile *)((u8 *)obj + 0xC) = (void *)((s32)D_00480898 + r - r);
+        ((volatile s32 *)obj)[10] = 0;
+        ((volatile s32 *)obj)[11] = 0;
+        ((volatile s32 *)obj)[9] = 0;
 
-        func_002BCF50(arg0->f14, arg0);
+        func_002BCF50(reply, arg0);
         func_002BD008(arg0->f18, arg0);
         func_002BD1C0(arg0->f10, arg0);
         func_002BF1D0(arg0->f18, 4);

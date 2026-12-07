@@ -1,93 +1,95 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { float x, y, z, w; } V;
+typedef struct { int a, b; int pad[2]; V v[4]; } E;
 
-s32 func_001FD110(void *, s32);                     /* extern */
-s32 func_001FD1E8(void *, s32);                     /* extern */
-s32 func_001FD348(void *, s32);                     /* extern */
-M2C_UNK func_002150C8(void *, void *, s32, void *, void *); /* extern */
+typedef struct {
+    E *begin;
+    E *cur;
+    E *end;
+} Container;
 
-s32 func_001FD3A8(void *arg0, void *arg1) {
-    s32 var_17;
-    s32 var_20;
-    u32 temp_3;
-    u32 temp_4;
-    u32 var_3;
-    void *temp_3_2;
-    void *temp_4_2;
-    void *temp_5;
-    void *temp_6;
-    void *temp_7;
-    void *temp_7_2;
-    void *temp_8;
-    void *var_16;
+typedef struct {
+    unsigned char _pad[0x40];
+    Container c;
+} Obj;
 
-    temp_7 = arg0 + 0x40;
-    temp_4 = M2C_FIELD(temp_7, u32 *, 4);
-    temp_3 = M2C_FIELD(arg0, u32 *, 0x40);
-    if (temp_3 < temp_4) {
-        var_3 = temp_3 + 0x50;
-loop_2:
-        if (var_3 < temp_4) {
-            var_3 += 0x50;
-            goto loop_2;
+typedef struct {
+    E *begin;
+    E *end;
+} Range;
+
+extern int func_001FD110(Obj *, E *);
+extern int func_001FD1E8(Obj *, E *);
+extern int func_001FD348(Obj *, E *);
+extern void func_002150C8(Container *, E *, E *);
+
+int func_001FD3A8(Obj *obj, Range *range) {
+    Container *c;
+    E *cur;
+    E *srcp;
+    unsigned int start;
+    unsigned int stop;
+    unsigned int diff;
+    int count;
+
+    c = &obj->c;
+    stop = (unsigned int)c->cur;
+    start = (unsigned int)c->begin;
+    diff = stop - start;
+    if (start < stop) {
+        start += 0x50;
+        while (start < stop) {
+            start += 0x50;
         }
     }
-    M2C_FIELD(temp_7, u32 *, 4) = (u32) (temp_4 - (temp_4 - temp_3));
-    var_17 = M2C_FIELD(arg1, s32 *, 0);
-    var_20 = 0;
-    if (var_17 != M2C_FIELD(arg1, s32 *, 4)) {
-        var_16 = var_17 + 0x40;
+    c->cur = (E *)(stop - diff);
+
+    cur = range->begin;
+    count = 0;
+    if (cur != range->end) {
+        srcp = (E *)((unsigned char *)cur + 0x40);
         do {
-            if ((func_001FD110(arg0, var_17) != 0) && (func_001FD1E8(arg0, var_17) != 0)) {
-                temp_8 = arg0 + 0x40;
-                if (func_001FD348(arg0, var_17) != 0) {
-                    temp_7_2 = M2C_FIELD(temp_8, void **, 4);
-                    if (temp_7_2 != M2C_FIELD(temp_8, s32 *, 8)) {
-                        temp_3_2 = temp_7_2 + 0x10;
-                        if (temp_7_2 != NULL) {
-                            temp_4_2 = temp_7_2 + 0x20;
-                            temp_5 = temp_7_2 + 0x30;
-                            M2C_FIELD(temp_7_2, s32 *, 0) = (s32) M2C_FIELD(var_16, s32 *, -0x40);
-                            temp_6 = temp_7_2 + 0x40;
-                            M2C_FIELD(temp_7_2, s32 *, 4) = (s32) M2C_FIELD(var_16, s32 *, -0x3C);
-                            M2C_FIELD(temp_7_2, f32 *, 0x10) = (f32) M2C_FIELD(var_16, f32 *, -0x30);
-                            M2C_FIELD(temp_3_2, f32 *, 4) = (f32) M2C_FIELD(var_16, f32 *, -0x2C);
-                            M2C_FIELD(temp_3_2, f32 *, 8) = (f32) M2C_FIELD(var_16, f32 *, -0x28);
-                            M2C_FIELD(temp_3_2, f32 *, 0xC) = (f32) M2C_FIELD(var_16, f32 *, -0x24);
-                            M2C_FIELD(temp_7_2, f32 *, 0x20) = (f32) M2C_FIELD(var_16, f32 *, -0x20);
-                            M2C_FIELD(temp_4_2, f32 *, 4) = (f32) M2C_FIELD(var_16, f32 *, -0x1C);
-                            M2C_FIELD(temp_4_2, f32 *, 8) = (f32) M2C_FIELD(var_16, f32 *, -0x18);
-                            M2C_FIELD(temp_4_2, f32 *, 0xC) = (f32) M2C_FIELD(var_16, f32 *, -0x14);
-                            M2C_FIELD(temp_7_2, f32 *, 0x30) = (f32) M2C_FIELD(var_16, f32 *, -0x10);
-                            M2C_FIELD(temp_5, f32 *, 4) = (f32) M2C_FIELD(var_16, f32 *, -0xC);
-                            M2C_FIELD(temp_5, f32 *, 8) = (f32) M2C_FIELD(var_16, f32 *, -8);
-                            M2C_FIELD(temp_5, f32 *, 0xC) = (f32) M2C_FIELD(var_16, f32 *, -4);
-                            M2C_FIELD(temp_7_2, f32 *, 0x40) = (f32) M2C_FIELD(var_16, f32 *, 0);
-                            M2C_FIELD(temp_6, f32 *, 4) = (f32) M2C_FIELD(var_16, f32 *, 4);
-                            M2C_FIELD(temp_6, f32 *, 8) = (f32) M2C_FIELD(var_16, f32 *, 8);
-                            M2C_FIELD(temp_6, f32 *, 0xC) = (f32) M2C_FIELD(var_16, f32 *, 0xC);
+            if (func_001FD110(obj, cur) != 0) {
+                if (func_001FD1E8(obj, cur) != 0) {
+                    if (func_001FD348(obj, cur) != 0) {
+                        Container *cc = &obj->c;
+                        E *dst = cc->cur;
+                        if (dst != cc->end) {
+                            if (dst != 0) {
+                                V *d1 = (V *)((unsigned char *)dst + 0x10);
+                                V *d2 = (V *)((unsigned char *)dst + 0x20);
+                                V *d3 = (V *)((unsigned char *)dst + 0x30);
+                                V *d4 = (V *)((unsigned char *)dst + 0x40);
+                                E *s = srcp;
+                                dst->a = *(int *)((unsigned char *)s - 0x40);
+                                dst->b = *(int *)((unsigned char *)s - 0x3C);
+                                d1->x = *(float *)((unsigned char *)s - 0x30);
+                                d1->y = *(float *)((unsigned char *)s - 0x2C);
+                                d1->z = *(float *)((unsigned char *)s - 0x28);
+                                d1->w = *(float *)((unsigned char *)s - 0x24);
+                                d2->x = *(float *)((unsigned char *)s - 0x20);
+                                d2->y = *(float *)((unsigned char *)s - 0x1C);
+                                d2->z = *(float *)((unsigned char *)s - 0x18);
+                                d2->w = *(float *)((unsigned char *)s - 0x14);
+                                d3->x = *(float *)((unsigned char *)s - 0x10);
+                                d3->y = *(float *)((unsigned char *)s - 0x0C);
+                                d3->z = *(float *)((unsigned char *)s - 0x08);
+                                d3->w = *(float *)((unsigned char *)s - 0x04);
+                                d4->x = *(float *)((unsigned char *)s + 0x00);
+                                d4->y = *(float *)((unsigned char *)s + 0x04);
+                                d4->z = *(float *)((unsigned char *)s + 0x08);
+                                d4->w = *(float *)((unsigned char *)s + 0x0C);
+                            }
+                            cc->cur = cc->cur + 1;
+                        } else {
+                            func_002150C8(cc, dst, cur);
                         }
-                        M2C_FIELD(temp_8, void **, 4) = (void *) (M2C_FIELD(temp_8, void **, 4) + 0x50);
-                    } else {
-                        func_002150C8(temp_8, temp_7_2, var_17, temp_7_2, temp_8);
+                        count++;
                     }
-                    var_20 += 1;
                 }
             }
-            var_17 += 0x50;
-            var_16 += 0x50;
-        } while (var_17 != M2C_FIELD(arg1, s32 *, 4));
+            cur++;
+            srcp = (E *)((unsigned char *)srcp + 0x50);
+        } while (cur != range->end);
     }
-    return var_20;
+    return count;
 }

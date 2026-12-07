@@ -1,91 +1,61 @@
-typedef struct { f32 f[8]; } Elem;
-typedef struct { Elem *begin; Elem *end; Elem *cap; } Buffer;
-
-extern int func_00297500(void);
-extern int func_002971F8(int);
-extern void func_0029D940(void *, int);
-extern void func_0029DA78(void *, int);
-extern int func_001E4280(void);
-extern void func_001D4040(void *, void *);
-extern void func_001E3D10(int, void *, int);
+extern void func_001D4040(void *, const char *);
+extern s32 func_001E4280(void);
+extern void func_001E3D10(s32, void *, s32);
+extern s32 func_002971F8(s32);
+extern s32 func_00297500(void);
+extern void func_0029D940(void *, s32);
+extern void func_0029DA78(void *, s32);
 extern char D_0047C0E0[];
 
 typedef struct {
-    char pad[0x14];
-    s32 unk14;
-    f32 unk18;
-    f32 unk1C;
-    f32 unk20;
-    f32 unk24;
-    f32 unk28;
-    f32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    char pad2[0x4];
-    s32 unk3C;
-    s32 unk40;
-} Unk;
+    u8 pad[0x14];
+    s32 f14;
+    f32 f18, f1C, f20, f24, f28, f2C;
+    s32 f30;
+    s32 f34;
+    u8 pad2[8];
+    s32 f40;
+} T;
 
-void func_0029D6D0(Unk *arg0) {
-    int v0 = func_002971F8(func_00297500());
-    if (v0 == 3) {
-        if (arg0->unk34 == 0) {
+static inline void msg(void) {
+    u8 buf[0x10];
+    s32 r = func_001E4280();
+    func_001D4040(buf, D_0047C0E0);
+    func_001E3D10(r, buf, 1);
+}
+
+void func_0029D6D0(T *arg0) {
+    s32 a = 0;
+    s32 b = 0;
+    switch (func_002971F8(func_00297500())) {
+    case 2:
+    case 8:
+        b = 1;
+        if (arg0->f30 == 0) {
+            func_0029D940(arg0, 1);
+            msg();
+            arg0->f40 = 0;
+        } else if (++arg0->f40 >= 10) {
+            func_0029D940(arg0, arg0->f14);
+            msg();
+        }
+        break;
+    case 3:
+    case 9:
+        a = 1;
+        if (arg0->f34 == 0) {
             func_0029DA78(arg0, 1);
-        } else {
-            arg0->unk40++;
-            if (arg0->unk40 >= 10) {
-                func_0029DA78(arg0, arg0->unk14);
-                int res = func_001E4280();
-                func_001D4040(arg0, D_0047C0E0);
-                func_001E3D10(res, arg0, 1);
-                arg0->unk34 = 0;
-                return;
-            }
+            msg();
+            arg0->f40 = 0;
+        } else if (++arg0->f40 >= 10) {
+            func_0029DA78(arg0, arg0->f14);
+            msg();
         }
-        int res = func_001E4280();
-        func_001D4040(arg0, D_0047C0E0);
-        func_001E3D10(res, arg0, 1);
-        arg0->unk34 = 0;
-    } else if (v0 == 2 || v0 == 8 || v0 == 9) {
-        if (v0 == 2) {
-            if (arg0->unk34 == 0) {
-                func_0029DA78(arg0, 1);
-                int res = func_001E4280();
-                func_001D4040(arg0, D_0047C0E0);
-                func_001E3D10(res, arg0, 1);
-                arg0->unk34 = 1;
-            } else {
-                arg0->unk40++;
-                if (arg0->unk40 >= 10) {
-                    func_0029DA78(arg0, arg0->unk14);
-                    int res = func_001E4280();
-                    func_001D4040(arg0, D_0047C0E0);
-                    func_001E3D10(res, arg0, 1);
-                    arg0->unk34 = 1;
-                } else {
-                    arg0->unk34 = arg0->unk34;
-                }
-            }
-        } else {
-            if (arg0->unk34 == 0) {
-                func_0029DA78(arg0, 1);
-                int res = func_001E4280();
-                func_001D4040(arg0, D_0047C0E0);
-                func_001E3D10(res, arg0, 1);
-                arg0->unk34 = 1;
-            } else {
-                arg0->unk40++;
-                if (arg0->unk40 >= 10) {
-                    func_0029DA78(arg0, arg0->unk14);
-                    int res = func_001E4280();
-                    func_001D4040(arg0, D_0047C0E0);
-                    func_001E3D10(res, arg0, 1);
-                    arg0->unk34 = 1;
-                }
-            }
-        }
-        arg0->unk34 = 0;
-    } else {
-        arg0->unk34 = 0;
+        break;
+    default:
+        arg0->f40 = 0;
+        break;
     }
+    arg0->f34 = a;
+    arg0->f30 = b;
 }

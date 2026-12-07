@@ -26,7 +26,7 @@ void func_002776D0(S_002776D0 *arg0, int arg1) {
                 if (cur != 0) {
                     *cur = spval;
                 }
-                base[1] = (int)(cur + 1);
+                base[1] = base[1] + 4;
             } else {
                 func_00277510(base, cur, &spval);
             }

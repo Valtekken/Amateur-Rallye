@@ -1,38 +1,52 @@
 extern s32 func_002AD350(f32);
 extern s32 func_003F9698(char *, ...);
-extern void *func_001D4010(void *, void **, s32);
+extern void *func_001D4010(void *);
 extern char D_004774D8[], D_004782D8[], D_004782F0[], D_00478308[];
 typedef struct { s32 f0, f4, f8, fC; } Counter;
 extern Counter D_004262B0;
-void func_001FDEA8(void *arg1) {
-    void **array = *(void **)arg1;
-    void *end = *(void **)((char *)arg1 + 4);
-    void **var_5 = array;
-    void **temp_23 = array;
-    void **sp14 = array + 1;
-    void *var_22;
+typedef struct { float f[20]; } Item;
+typedef struct { Item *begin; Item *end; } List;
+typedef struct { List *p; } Entry;
+typedef struct { Entry *begin; Entry *end; } Outer;
+
+void func_001FDEA8(Outer *arg1) {
+    Entry *it;
+    Entry *next;
     func_003F9698(D_004782D8);
     D_004262B0.fC++;
-    if (temp_23 != end) {
+    it = arg1->begin;
+    if (it != arg1->end) {
         do {
-            var_22 = *temp_23;
-            sp14 = temp_23 + 1;
-            if (var_22 != NULL) {
-                func_003F9698(D_004782F0, func_001D4010(arg1, temp_23, (s32)(temp_23 - var_5) >> 2));
+            List *lst = it->p;
+            next = it + 1;
+            if (lst != 0) {
+                s32 idx = (s32)(it - arg1->begin);
+                void *name = func_001D4010(&idx);
+                func_003F9698(D_004782F0, name);
                 D_004262B0.fC++;
-                var_22 = *(void **)var_22;
-                if (var_22 != NULL) {
-                    do {
-                        func_003F9698(D_00478308, func_002AD350(*(f32 *)((char *)var_22 + 0x40)), func_002AD350(*(f32 *)((char *)var_22 + 0x44)), func_002AD350(*(f32 *)((char *)var_22 + 0x48)), func_002AD350(*(f32 *)((char *)var_22 + 0x30)), func_002AD350(*(f32 *)((char *)var_22 + 0x34)), func_002AD350(*(f32 *)((char *)var_22 + 0x38)), func_001D4010(var_22, NULL, 0));
-                        var_22 = (void *)((char *)var_22 + 0x50);
-                    } while (var_22 != end);
+                {
+                    Item *cur = lst->begin;
+                    Item *end = lst->end;
+                    if (cur != end) {
+                        do {
+                            s32 a = func_002AD350(cur->f[16]);
+                            s32 b = func_002AD350(cur->f[17]);
+                            s32 c = func_002AD350(cur->f[18]);
+                            s32 d = func_002AD350(cur->f[12]);
+                            s32 e = func_002AD350(cur->f[13]);
+                            s32 f = func_002AD350(cur->f[14]);
+                            void *n2 = func_001D4010(cur);
+                            func_003F9698(D_00478308, a, b, c, d, e, f, n2);
+                            cur++;
+                        } while (cur != lst->end);
+                    }
                 }
                 D_004262B0.fC--;
                 func_003F9698(D_004774D8);
             }
-            temp_23 = sp14;
-        } while (temp_23 != end);
+            it = next;
+        } while (it != arg1->end);
     }
     D_004262B0.fC--;
-    func_003F9698(D_004774D8, temp_23);
+    func_003F9698(D_004774D8);
 }

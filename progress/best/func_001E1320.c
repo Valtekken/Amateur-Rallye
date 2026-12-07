@@ -1,35 +1,25 @@
-extern s32 func_001D4010(void *);
-extern void func_001D4040(void *, s32);
-extern void func_001E15E0(void *, void *, s32);
-extern s32 func_003FA388(s32, const char *, s32, s32, s32);
-extern s32 func_003FA760(s32, s32);
+extern char *func_001D4010(void*);
+extern void func_001D4040(void*,const char*),func_001E15E0(void*,void*,int);
+extern int func_003FA388(const char*,const char*,void*,void*,void*);
+extern int func_003FA760(const char*,const char*);
 extern char D_00476AB8[];
-
-typedef struct S0 { s32 f0, f4, f8, fC, f10, f14; } S0;
-typedef struct { S0 *s0; s32 f18; } P14;
-typedef struct { u8 pad0[0x14]; S0 *s0; s32 f18, f1C, f20; } Arg1;
-typedef struct { u8 pad0[0x24]; s32 f24; u8 pad1[0x1C]; s32 f44, f48; } Arg0;
-
-s32 func_001E1320(Arg0 *arg0, Arg1 *arg1, s32 *arg2, s32 arg3) {
-    P14 *p;
-    S0 *s0;
-    s32 count, r, flag;
-    s32 buf;
-
-    if (arg1->f20 != arg0->f48) return 0;
-    p = (P14 *)((char *)arg1 + 0x14);
-    count = (p->f18 - (s32)p->s0) >> 3;
-    if (count != 3 && count != 5) return 0;
-    s0 = p->s0;
-    if (s0->f0 != arg0->f24) return 0;
-    if (s0->f8 != arg0->f44) return 0;
-    r = func_001D4010((char *)arg0 + 0x50);
-    flag = 0;
-    if (s0->fC != 0 && r != 0) flag = func_003FA760(r, s0->fC) == 0;
-    if (!flag) return 0;
-    if (s0->f10 != arg0->f48) return 0;
-    func_001D4040(&buf, s0->f4);
-    *arg2 = buf;
-    if (((p->f18 - (s32)p->s0) >> 3) == 5) func_001E15E0(arg0, arg1, 3);
-    return func_003FA388(s0->f14, D_00476AB8, arg3, arg3 + 4, arg3 + 8) == 3;
+typedef struct { int a; char *b; int c; char *d; int e; char *f; } Entry;
+typedef struct { Entry *start,*end; } Vec;
+typedef struct { char pad[0x14]; Vec vec; int pad1; int type; } List;
+typedef struct { char pad[0x24]; int a; char pad28[0x1C]; int b; int type; char pad4C[4]; char str[1]; } Obj;
+int func_001E1320(Obj *a,List *b,int *out,void *v) {
+ int n,ok; char *s; Entry *p; char sp[16]; volatile Vec *vec;
+ if(b->type==a->type) {
+  vec=&b->vec; p=b->vec.start; n=((char*)vec->end-(char*)p)>>3;
+  if((n==3||n==5)&&p->a==a->a&&p->c==a->b) {
+   s=func_001D4010((char*)a + 0x50); ok=0;
+   if(p->d && s) ok=func_003FA760(s,p->d)==0;
+   if(ok && b->vec.start->e==a->type) {
+    func_001D4040(sp,b->vec.start->b); *out=*(int*)sp;
+    if((((char*)vec->end-(char*)b->vec.start)>>3)==5) func_001E15E0(a,b,3);
+    return func_003FA388(b->vec.start->f,D_00476AB8,v,(char*)v + 4,(char*)v + 8)==3;
+   }
+  }
+ }
+ return 0;
 }

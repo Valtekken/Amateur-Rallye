@@ -1,54 +1,73 @@
-extern void D_002AD390(void *);
-extern void func_001FC9D0(void *, s32);
-extern void func_002B2028(u32, u32, u32);
-extern u32 D_0040E618[];
+typedef struct { u32 data[20]; } F80;
+
+typedef struct { F80 *begin; F80 *end; F80 *cap; } F80Vec;
 
 typedef struct {
-    void **begin;
-    void *end;
-    u32 count;
+    F80Vec **begin;
+    F80Vec **end;
+    F80Vec **cap;
     void *ptrC;
-} S;
+} OuterVec;
 
-void func_001FD910(S *arg0, s32 arg1) {
-    void **p = arg0->begin;
-    if (p != (void **)arg0->end) {
+extern void D_002AD390(void *);
+extern void func_001FC9D0(void *, s32);
+extern void func_002B2028(void *);
+extern u32 D_0040E618[];
+
+static __inline__ void free_f80vec(F80Vec *v) {
+    F80 *cap = v->cap;
+    F80 *begin = v->begin;
+    s32 n = cap - begin;
+    if (n) {
+        s32 size = n * sizeof(F80);
+        if (size) {
+            func_002B2028(begin);
+        } else {
+            *(u32 *)begin = D_0040E618[-1];
+            D_0040E618[-1] = (u32)begin;
+        }
+    }
+}
+
+static __inline__ void destroy_f80vec(F80Vec *v) {
+    F80 *p;
+    for (p = v->begin; p < v->end; p++) {}
+    free_f80vec(v);
+}
+
+void func_001FD910(OuterVec *arg0, s32 arg1) {
+    if (arg0->begin != arg0->end) {
+        F80Vec **p = arg0->begin;
         do {
-            u32 *e = (u32 *)*p;
+            F80Vec *e = *p;
             if (e != NULL) {
-                u32 b = e[0];
-                u32 f = e[1];
-                u32 g = e[2];
-                if (b < f) {
-                    u32 q = b + 0x50;
-                    while (q < f) q += 0x50;
-                }
-                s32 n = (s32)((g - b) * 0xCCCCCCCDu) >> 4;
-                if (n != 0) {
-                    if ((n * 0x50) == 0) {
-                        *(u32 *)b = D_0040E618[-1];
-                        D_0040E618[-1] = b;
-                    } else {
-                        func_002B2028(b, f, g);
-                    }
-                }
+                destroy_f80vec(e);
                 D_002AD390(e);
             }
             p++;
-        } while (p != (void **)arg0->end);
+        } while (p != arg0->end);
     }
-    if (arg0->ptrC != NULL) func_001FC9D0(arg0->ptrC, 3);
+
+    if (arg0->ptrC != NULL) {
+        func_001FC9D0(arg0->ptrC, 3);
+    }
+
     {
-        u32 b = (u32)arg0->begin;
-        s32 n = (s32)(arg0->count - b) >> 2;
-        if (n != 0) {
-            if ((n * 4) != 0) {
-                func_002B2028(b, 0, 0);
+        F80Vec **cap = arg0->cap;
+        F80Vec **begin = arg0->begin;
+        s32 n = cap - begin;
+        if (n) {
+            s32 size = n * sizeof(F80Vec *);
+            if (size) {
+                func_002B2028(begin);
             } else {
-                *(u32 *)b = D_0040E618[-1];
-                D_0040E618[-1] = b;
+                *(u32 *)begin = D_0040E618[-1];
+                D_0040E618[-1] = (u32)begin;
             }
         }
     }
-    if (arg1 & 1) D_002AD390(arg0);
+
+    if (arg1 & 1) {
+        D_002AD390(arg0);
+    }
 }

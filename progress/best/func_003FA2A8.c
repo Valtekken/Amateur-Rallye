@@ -1,42 +1,13 @@
-extern void func_003F9FD8(int, int);
-extern int D_004404DC;
-
-void func_003FA180(int arg0) {
-    func_003F9FD8(D_004404DC, arg0);
-}
-
-extern void func_003F9F48(int, int, int);
-extern int D_004404DC;
-
-void func_003FA1A8(int arg0, int arg1) {
-    int v = arg0;
-    func_003F9F48(D_004404DC, v, arg1);
-}
-
-extern void func_003F9ED8(int);
-extern int D_004404DC;
-
-void func_003FA1D8(void) {
-    func_003F9ED8(D_004404DC);
-}
-
-extern void func_003FB6C0(void *, int, long long *);
-typedef struct {
-    int unk0;
-    short unk4;
-    int unk8;
-    char unkC;
-} func_003FA2A8_sp;
-
-void func_003FA2A8(int arg0, char *arg1, int arg2) {
-    func_003FA2A8_sp sp;
-    long long spB8[6];
-    sp.unk0 = (int)arg1;
-    sp.unk4 = 0x208;
-    sp.unk8 = 0x7FFFFFFF;
-    *(int *)((char *)&sp + 0x10) = (int)arg1;
-    *(int *)((char *)&sp + 0x14) = 0x7FFFFFFF;
-    *(int *)((char *)&sp + 0x54) = arg0;
-    func_003FB6C0(&sp, arg2, spB8);
-    *arg1 = 0;
+typedef struct{char*cur;s32 count;s32 size;u16 flags;s16 fd;char*base;s32 cap;char pad18[8];void*write;char pad24[12];s32 f30;char pad34[16];s32 f44;char pad48[8];s32 pos;void*reent;char tail[8];} File;
+extern s32 func_003FB6C0(File*,char*,void*);
+void func_003FA2A8(s32 reent, char *cur, const char *fmt, ...) {
+    File f;
+    f.cur = cur;
+    f.flags = 0x208;
+    f.size = 0x7fffffff;
+    f.base = cur;
+    f.cap = 0x7fffffff;
+    f.reent = (void*)reent;
+    func_003FB6C0(&f, (char*)fmt, (char*)__builtin_next_arg(fmt));
+    *f.cur = 0;
 }

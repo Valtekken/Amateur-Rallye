@@ -11,7 +11,6 @@ void func_001F4108(void *a,Obj *b,void *c) {
  n=v->cap-p;
  if(n) {if(n*52) func_002B2028(p); else {*(void**)p=D_0040E618[-1]; D_0040E618[-1]=p;}}
  D_002AD390(v); }
- { Vec *z=D_002AD408(12); b->vec=z; z->start=(z->end=0); z->cap=0; }
- {N *p=b->head; if(p) do {N *next=p->next; if(p) {char *vt=p->vt; ((void (*)(void*,int))*(void**)(vt+12))((char*)p+*(s16*)(vt+8),3);} p=next;}while(p);}
+ { Vec *z=D_002AD408(12); N *p=b->head; b->vec=z; z->end=0; z->cap=0; z->start=0; if(p) { do { N *next=p->next; if(p) {char *vt=p->vt; ((void (*)(void*,int))*(void**)(vt+12))((char*)p+*(s16*)(vt+8),3);} p=next; } while(p); } }
  func_001DF3C8(b,c); func_001F4248(a,b,b);
 }

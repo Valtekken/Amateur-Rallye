@@ -1,5 +1,8 @@
 extern void func_001CB748(void*,void*,void*,void*);
 extern void **func_00201350(void);
+extern s32 func_001E4280(void);
+extern s32 func_001E3650(s32, s32);
+
 void func_00289958(u8 *arg0,u8 *arg1){
 f32 a[3],b[3],c[3],out[3],t;f32 *pa,*po;u8 *obj;
 if (func_001E3650(func_001E4280(), (s32)(arg0+0x3C)) > 0) return;
@@ -12,7 +15,7 @@ if (*(s32*)(arg0+0x14) != 0) {
   b[0]=s[0]; b[1]=s[1]; b[2]=s[2];
 } else {
   f32 *q = pa+3;
-  b[0]=a[0]+q[0]; b[2]=a[2]+q[2]; b[1]=a[1]+q[1];
+  b[0]=a[0]+q[0]; b[1]=a[1]+q[1]; b[2]=a[2]+q[2];
   c[0]=b[0]; c[1]=b[1]; c[2]=b[2];
 }
 { f32 *r=(f32*)(arg0+0x30);
