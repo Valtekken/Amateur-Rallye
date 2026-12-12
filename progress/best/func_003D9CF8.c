@@ -1,50 +1,47 @@
-typedef int (*func34_t)(void *obj, const void *data, int size);
+typedef int (*fn_t)(void *, const char *, s64);
 
-struct unk50 {
-    func34_t func;
-};
+typedef struct {
+    char pad[0x34];
+    fn_t fn;
+} Writer;
 
-struct arg0 {
-    struct unk50 *unk50;
-};
+typedef struct {
+    char pad[0x50];
+    Writer *writer;
+} Obj;
 
-extern const char D_004895C0[16];
-extern const char D_004895D0[16];
+extern char D_004895C0[16];
+extern char D_004895D0[16];
 
-u64 func_003D9CF8(void *arg0, s8 arg1, s64 arg2) {
-    const char *var_19;
-    s32 var_16 = 0xF;
-    s64 var_16_2;
-    s64 var_18 = 0;
-    volatile char pad[16]; /* force frame size 0x70 */
+u64 func_003D9CF8(Obj *obj, int pad, s64 count)
+{
+    char buf[16];
+    const char *src;
+    int i, r;
+    u32 total;
 
-    if (arg1 == 0x20) {
-        var_19 = D_004895C0;
-    } else if (arg1 == 0x30) {
-        var_19 = D_004895D0;
+    total = 0;
+    if (pad == ' ') {
+        src = D_004895C0;
+    } else if (pad == '0') {
+        src = D_004895D0;
     } else {
-        var_19 = D_004895C0;
+        for (i = 15; i >= 0; i--)
+            buf[i] = pad;
+        src = buf;
     }
-
-    var_16_2 = (s64)((arg2 << 0x20) >> 0x20);
-
-    if (var_16_2 >= 0x10) {
-        for (;;) {
-            int temp_2 = ((struct arg0 *)arg0)->unk50->func(arg0, var_19, 0x10);
-            var_18 += temp_2;
-            if (temp_2 != 0x10) {
-                break;
-            }
-            var_16_2 -= 0x10;
-            if (var_16_2 < 0x10) {
-                break;
-            }
-        }
-    } else {
-        if (var_16_2 > 0) {
-            var_18 += ((struct arg0 *)arg0)->unk50->func(arg0, var_19, (int)var_16_2);
-        }
+    i = count;
+    if (i >= 16) {
+        do {
+            r = obj->writer->fn(obj, src, 16);
+            total += r;
+            if (r != 16)
+                goto done;
+            i -= 16;
+        } while (i >= 16);
     }
-
-    return (u64)((var_18 << 0x20) >> 0x20);
+    if (i > 0)
+        total += obj->writer->fn(obj, src, i);
+done:
+    return total;
 }

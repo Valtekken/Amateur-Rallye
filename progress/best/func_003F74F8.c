@@ -1,78 +1,72 @@
-/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct S0 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s16 unkC;
+    u16 unkE;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 (*unk24)(s32, s32, s32);
+    char pad28[0x2C];
+    struct S0 *unk54;
+} S0;
 
-M2C_UNK func_003F7820(void *);                      /* extern */
-s32 func_003F8350(void *, s32 (*)(void *));         /* extern */
-extern void *D_004404DC;
+extern S0 *D_004404DC;
+extern void func_003F7820(S0 *);
+extern s32 func_003F8350(S0 *, s32 (*)(S0 *));
 
-s32 func_003F74F8(void *arg0) {
-    s16 temp_3;
-    s32 temp_2;
-    s32 temp_2_2;
-    s32 temp_3_2;
-    s32 var_16;
-    s32 var_18;
-    s32 var_2;
-    s32 var_4;
-    void *var_3;
+s32 func_003F74F8(S0 *arg0) {
+    S0 *v3;
+    s32 v2;
+    s32 base;
+    s32 rem;
+    s32 a0;
+    s32 res;
+    s16 flags;
 
     if (arg0 == NULL) {
-        return func_003F8350(D_004404DC, func_003F74F8);
+        return func_003F8350(D_004404DC, &func_003F74F8);
     }
-    var_3 = M2C_FIELD(arg0, void **, 0x54);
-    if (var_3 != NULL) {
-        var_2 = M2C_FIELD(var_3, s32 *, 0x38);
+
+    v3 = arg0->unk54;
+    if (v3 != NULL) {
+        v2 = *(s32 *)((char *)v3 + 0x38);
     } else {
-        var_3 = D_004404DC;
-        M2C_FIELD(arg0, void **, 0x54) = var_3;
-        var_2 = M2C_FIELD(var_3, s32 *, 0x38);
+        v3 = D_004404DC;
+        arg0->unk54 = v3;
+        v2 = *(s32 *)((char *)v3 + 0x38);
     }
-    if (var_2 == 0) {
-        func_003F7820(var_3);
+    if (v2 == 0) {
+        func_003F7820(v3);
     }
-    temp_3 = M2C_FIELD(arg0, s16 *, 0xC);
-    if (temp_3 & 8) {
-        var_18 = M2C_FIELD(arg0, s32 *, 0x10);
-        if (var_18 != 0) {
-            temp_2 = M2C_FIELD(arg0, s32 *, 0);
-            M2C_FIELD(arg0, s32 *, 0) = var_18;
-            var_4 = 0;
-            var_16 = temp_2 - var_18;
-            if (!(temp_3 & 3)) {
-                var_4 = M2C_FIELD(arg0, s32 *, 0x14);
-            }
-            M2C_FIELD(arg0, s32 *, 8) = var_4;
-            if (var_16 > 0) {
-loop_17:
-                temp_2_2 = M2C_FIELD(arg0, s32 (**)(s32, s32, s32), 0x24)(M2C_FIELD(arg0, s32 *, 0x1C), var_18, var_16);
-                temp_3_2 = temp_2_2;
-                var_16 -= temp_3_2;
-                if (temp_3_2 > 0) {
-                    var_18 += temp_3_2;
-                    if (var_16 <= 0) {
-                        goto block_19;
-                    }
-                    goto loop_17;
-                }
-                M2C_FIELD(arg0, s16 *, 0xC) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0xC) | 0x40);
-                return -1;
-            }
-block_19:
-            /* Duplicate return node #20. Try simplifying control flow for better match */
+
+    flags = arg0->unkC;
+    if (flags & 8) {
+        base = arg0->unk10;
+        if (base == 0) {
             return 0;
         }
-        return 0;
+        rem = arg0->unk0 - base;
+        arg0->unk0 = base;
+        a0 = 0;
+        if (!(flags & 3)) {
+            a0 = arg0->unk14;
+        }
+        arg0->unk8 = a0;
+        if (rem > 0) {
+            do {
+                res = arg0->unk24(arg0->unk1C, base, rem);
+                if (res <= 0) {
+                    arg0->unkC = (s16)(arg0->unkC | 0x40);
+                    return -1;
+                }
+                rem -= res;
+                base += res;
+            } while (rem > 0);
+        }
     }
     return 0;
 }

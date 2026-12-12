@@ -1,86 +1,45 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0 -fno-schedule-insns, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 x, y, z; } Vec;
+typedef struct { Vec n; f32 d; s32 unk; } Plane;
+typedef struct { u8 pad[0xC]; Vec *p; } Node;
+typedef struct {
+    u8 pad0[8];
+    Plane plane;
+    Node **unk1C;
+    u8 pad20[0xC];
+    s32 unk2C;
+} Obj;
 
-M2C_UNK func_001CF448(f32 *, void *, void *, void *, s32, s32); /* extern */
+extern f32 func_001CF448(f32 *);
 
-void func_002514A0(void *arg0) {
-    f32 sp8;
-    f32 spC;
-    s32 sp10;
-    f32 sp20;
-    f32 sp24;
-    f32 sp28;
-    f32 sp30;
-    f32 sp34;
-    f32 sp38;
-    f32 sp40;
-    f32 sp44;
-    f32 sp48;
-    f32 sp50;
-    f32 sp54;
-    f32 sp58;
-    f32 temp_f0;
-    f32 temp_f1;
-    f32 temp_f2;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f5;
-    s32 temp_18;
-    void *temp_16;
-    void *temp_17;
-    void *temp_2;
-    void *temp_2_2;
-    void *temp_5;
-    void *temp_6;
-    void *temp_7;
+static inline void init(Vec *r, f32 x, f32 y, f32 z) { r->x = x; r->y = y; r->z = z; }
+static inline void sub(Vec *r, Vec *a, Vec *b) { init(r, a->x - b->x, a->y - b->y, a->z - b->z); }
+static inline void copy(Vec *d, Vec *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
+static inline void cross(Vec *r, Vec *a, Vec *b) { init(r, a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x); }
 
-    temp_17 = arg0 + 8;
-    if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-        temp_2 = M2C_FIELD(arg0, void **, 0x1C);
-        temp_18 = M2C_FIELD(temp_17, s32 *, 0x10);
-        temp_5 = M2C_FIELD(temp_2, void **, 4);
-        temp_7 = M2C_FIELD(temp_2, void **, 8);
-        temp_6 = M2C_FIELD(M2C_FIELD(temp_2, void **, 0), void **, 0xC);
-        temp_16 = M2C_FIELD(temp_5, void **, 0xC);
-        temp_2_2 = M2C_FIELD(temp_7, void **, 0xC);
-        sp8 = 0.0f;
-        temp_f4 = M2C_FIELD(temp_6, f32 *, 0) - M2C_FIELD(temp_16, f32 *, 0);
-        temp_f2 = M2C_FIELD(temp_6, f32 *, 4) - M2C_FIELD(temp_16, f32 *, 4);
-        sp30 = temp_f4;
-        temp_f3 = M2C_FIELD(temp_6, f32 *, 8) - M2C_FIELD(temp_16, f32 *, 8);
-        sp34 = temp_f2;
-        sp38 = temp_f3;
-        temp_f5 = M2C_FIELD(temp_6, f32 *, 8) - M2C_FIELD(temp_2_2, f32 *, 8);
-        temp_f0 = M2C_FIELD(temp_6, f32 *, 0) - M2C_FIELD(temp_2_2, f32 *, 0);
-        sp48 = temp_f5;
-        temp_f1 = M2C_FIELD(temp_6, f32 *, 4) - M2C_FIELD(temp_2_2, f32 *, 4);
-        sp40 = temp_f0;
-        sp44 = temp_f1;
-        sp54 = (temp_f3 * temp_f0) - (temp_f4 * temp_f5);
-        sp58 = (temp_f4 * temp_f1) - (temp_f2 * temp_f0);
-        sp50 = (temp_f2 * temp_f5) - (temp_f3 * temp_f1);
-        func_001CF448(&sp50, temp_5, temp_6, temp_7, 0, 0);
-        sp20 = sp50;
-        sp8 = sp58;
-        sp28 = sp58;
-        sp24 = sp54;
-        M2C_FIELD(arg0, f32 *, 8) = sp50;
-        sp10 = temp_18;
-        spC = -((sp50 * M2C_FIELD(temp_16, f32 *, 0)) + (sp54 * M2C_FIELD(temp_16, f32 *, 4)) + (sp58 * M2C_FIELD(temp_16, f32 *, 8)));
-        M2C_FIELD(temp_17, f32 *, 4) = sp54;
-        M2C_FIELD(temp_17, f32 *, 8) = sp8;
-        M2C_FIELD(temp_17, f32 *, 0xC) = spC;
-        M2C_FIELD(temp_17, s32 *, 0x10) = sp10;
+void func_002514A0(Obj *arg0)
+{
+    if (arg0->unk2C != 0) {
+        Plane *dst = &arg0->plane;
+        Vec *p1 = arg0->unk1C[0]->p;
+        Vec *p2 = arg0->unk1C[1]->p;
+        Vec *p3 = arg0->unk1C[2]->p;
+        Plane plane;
+        Vec normal;
+        Vec e1, e2, c;
+        s32 unk18 = dst->unk;
+
+        init(&plane.n, 0.0f, 0.0f, 0.0f);
+        sub(&e1, p1, p2);
+        sub(&e2, p1, p3);
+        cross(&c, &e1, &e2);
+        func_001CF448(&c.x);
+
+        copy(&normal, &c);
+        copy(&plane.n, &normal);
+        plane.d = -(normal.x * p2->x + normal.y * p2->y + normal.z * p2->z);
+        plane.unk = unk18;
+        copy(&dst->n, &plane.n);
+        dst->d = plane.d;
+        dst->unk = plane.unk;
     }
 }

@@ -1,0 +1,1 @@
+void func_00307000(void *arg0){void *t5=*(void**)((s8*)arg0+0x24); void *t2=*(void**)((s8*)t5+0x148); f64 (*fn)(void*,void*)=*(f64(**)(void*,void*))((s8*)t2+0x3C); s16 off=*(s16*)((s8*)t2+0x38); fn((s8*)t5+off,t5); func_00307060(arg0); func_0021EBE8(func_0021F4B0()); func_002FA3F0(func_002FD7A0(arg0));}

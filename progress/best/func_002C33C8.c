@@ -19,19 +19,20 @@ typedef struct Class {
     s32 unk2C;
     u8 pad30[0x50];
     s32 unk80;
-    f32 unk84;
+    s32 unk84;
 } Class;
 
 s32 func_002C33C8(Class *pThis, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_19 = 0;
     if (pThis->unk24 != 0) {
+        void *v0;
         pThis->unk8 = arg2;
         pThis->unkC = arg3;
         if (pThis->unk28 != 0) {
-            void *v0 = pThis->vtable;
+            v0 = pThis->vtable;
             ((void (*)(void *))(*(u32 *)((u8 *)v0 + 0x2C)))((void *)((u8 *)pThis + *(s16 *)((u8 *)v0 + 0x28)));
         }
-        pThis->unk84 = 0.0f;
+        pThis->unk84 = 0;
         pThis->unk80 = 0;
         var_19 = func_002C3770(arg1, &pThis->unk80, &pThis->unk84);
         if (pThis->unk4 != 0) {
@@ -46,8 +47,8 @@ s32 func_002C33C8(Class *pThis, s32 arg1, s32 arg2, s32 arg3) {
         }
         pThis->unk28 = var_19;
         pThis->unk2C = 1;
-        void *v1 = pThis->vtable;
-        ((void (*)(void *))(*(u32 *)((u8 *)v1 + 0x44)))((void *)((u8 *)pThis + *(s16 *)((u8 *)v1 + 0x40)));
+        v0 = pThis->vtable;
+        ((void (*)(void *))(*(u32 *)((u8 *)v0 + 0x44)))((void *)((u8 *)pThis + *(s16 *)((u8 *)v0 + 0x40)));
     } else {
         func_003F9698(D_00481848);
     }

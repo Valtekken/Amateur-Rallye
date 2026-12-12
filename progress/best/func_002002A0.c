@@ -1,73 +1,31 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { s32 pad0[2]; s16 off1; s16 padA; void (*fn1)(void*,void*); s16 off2; s16 pad12; void (*fn2)(void*,void*); } Obj;
+typedef struct { f32 f0; f32 f4; s32 field_8; s32 pad1[3]; Obj **field_18; s32 pad2[1]; f32 f20; f32 f24; s32 pad3[1]; s32 field_2C; } A;
 
-void func_002002A0(void *arg0) {
-    M2C_UNK (*var_3)(s32, void **);
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f2;
-    s16 var_4;
-    s32 temp_3;
-    void **temp_5;
-    void **temp_5_2;
-    void *temp_2;
-    void *temp_2_2;
-
-    if (M2C_FIELD(arg0, s32 *, 0x2C) == 0) {
-        temp_3 = M2C_FIELD(arg0, s32 *, 8);
-        switch (temp_3) {                           /* irregular */
-        case 2:
-            temp_f2 = M2C_FIELD(arg0, f32 *, 0x24);
-            temp_f1 = M2C_FIELD(arg0, f32 *, 0x20) + (M2C_FIELD(arg0, f32 *, 0) * 0.033333335f);
-            M2C_FIELD(arg0, f32 *, 0x20) = temp_f1;
-            if (temp_f2 <= temp_f1) {
-                temp_5 = M2C_FIELD(arg0, void ***, 0x18);
-                M2C_FIELD(arg0, f32 *, 0x20) = temp_f2;
-                M2C_FIELD(arg0, s32 *, 8) = 4;
-                if (temp_5 != NULL) {
-                    temp_2 = *temp_5;
-                    var_4 = M2C_FIELD(temp_2, s16 *, 8);
-                    var_3 = M2C_FIELD(temp_2, M2C_UNK (**)(s32, void **), 0xC);
-                    goto block_17;
-                }
-            }
-            break;
-        case 3:
-            temp_f1_2 = M2C_FIELD(arg0, f32 *, 0x20) - (M2C_FIELD(arg0, f32 *, 4) * 0.033333335f);
-            M2C_FIELD(arg0, f32 *, 0x20) = temp_f1_2;
-            if (temp_f1_2 <= 0.0f) {
-                M2C_FIELD(arg0, f32 *, 0x20) = 0.0f;
-                M2C_FIELD(arg0, s32 *, 0x2C) = 1;
-                M2C_FIELD(arg0, s32 *, 8) = 0;
-            }
-            break;
-        case 0:
-            M2C_FIELD(arg0, f32 *, 0x20) = 0.0f;
-            break;
-        case 4:
-            M2C_FIELD(arg0, f32 *, 0x20) = (f32) M2C_FIELD(arg0, f32 *, 0x24);
-            break;
-        }
-    } else {
-        temp_5_2 = M2C_FIELD(arg0, void ***, 0x18);
-        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-        if (temp_5_2 != NULL) {
-            temp_2_2 = *temp_5_2;
-            var_4 = M2C_FIELD(temp_2_2, s16 *, 0x10);
-            var_3 = M2C_FIELD(temp_2_2, M2C_UNK (**)(s32, void **), 0x14);
-block_17:
-            var_3(M2C_FIELD(arg0, void ***, 0x18) + var_4, M2C_FIELD(arg0, void ***, 0x18));
-        }
+void func_002002A0(A *arg0) {
+  Obj *obj; s16 off; void (*fn)(void*,void*); Obj **p; f32 k = 0.033333335f;
+  if (arg0->field_2C != 0) {
+    arg0->field_2C = 0;
+    if (arg0->field_18 != 0) {
+      p = arg0->field_18; obj = *p; off = obj->off2; fn = obj->fn2; goto call;
     }
+    return;
+  }
+  switch (arg0->field_8) {
+  case 2:
+    arg0->f20 += arg0->f0 * k;
+    if (arg0->f24 <= arg0->f20) {
+      arg0->f20 = arg0->f24; arg0->field_8 = 4;
+      if (arg0->field_18 != 0) {
+        p = arg0->field_18; obj = *p; off = obj->off1; fn = obj->fn1;
+      } else break;
+    } else break;
+  call:
+    fn((char*)p + off, p); return;
+  case 3:
+    arg0->f20 -= arg0->f4 * k;
+    if (arg0->f20 <= 0.0f) { arg0->f20 = 0.0f; arg0->field_2C = 1; arg0->field_8 = 0; }
+    break;
+  case 0: arg0->f20 = 0.0f; break;
+  case 4: arg0->f20 = arg0->f24; break;
+  }
 }

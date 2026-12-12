@@ -1,69 +1,86 @@
-/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+#include "context.h"
 
-s32 func_00178150(void *arg0) {
-    f32 temp_f0;
-    f32 temp_f1;
-    f32 temp_f2;
-    f32 var_f3;
-    s32 var_2;
-    s32 var_4;
-    s32 var_5;
-    void *temp_2;
-    void *temp_3;
-    void *temp_6;
-    void *var_3;
-    void *var_5_2;
+typedef struct { f32 f0; } F32Obj;
 
-    var_2 = 0;
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), s32 *, 0x14) != 0) {
-        temp_6 = M2C_FIELD(arg0, void **, 0x10);
-        var_5 = 3;
-        var_3 = temp_6;
-        do {
-            if (-M2C_FIELD(var_3, f32 *, 0x58) < M2C_FIELD(var_3, f32 *, 0xEC)) {
-                var_2 += 1;
-            }
-            var_5 -= 1;
-            var_3 += 0x190;
-        } while (var_5 >= 0);
-        if (var_2 >= 3) {
-            var_f3 = 0.0f;
-            if (*M2C_FIELD(arg0, f32 **, 0x18) != 0.0f) {
-                var_5_2 = temp_6 + 0x98;
-                var_4 = 3;
-                temp_3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void **, 4);
-                temp_2 = temp_3 + 0xF8;
-                do {
-                    var_4 -= 1;
-                    temp_f0 = M2C_FIELD(var_5_2, f32 *, 0) * M2C_FIELD(temp_3, f32 *, 0xF8);
-                    temp_f1 = M2C_FIELD(var_5_2, f32 *, 8);
-                    temp_f2 = M2C_FIELD(var_5_2, f32 *, 4) * M2C_FIELD(temp_2, f32 *, 4);
-                    var_5_2 += 0x190;
-                    var_f3 += fabsf(temp_f0 + temp_f2 + (temp_f1 * M2C_FIELD(temp_2, f32 *, 8)));
-                } while (var_4 >= 0);
-                var_2 = 1;
-                if (!(var_f3 < (M2C_FIELD(temp_3, f32 *, 0x20) * 0.1f * M2C_FIELD(temp_3, f32 *, 0x1C)))) {
-                    /* Duplicate return node #13. Try simplifying control flow for better match */
-                    return 0;
-                }
-                /* Duplicate return node #14. Try simplifying control flow for better match */
-                return var_2;
-            }
-            return 0;
+typedef struct {
+    u8 pad0[0x1C];
+    f32 unk1C;
+    f32 unk20;
+    u8 pad24[0xF8 - 0x24];
+    f32 unkF8;
+    f32 unkFC;
+    f32 unk100;
+} C4Obj;
+
+typedef struct {
+    u8 pad0[0x4];
+    C4Obj *unk4;
+    u8 pad8[0x14 - 0x8];
+    s32 unk14;
+} CObj;
+
+typedef struct {
+    u8 pad0[0x58];
+    f32 unk58;
+    u8 pad5C[0xEC - 0x5C];
+    f32 unkEC;
+} Item;
+
+typedef struct {
+    u8 pad0[0xC];
+    CObj *unkC;
+    Item *unk10;
+    u8 pad14[0x18 - 0x14];
+    F32Obj *unk18;
+} Obj;
+
+s32 func_00178150(Obj *arg0) {
+    s32 count;
+    s32 i;
+    Item *p;
+    Item *base;
+    C4Obj *c4;
+    f32 *c4b;
+    f32 *v;
+    f32 sum;
+
+    if (arg0->unkC->unk14 == 0) {
+        return 0;
+    }
+
+    base = arg0->unk10;
+    count = 0;
+    i = 3;
+    p = base;
+    do {
+        if (-p->unk58 < p->unkEC) {
+            count++;
         }
+        i--;
+        p = (Item *)((u8 *)p + 0x190);
+    } while (i >= 0);
+
+    if (count < 3) {
         return 1;
     }
-    return var_2;
+
+    sum = 0.0f;
+    if (arg0->unk18->f0 == 0.0f) {
+        return 0;
+    }
+
+    c4 = arg0->unkC->unk4;
+    c4b = &c4->unkF8;
+    v = (f32 *)((u8 *)base + 0x98);
+    i = 3;
+    do {
+        i--;
+        sum += __builtin_fabsf(v[0] * c4->unkF8 + v[1] * c4b[1] + v[2] * c4b[2]);
+        v += 0x190 / 4;
+    } while (i >= 0);
+
+    if (sum < (c4->unk20 * 0.1f * c4->unk1C)) {
+        return 1;
+    }
+    return 0;
 }

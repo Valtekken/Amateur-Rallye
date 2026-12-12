@@ -1,37 +1,44 @@
-extern f32 func_002AC758(s64);
-extern s64 func_002AD350(f32, s32, void *);
-extern f32 func_003F3038(f32);
-extern f32 func_003F42A0(void);
-extern s32 func_003F6EF8(void *);
+extern f32 func_003F42A0(f32);
 extern s32 func_003F7148(f32);
+extern f32 func_003F3038(f32);
+extern s64 func_002AD350(f32);
+extern s32 func_003F6EF8(void *);
 extern s32 *func_003F73E0(void);
+extern f32 func_002AC758(s64);
 extern s32 D_0048BD04;
 extern char D_0048B6A0[];
 
-f32 func_003F33C8(f32 a){
-    s32 block[12];
-    f32 f20=a;
-    f32 f21;
-    s32 v16=D_0048BD04;
-    s64 temp;
+typedef struct {
+    s32 type;
+    char *name;
+    s64 a;
+    s64 b;
+    s64 result;
+    s32 error;
+    s32 pad;
+    s32 pad2;
+} E;
+
+f32 func_003F33C8(f32 x) {
+    E e;
     f32 r;
-    f21=func_003F42A0();
-    if(v16==-1)return f21;
-    if(func_003F7148(f20)!=0)return f21;
-    r=func_003F3038(f20);
-    if(1.0f<r){
-        block[8]=0;
-        temp=func_002AD350(f20,1,(void*)D_0048B6A0);
-        *(s64*)(block+2)=temp;
-        *(s64*)(block+4)=temp;
-        *(s64*)(block+6)=0;
-        if(v16!=2){
-            if(func_003F6EF8(block)!=0)goto skip;
+    s32 mode;
+    r = func_003F42A0(x);
+    mode = D_0048BD04;
+    if (mode != -1 && !func_003F7148(x) && func_003F3038(x) > 1.0f) {
+        e.type = 1;
+        e.name = D_0048B6A0;
+        e.error = 0;
+        e.a = func_002AD350(x);
+        e.b = e.a;
+        e.result = 0;
+        if (mode == 2 || func_003F6EF8(&e) == 0) {
+            *func_003F73E0() = 0x21;
         }
-        *func_003F73E0()=0x21;
-skip:
-        if(block[8]!=0)*func_003F73E0()=block[8];
-        return func_002AC758(*(s64*)(block+6));
+        if (e.error != 0) {
+            *func_003F73E0() = e.error;
+        }
+        return func_002AC758(e.result);
     }
-    return f21;
+    return r;
 }

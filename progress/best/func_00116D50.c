@@ -1,35 +1,50 @@
-typedef struct { s32 *begin, *end, *cap; } V;
+typedef struct { int *begin; int *end; int *cap; } V;
 typedef struct {
-    V a, b;
-    s32 p18, one;
+    V a;
+    V b;
+    int p18;
+    int one;
     void *alloc;
     char pad[0x2C];
-    s32 x, y;
+    int x;
+    int y;
 } S;
 extern void func_00152688(S *);
-extern void func_00152720(S *, s32 *, s32 *);
-extern void func_00152918(S *, s32 *);
+extern void func_00152720(S *, int *, int *);
+extern void func_00152918(S *, int *);
 extern void func_002B2028(void *);
-extern u32 D_0040E618[];
-extern s32 D_0044DBA0[];
+extern unsigned int D_0040E618[];
+extern int D_0044DBA0[];
+
 static inline void vdestroy(V *v) {
-    s32 n = v->cap - v->begin;
+    int n = v->cap - v->begin;
     if (n != 0) {
-        s32 size = n << 2;
+        int size = n << 2;
         if (size) func_002B2028(v->begin);
-        else { *(u32*)v->begin = D_0040E618[-1]; D_0040E618[-1] = (u32)v->begin; }
+        else { *(unsigned int*)v->begin = D_0040E618[-1]; D_0040E618[-1] = (unsigned int)v->begin; }
     }
 }
+
 void func_00116D50(void) {
     S s;
-    s32 i, j;
-    s32 *px = &s.x;
-    s32 *py = &s.y;
-    V *pb = &s.b;
-    s.a.begin = 0; s.a.end = 0; s.a.cap = 0;
-    pb->begin = 0; pb->end = 0; pb->cap = 0;
-    s.one = 1;
+    int i;
+    int j;
+    V *pb;
+    int *px;
+    int *py;
+
+    pb = &s.b;
+    px = &s.x;
+    py = &s.y;
     s.alloc = &D_0044DBA0;
+    s.a.begin = 0;
+    s.a.end = 0;
+    s.a.cap = 0;
+    s.b.begin = 0;
+    s.b.end = 0;
+    s.b.cap = 0;
+    s.one = 1;
+
     for (i = 0; i < 20; i++) {
         *px = i;
         if (s.a.end != s.a.cap) {
@@ -39,7 +54,11 @@ void func_00116D50(void) {
             func_00152720(&s, s.a.end, px);
         }
     }
-    for (j = 19; j >= 0; j--) func_00152918(&s, py);
+    j = 19;
+    while (j >= 0) {
+        func_00152918(&s, py);
+        j--;
+    }
     func_00152688(&s);
     s.alloc = &D_0044DBA0;
     vdestroy(pb);

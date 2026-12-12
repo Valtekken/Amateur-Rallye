@@ -1,64 +1,65 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0 -fno-schedule-insns, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Node { struct Node *next; struct Node *prev; int value; } Node;
+typedef struct S {
+    float f0; float f4; float f8; float fC;
+    int i10;
+    Node *n14;
+    Node *n18;
+} S;
 
-M2C_UNK func_00271EB0(s32, M2C_UNK **, s32, s32 *, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_00271FC8(void *, M2C_UNK **, s32, s32 *, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK *func_002B1FC0(M2C_UNK);                    /* extern */
-M2C_UNK *func_003D2910(M2C_UNK);                    /* extern */
+void *func_002B1FC0(int);
+void *func_003D2910(int);
+void func_00271EB0(void *, Node **, Node *, Node *, int);
+void func_00271FC8(void *, Node **, Node *, Node *, int);
 
-void *func_0027C0D8(void *arg0, void *arg1) {
-    M2C_UNK *sp20;
-    M2C_UNK *sp40;
-    M2C_UNK *sp50;
-    M2C_UNK *temp_2;
-    M2C_UNK *temp_2_3;
-    M2C_UNK *temp_9;
-    M2C_UNK *temp_9_2;
-    M2C_UNK *var_2;
-    M2C_UNK *var_2_2;
-    s32 *temp_2_2;
-    s32 *temp_2_4;
+S *func_0027C0D8(S *arg0, S *arg1) {
+    Node *p;
+    Node **pp;
+    struct { Node *p; char pad[12]; } t0;
+    struct { Node *p; char pad[12]; } t1;
+    struct { Node *p; char pad[12]; } t2;
+    struct { Node *p; char pad[12]; } t3;
+    struct { Node *p; char pad[12]; } t4;
+    struct { Node *p; char pad[12]; } t5;
 
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
-    var_2 = func_002B1FC0(0xC);
-    if (var_2 == NULL) {
-        var_2 = func_003D2910(0xC);
+    pp = &arg0->n14;
+    arg0->f0 = arg1->f0;
+    arg0->f4 = arg1->f4;
+    arg0->f8 = arg1->f8;
+    arg0->fC = arg1->fC;
+    arg0->i10 = arg1->i10;
+
+    p = (Node *)func_002B1FC0(12);
+    if (p == 0) {
+        p = (Node *)func_003D2910(12);
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0x14) = var_2;
-    *var_2 = var_2;
-    temp_2 = M2C_FIELD(arg0, M2C_UNK **, 0x14);
-    M2C_FIELD(temp_2, M2C_UNK **, 4) = temp_2;
-    temp_2_2 = M2C_FIELD(arg1, s32 **, 0x14);
-    temp_9 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), M2C_UNK **, 0);
-    sp20 = temp_9;
-    func_00271EB0(arg0 + 0x14, &sp20, *temp_2_2, temp_2_2, 0, temp_9, temp_9);
-    var_2_2 = func_002B1FC0(0xC);
-    if (var_2_2 == NULL) {
-        var_2_2 = func_003D2910(0xC);
+    arg0->n14 = p;
+    p->next = p;
+    arg0->n14->prev = arg0->n14;
+    {
+        Node *src = arg1->n14;
+        Node *t = arg0->n14->next;
+        Node *first = src->next;
+        t1.p = t;
+        t2.p = t;
+        func_00271EB0(pp, &t2.p, first, src, 0);
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0x18) = var_2_2;
-    *var_2_2 = var_2_2;
-    temp_2_3 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
-    M2C_FIELD(temp_2_3, M2C_UNK **, 4) = temp_2_3;
-    temp_2_4 = M2C_FIELD(arg1, s32 **, 0x18);
-    temp_9_2 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), M2C_UNK **, 0);
-    sp40 = temp_9_2;
-    sp50 = temp_9_2;
-    func_00271FC8(arg0 + 0x18, &sp50, *temp_2_4, temp_2_4, 0, temp_9_2);
+
+    pp = &arg0->n18;
+    p = (Node *)func_002B1FC0(12);
+    if (p == 0) {
+        p = (Node *)func_003D2910(12);
+    }
+    arg0->n18 = p;
+    p->next = p;
+    arg0->n18->prev = arg0->n18;
+    {
+        Node *src = arg1->n18;
+        Node *t = arg0->n18->next;
+        Node *first = src->next;
+        t4.p = t;
+        t5.p = t;
+        func_00271FC8(pp, &t5.p, first, src, 0);
+    }
+
     return arg0;
 }

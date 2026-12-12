@@ -1,36 +1,56 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct S_func_002C7598_arg0 {
+    /* 0x00 */ void *unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ s16 unk_14;
+    /* 0x16 */ s16 unk_16;
+    /* 0x18 */ s16 unk_18;
+    /* 0x1A */ s16 unk_1A;
+    /* 0x1C */ s16 unk_1C;
+    /* 0x1E */ u8 unk_1E[2];
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ u8 unk_24[0xC];
+    /* 0x30 */ u64 unk_30;
+} S_func_002C7598_arg0;
 
-M2C_UNK func_003F94D0(void *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_0049AE40;
-extern M2C_UNK D_0049AE80;
+extern void func_003F94D0(void *, s32, s32);
+extern u8 D_0049AE40[];
+extern u8 D_0049AE80[];
 
-void func_002C7598(void *arg0) {
-    s32 temp_3;
-    s32 var_5;
+void func_002C7598(S_func_002C7598_arg0 *arg0) {
+    u64 v;
+    u64 mask3, mask2, mask4, mask5;
+    s32 i;
+    u64 tmp;
 
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s16 *, 0x18) = 0;
-    M2C_FIELD(arg0, s16 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x1A) = 0;
-    M2C_FIELD(arg0, s64 *, 0x30) = (s64) (M2C_FIELD(arg0, s64 *, 0x30) & ((0xBFFFFFFF * 8) | 7) & ((0xBFFFFFFF * 0x10) | 0xF) & ((0xBFFFFFFF * 4) | 3) & ((0xBFFFFFFF << 5) | 0x1F));
-    func_003F94D0(arg0 + 0x10, 0, 4);
-    var_5 = 0;
+    v = arg0->unk_30;
+    
+    mask3 = (u64)0xBFFFFFFF;
+    mask2 = (u64)0xBFFFFFFF;
+    mask4 = (u64)0xBFFFFFFF;
+    mask5 = (u64)0xBFFFFFFF;
+
+    arg0->unk_20 = 0;
+    v &= (mask3 << 3) | 7;
+    arg0->unk_18 = 0;
+    v &= (mask4 << 4) | 0xF;
+    arg0->unk_1C = 0;
+    arg0->unk_1A = 0;
+    v &= (mask2 << 2) | 3;
+    v &= (mask5 << 5) | 0x1F;
+    arg0->unk_30 = v;
+    
+    func_003F94D0(&arg0->unk_10, 0, 4);
+
+    i = 0;
     do {
-        *((M2C_FIELD(arg0, s16 *, 0x16) * 6) + var_5 + (M2C_FIELD(arg0, s16 *, 0x14) * 6) + &D_0049AE40) = 0;
-        temp_3 = (M2C_FIELD(arg0, s16 *, 0x16) * 6) + var_5 + (M2C_FIELD(arg0, s16 *, 0x14) * 6);
-        var_5 += 1;
-        *(temp_3 + &D_0049AE80) = 0xFF;
-    } while (var_5 < 6);
+        s32 idx1 = arg0->unk_16 * 6 + i + arg0->unk_14 * 6;
+        D_0049AE40[idx1] = 0;
+        s32 idx2 = arg0->unk_16 * 6 + i + arg0->unk_14 * 6;
+        i++;
+        D_0049AE80[idx2] = 0xFF;
+    } while (i < 6);
 }

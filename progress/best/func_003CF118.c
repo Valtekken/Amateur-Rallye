@@ -1,56 +1,50 @@
-#include "context.h"
-
-extern void *func_003CD828(void *hdr, void *data);
-extern void func_003CD948(void **slot, s32 a1, s32 a2, s32 a3, s32 a4);
-extern s32 func_003FA9B8(s32 arg2, void *data);
-extern void func_002B2028(void *hdr);
+extern void *func_003CD828(void *);
+extern void func_003CD948(void **, int, int, int, int);
+extern int func_003FA9B8(int, void *);
+extern void func_003F931C(void *, const void *, unsigned int); /* not needed */
+extern void func_002B2028(void *);
 extern void *D_00437E18[];
 
-typedef struct {
-    void *next;
-    s32 size;
-    s32 ref;
-    s32 shared;
-} BufHdr;
-
-void **func_003CF118(void **out, void **in, s32 arg2) {
+void **func_003CF118(void **out, void **in, int arg2) {
     void *cur = *in;
-    BufHdr *hdr = (BufHdr *)((u8 *)cur - 0x10);
+    void *hdrp = (char *)cur - 16;
     void *work;
-    s32 extra;
-    BufHdr *after_hdr;
+    int extra;
+    void *after_hdr;
     void *final_ptr;
+    void *h;
+    int size;
+    void **slot;
 
-    if (hdr->shared != 0) {
-        cur = func_003CD828(hdr, cur);
+    if (*(int *)((char *)hdrp + 12) != 0) {
+        cur = func_003CD828(hdrp);
     } else {
-        hdr->ref += 1;
+        *(int *)((char *)hdrp + 8) += 1;
     }
 
     work = cur;
     extra = func_003FA9B8(arg2, work);
-    func_003CD948(&work, *(s32 *)((u8 *)work - 0x10), 0, arg2, extra);
+    func_003CD948(&work, *(int *)((char *)work - 16), 0, arg2, extra);
 
-    after_hdr = (BufHdr *)((u8 *)work - 0x10);
-    if (after_hdr->shared != 0) {
-        final_ptr = func_003CD828(after_hdr, work);
+    after_hdr = (char *)work - 16;
+    if (*(int *)((char *)after_hdr + 12) != 0) {
+        final_ptr = func_003CD828(after_hdr);
     } else {
-        after_hdr->ref += 1;
+        *(int *)((char *)after_hdr + 8) += 1;
         final_ptr = work;
     }
     *out = final_ptr;
 
-    hdr = (BufHdr *)((u8 *)work - 0x10);
-    hdr->ref -= 1;
-    if (hdr->ref == 0) {
-        u32 total = (u32)(hdr->size + 0x10);
-        if (total >= 0x81U) {
-            func_002B2028(hdr);
+    h = (char *)work - 16;
+    *(int *)((char *)h + 8) -= 1;
+    if (*(int *)((char *)h + 8) == 0) {
+        size = *(int *)((char *)h + 4);
+        if ((unsigned int)(size + 16) > 128U) {
+            func_002B2028(h);
         } else {
-            u32 bucket = (((u32)(hdr->size + 0x17) >> 3) - 1U);
-            void **slot = &D_00437E18[bucket];
-            hdr->next = *slot;
-            *slot = hdr;
+            slot = &D_00437E18[(((unsigned int)(size + 23)) >> 3) - 1U];
+            *(void **)h = *slot;
+            *slot = h;
         }
     }
 

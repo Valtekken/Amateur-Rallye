@@ -1,76 +1,54 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-f32 func_003F3E80(f32);                             /* extern */
-
-void func_001B6C70(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    f32 sp0;
-    f32 sp4;
-    f32 sp8;
-    f32 sp10;
-    f32 sp14;
-    f32 sp18;
-    f32 temp_f12;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f1_3;
-    f32 temp_f2;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f4_2;
-    f32 temp_f5;
-    f32 temp_f5_2;
-    f32 temp_f6;
-    f32 temp_f6_2;
-    f32 var_f0;
-    f32 var_f0_2;
-
-    temp_f5 = M2C_FIELD(arg1, f32 *, 0);
-    temp_f6 = M2C_FIELD(arg1, f32 *, 4);
-    temp_f4 = M2C_FIELD(arg1, f32 *, 8);
-    temp_f2 = (M2C_FIELD(arg2, f32 *, 0) + temp_f5) * 0.5f;
-    temp_f3 = (M2C_FIELD(arg2, f32 *, 4) + temp_f6) * 0.5f;
-    temp_f1 = (M2C_FIELD(arg2, f32 *, 8) + temp_f4) * 0.5f;
-    temp_f5_2 = temp_f5 - temp_f2;
-    sp0 = temp_f2;
-    temp_f6_2 = temp_f6 - temp_f3;
-    sp4 = temp_f3;
-    temp_f4_2 = temp_f4 - temp_f1;
-    sp8 = temp_f1;
-    sp10 = temp_f5_2;
-    sp14 = temp_f6_2;
-    var_f0 = (temp_f5_2 * temp_f5_2) + (temp_f6_2 * temp_f6_2);
-    temp_f12 = var_f0 + (temp_f4_2 * temp_f4_2);
-    sp18 = temp_f4_2;
-    if (temp_f12 <= 1.1920929e-7f) {
-        sp10 = 0.0f;
-        sp14 = 0.0f;
-        sp18 = 0.0f;
-    } else {
-        M2C_ERROR(/* unknown instruction: c1 0xc0004 */);
-        if (var_f0 != var_f0) {
-            var_f0 = func_003F3E80(temp_f12);
-        }
-        temp_f1_2 = 1.0f / var_f0;
-        sp10 *= temp_f1_2;
-        sp18 *= temp_f1_2;
-        sp14 *= temp_f1_2;
-    }
-    temp_f1_3 = -(((M2C_FIELD(arg3, f32 *, 0) * sp10) + (M2C_FIELD(arg3, f32 *, 4) * sp14) + (M2C_FIELD(arg3, f32 *, 8) * sp18)) - ((sp10 * sp0) + (sp14 * sp4) + (sp18 * sp8))) / ((M2C_FIELD(arg4, f32 *, 0) * sp10) + (M2C_FIELD(arg4, f32 *, 4) * sp14) + (M2C_FIELD(arg4, f32 *, 8) * sp18));
-    if ((temp_f1_3 < 0.0f) || (var_f0_2 = 0.5f, !(temp_f1_3 < M2C_FIELD(arg0, f32 *, 0x54)))) {
-        var_f0_2 = 1.0f;
-    }
-    M2C_FIELD(arg0, f32 *, 0xA8) = var_f0_2;
-    M2C_FIELD(arg0, s32 *, 0xB8) = 1;
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 w;
+} Vec4;
+extern f32 func_003F3E80(f32);
+void func_001B6C70(void *arg0, Vec4 *arg1, Vec4 *arg2, Vec4 *arg3, Vec4 *arg4)
+{
+  Vec4 m;
+  Vec4 h;
+  f32 len2;
+  f32 len;
+  f32 inv;
+  f32 t;
+  f32 dm;
+  m.x = (arg2->x + arg1->x) * 0.5f;
+  m.y = (arg2->y + arg1->y) * 0.5f;
+  m.z = (arg2->z + arg1->z) * 0.5f;
+  h.x = arg1->x - m.x;
+  h.y = arg1->y - m.y;
+  h.z = arg1->z - m.z;
+  len2 = ((h.x * h.x) + (h.y * h.y)) + (h.z * h.z);
+  if (len2 <= 1.1920929e-7f)
+  {
+    h.x = 0.0f;
+ do { h.y = 0.0f; h.z = 0.0f; } while (0);
+  }
+  else
+  {
+    len = __builtin_sqrtf(len2);
+    inv = 1.0f / len;
+    h.x = h.x * inv;
+    h.y = h.y * inv;
+    h.z = h.z * inv;
+  }
+  dm = ((h.x * m.x) + (h.y * m.y)) + (h.z * m.z);
+  t = (-((((arg3->x * h.x) + (arg3->y * h.y)) + (arg3->z * h.z)) - dm)) / (((arg4->x * h.x) + (arg4->y * h.y)) + (arg4->z * h.z));
+  if (t < 0.0f)
+  {
+    *((f32 *) (((u8 *) arg0) + 0xA8)) = 1.0f;
+  }
+  else
+    if (t < (*((f32 *) (((u8 *) arg0) + 0x54))))
+  {
+    *((f32 *) (((u8 *) arg0) + 0xA8)) = 0.5f;
+  }
+  else
+  {
+    *((f32 *) (((u8 *) arg0) + 0xA8)) = 1.0f;
+  }
+  *((s32 *) (((u8 *) arg0) + 0xB8)) = 1;
 }

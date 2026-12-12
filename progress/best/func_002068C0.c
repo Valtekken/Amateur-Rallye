@@ -1,31 +1,59 @@
-typedef struct Node { struct Node *next; s16 key, idx; } Node;
-void func_002068C0(void *arg0, s8 *arg1, s32 *arg2, s32 *arg3) {
-    Node *v6;
-    s32 sp30, sp34, temp6;
+#include "context.h"
+
+typedef struct Node { struct Node *next; s16 key; s16 idx; } Node;
+typedef struct Pair { s32 a; s32 b; } Pair;
+typedef struct Container { char pad0[4]; Node **buckets; Node **bucketsEnd; char padC[8]; Pair *pairs; } Container;
+
+void func_002068C0(Container *arg0, s8 *arg1, s32 *arg2, s32 *arg3) {
+    Node *node;
+    s32 sp30;
+    s32 sp34;
+    s32 temp6;
     s16 sp10;
+    Node **b;
+    s32 n;
+    s8 *p;
+    s32 *p30;
+    s32 *p34;
+
+    p = arg1;
     *arg2 = 0;
     *arg3 = 0;
-    if (*arg1 != 0) {
-        u8 c = (u8)*arg1;
+    if (*p != 0) {
+        u8 c;
+        p30 = &sp30;
+        p34 = &sp34;
+        c = (u8)*p;
         do {
-            Node **b = *(Node***)((char*)arg0+4);
-            s32 n = *(Node***)((char*)arg0+8) - b;
+            b = arg0->buckets;
+            n = (s32)(arg0->bucketsEnd - b);
             temp6 = (s8)c;
-            if (temp6 <= -1) temp6 += 0x100;
-            sp10 = (s16)temp6;
-            v6 = b[(u32)temp6 % (u32)n];
-            if (v6 != 0 && v6->key != temp6) {
-                do { v6 = v6->next; } while (v6 != 0 && v6->key != temp6);
+            if (temp6 <= -1) {
+                temp6 += 0x100;
             }
-            if (v6 == 0) { sp30 = 0; sp34 = 0; }
-            else {
-                s32 *pair = *(s32**)((char*)arg0+0x14) + v6->idx * 2;
-                sp30 = pair[0]; sp34 = pair[1];
+            sp10 = (s16)temp6;
+            node = b[(u32)temp6 % (u32)n];
+            if (node != 0) {
+                if (node->key != temp6) {
+                    do {
+                        node = node->next;
+                    } while (node != 0 && node->key != (s32)sp10);
+                }
+            }
+            if (node == 0) {
+                *p30 = 0;
+                *p34 = 0;
+            } else {
+                Pair *pair = &arg0->pairs[node->idx];
+                *p30 = pair->a;
+                *p34 = pair->b;
             }
             *arg2 += sp30;
-            if (*arg3 < sp34) *arg3 = sp34;
-            arg1++;
-            c = (u8)*arg1;
-        } while (*arg1 != 0);
+            if (*arg3 < sp34) {
+                *arg3 = sp34;
+            }
+            p++;
+            c = (u8)*p;
+        } while (*p != 0);
     }
 }

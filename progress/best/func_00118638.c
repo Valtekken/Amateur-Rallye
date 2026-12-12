@@ -7,6 +7,7 @@ void func_00118638(Obj *arg0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s3
 {
     Vec4 tmp = *a9;
     volatile Vec4 *v;
+    volatile f32 *pz = (volatile f32 *)&tmp;
     arg0->f0 = a1;
     arg0->f4 = a2;
     arg0->f8 = a3;
@@ -18,7 +19,7 @@ void func_00118638(Obj *arg0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s3
     v = &arg0->v;
     v->x = tmp.x;
     v->y = tmp.y;
-    v->z = tmp.z;
-    v->w = tmp.w;
+    v->z = pz[2];
+    v->w = pz[3];
     D_002AD390(*a8);
 }

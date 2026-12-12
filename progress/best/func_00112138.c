@@ -1,11 +1,12 @@
 typedef struct { char pad[0x78]; s64 f78; } Obj;
 typedef struct { char pad[0x4C]; Obj *f4C; } Holder;
-extern void *func_0021F4B0();
+extern void *func_0021F4B0(void);
 extern Holder *func_0021E9C0(void *, void *);
 extern s32 func_001E4280(void);
 extern void func_001D4040(void *, const char *);
 extern void func_001E3D10(s32, void *, s32);
 extern void func_001E3E90(s32, void *, f32);
+extern int func_003FA310(char *, const char *, ...);
 extern char D_00446788[], D_004467A0[], D_004467C8[], D_004467E8[], D_00446810[];
 extern s32 D_0040E758, D_0040E788, D_0040E790, D_0040E798;
 static inline void setbit(Obj *o, s64 bit) { s64 *p = &o->f78; *p = (*p & -2LL) | bit; }
@@ -24,9 +25,9 @@ void func_00112138(void *a, s32 b)
   setbit((*(Holder **)((char *)a + 0x5C))->f4C, bit);
   h60 = *(Holder **)((char *)a + 0x60);
   setbit(h60->f4C, *(u32 *)((char *)a + 0x34) & 1);
-  k = (s32)func_0021F4B0(h60, h60->f4C);
+  k = (s32)func_0021F4B0();
   func_001D4040(buf, D_00446788);
-  h = func_0021E9C0(k, buf);
+  h = func_0021E9C0((void*)k, buf);
   setbit(h->f4C, *(u32 *)((char *)a + 0x34) & 1);
   if (b != 0) {
     *(s32 *)((char *)a + 0x2C) = 1;

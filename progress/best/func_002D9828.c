@@ -1,104 +1,14 @@
-extern void func_003F93CC(void *, void *, s32);
-extern void *func_002B1FC0(s32);
-extern void *func_003D2910(s32);
-extern void *func_00152D28(s32);
+typedef struct { char *begin, *end, *cap; } Vec2;
+extern void *func_002B1FC0(int);
+extern void *func_003D2910(int);
+extern void *func_00152D28(int);
 extern void func_002B2028(void *);
+extern void *func_003F93CC(void *, const void *, int);
 extern u32 D_0040E618[];
-
-typedef struct {
-    u16 *begin;
-    u16 *end;
-    u16 *cap;
-} Vector;
-
-void func_002D9828(Vector *vec, u16 *pos, u16 *elem) {
-    u16 val;
-    u16 *old_end;
-    u16 *src_end;
-    s32 diff;
-    u16 *begin;
-    u16 *end;
-    u16 *cap;
-    s32 size;
-    s32 size_bytes;
-    s32 tmp;
-    s32 new_cap_bytes;
-    u16 *new_begin;
-    u32 head;
-    s32 count_before;
-    u16 *new_pos;
-    u16 *after_pos;
-    s32 after_bytes;
-    u16 *new_end;
-    s32 old_cap_elements;
-    s32 old_cap_bytes;
-
-    if (vec->end != vec->cap) {
-        if (vec->end == 0) {
-            goto skip_copy;
-        }
-        *vec->end = vec->end[-1];
-skip_copy:
-        old_end = vec->end;
-        vec->end = vec->end + 1;
-        src_end = old_end - 1;
-        diff = (src_end - pos) << 1;
-        val = *elem;
-        func_003F93CC((u16 *)((char *)old_end - diff), pos, diff);
-        *pos = val;
-        return;
-    }
-
-    begin = vec->begin;
-    end = vec->end;
-    cap = vec->cap;
-    size = (s32)((char *)end - (char *)begin) >> 1;
-    size_bytes = size << 1;
-    tmp = (size != 0) ? size_bytes : 1;
-    new_cap_bytes = tmp << 1;
-
-    if (new_cap_bytes != 0) {
-        new_begin = (u16 *)func_002B1FC0(new_cap_bytes);
-        if (new_begin == 0) {
-            new_begin = (u16 *)func_003D2910(new_cap_bytes);
-        }
-    } else {
-        head = D_0040E618[-1];
-        if (head != 0) {
-            new_begin = (u16 *)head;
-            D_0040E618[-1] = *(u32 *)head;
-        } else {
-            new_begin = (u16 *)func_00152D28(0);
-        }
-    }
-
-    count_before = (s32)((char *)pos - (char *)begin) >> 1;
-    new_pos = new_begin + count_before;
-
-    func_003F93CC(new_begin, begin, count_before << 1);
-
-    if (new_pos != 0) {
-        *new_pos = *elem;
-    }
-
-    after_pos = new_pos + 1;
-    after_bytes = (s32)((char *)vec->end - (char *)pos);
-    new_end = after_pos + (after_bytes >> 1);
-
-    func_003F93CC(after_pos, pos, after_bytes);
-
-    old_cap_elements = (s32)((char *)vec->cap - (char *)vec->begin) >> 1;
-    if (old_cap_elements != 0) {
-        old_cap_bytes = old_cap_elements << 1;
-        if (old_cap_bytes != 0) {
-            func_002B2028(vec->begin);
-        } else {
-            *(u32 *)vec->begin = D_0040E618[-1];
-            D_0040E618[-1] = (u32)vec->begin;
-        }
-    }
-
-    vec->end = new_end;
-    vec->cap = new_begin + (new_cap_bytes >> 1);
-    vec->begin = new_begin;
-}
+static inline __attribute__((always_inline)) char *alloc2(int bytes){if(bytes){char*p=func_002B1FC0(bytes);if(p)return p;return func_003D2910(bytes);}else{char*p=(char*)D_0040E618[-1];if(!p)return func_00152D28(0);D_0040E618[-1]=*(int*)p;return p;}}
+static inline __attribute__((always_inline)) void shift(char*first,char*last,char*dest){int n=((last-first)>>1)*2;func_003F93CC(dest-n,first,n);}
+static inline __attribute__((always_inline)) void dealloc(char*p,int n){if(n){if(n*2)func_002B2028(p);else{*(int*)p=D_0040E618[-1];D_0040E618[-1]=(u32)p;}}}
+void func_002D9828(Vec2*v,char*pos,u16*value){char *initial=v->end,*buf,*inend,*out,*newend,*old;int count,bytes,prefix,suffix,sz,t;
+if(initial!=v->cap){if(initial)*(u16*)initial=*(u16*)(initial-2);inend=v->end;v->end=inend+2;t=*value;shift(pos,inend-2,inend);*(u16*)pos=(u16)t;return;}
+count=(initial-v->begin)>>1;count=count?count*2:1;bytes=count*2;if(count)buf=alloc2(bytes);else{buf=0;bytes=0;}
+old=v->begin;prefix=pos-old;out=buf+prefix;func_003F93CC(buf,old,(prefix>>1)*2);{char *r=0;if(out){*(u16*)out=*value;r=out;}out=r+2;}suffix=v->end-pos;newend=out+suffix;func_003F93CC(out,pos,(suffix>>1)*2);{char*d=v->begin;sz=(v->cap-d)>>1;dealloc(d,sz);}v->begin=buf;v->end=newend;v->cap=buf+bytes;}

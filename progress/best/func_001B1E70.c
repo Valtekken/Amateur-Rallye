@@ -1,55 +1,69 @@
-extern void func_001B1FB0(char *, f32 *, f32 *);
-extern void func_001E3EC0(s32, char *, s32);
+typedef struct { f32 x, y, z; } Vec3;
+typedef struct { f32 x, y, z, w; } Vec4;
+
+typedef struct {
+    Vec3 pos;
+    Vec3 dir;
+    f32 f18;
+    f32 f1C;
+    f32 f20;
+} Arg0;
+
+typedef struct {
+    f32 f0;
+    u8 pad4[0x8C];
+    Vec4 v90;
+    Vec4 vA0;
+    Vec4 vB0;
+    Vec4 vC0;
+} Arg1;
+
+extern void func_001B1FB0(void *, f32 *, f32 *);
+extern s32 func_001E4280(void);
+extern void func_001E3EC0(s32, void *, s32);
 extern char D_0040E6A0[];
 
-typedef struct { f32 x, y, z, w; } V4;
-
-void func_001B1E70(char *arg0, char *arg1) {
+void func_001B1E70(Arg0 *arg0, Arg1 *arg1)
+{
     f32 sp0[3];
     f32 sp10[3];
-    f32 sp20[3];
-    V4 *v90 = (V4 *)(arg1 + 0x90);
-    V4 *vA0;
-    V4 *vB0;
-    V4 *vC0 = (V4 *)(arg1 + 0xC0);
-    f32 f20v;
-    s32 val;
+    f32 tmp[3];
+    f32 one = 1.0f;
+    f32 zero;
+    f32 a;
+    s32 r;
 
-    vC0->x = *(f32 *)(arg0 + 0x0);
-    vC0->y = *(f32 *)(arg0 + 0x4);
-    vC0->w = 1.0f;
-    vC0->z = *(f32 *)(arg0 + 0x8);
-
+    arg1->vC0.x = arg0->pos.x;
+    arg1->vC0.y = arg0->pos.y;
+    arg1->vC0.w = one;
+    arg1->vC0.z = arg0->pos.z;
     func_001B1FB0(arg0, sp0, sp10);
 
-    sp20[0] = *(f32 *)(arg0 + 0xC);
-    sp20[1] = *(f32 *)(arg0 + 0x10);
-    sp20[2] = *(f32 *)(arg0 + 0x14);
+    zero = 0.0f;
+    tmp[0] = arg0->dir.x;
+    tmp[1] = arg0->dir.y;
+    tmp[2] = arg0->dir.z;
+    arg1->vB0.x = -tmp[0];
+    arg1->vB0.y = -tmp[1];
+    arg1->vB0.w = zero;
+    arg1->vB0.z = -tmp[2];
 
-    vB0 = (V4 *)(arg1 + 0xB0);
-    vA0 = (V4 *)(arg1 + 0xA0);
+    arg1->v90.x = sp0[0];
+    arg1->v90.y = sp0[1];
+    arg1->v90.w = zero;
+    arg1->v90.z = sp0[2];
 
-    vB0->x = -sp20[0];
-    vB0->y = -sp20[1];
-    vB0->w = 0.0f;
-    vB0->z = -sp20[2];
+    arg1->vA0.x = sp10[0];
+    arg1->vA0.y = sp10[1];
+    arg1->vA0.w = zero;
+    arg1->vA0.z = sp10[2];
 
-    v90->x = sp0[0];
-    v90->y = sp0[1];
-    v90->w = 0.0f;
-    v90->z = sp0[2];
+    tmp[0] = arg1->vB0.x;
+    tmp[1] = arg1->vB0.y;
+    arg1->f0 = arg0->f1C;
+    tmp[2] = arg1->vB0.z;
 
-    vA0->x = sp10[0];
-    vA0->y = sp10[1];
-    vA0->w = 0.0f;
-    vA0->z = sp10[2];
-
-    sp20[0] = vB0->x;
-    sp20[1] = vB0->y;
-    *(f32 *)(arg1 + 0x0) = *(f32 *)(arg0 + 0x1C);
-    sp20[2] = vB0->z;
-
-    f20v = ((f32 (*)(f32, f32, f32))func_0015ACE0)(*(f32 *)(arg0 + 0x20), 0.0f, 1.0f);
-    val = (s32)(f20v * 128.0f);
-    func_001E3EC0(func_001E4280(), D_0040E6A0, 0x80 - val);
+    a = ((f32 (*)(f32, f32, f32))func_0015ACE0)(arg0->f20, zero, one);
+    r = func_001E4280();
+    func_001E3EC0(r, D_0040E6A0, 0x80 - (s32)(a * 128.0f));
 }

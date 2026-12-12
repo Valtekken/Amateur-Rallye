@@ -1,43 +1,34 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0 -fno-schedule-insns, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
 s32 func_003E76B8(void *arg0) {
-    s32 var_3;
-    void *temp_2;
-    void *var_16;
-
-    var_3 = 0;
-    if (M2C_FIELD(arg0, void **, 4) == NULL) {
-        M2C_FIELD(arg0, void **, 4) = (void *) M2C_FIELD(arg0, void **, 0);
+    s32 ret = 0;
+    void *n = *(void **)((char *)arg0 + 4);
+    
+    if (n == 0) {
+        n = *(void **)((char *)arg0 + 0);
+        *(void **)((char *)arg0 + 4) = n;
     }
-    var_16 = M2C_FIELD(arg0, void **, 4);
-loop_3:
-    if (var_16 == NULL) {
-        M2C_FIELD(arg0, void **, 4) = NULL;
-    } else {
-        if (M2C_FIELD(var_16, s32 *, 0) == 0) {
-            var_16 = M2C_FIELD(var_16, void **, 0xC);
-            goto loop_3;
+    
+    while (n != 0) {
+        *(void **)((char *)arg0 + 4) = 0;
+        if (*(s32 *)((char *)n + 0) == 0) {
+            n = *(void **)((char *)n + 0xC);
+            continue;
         }
-        if (M2C_FIELD(var_16, s32 *, 4) != 0) {
-            var_16 = M2C_FIELD(var_16, void **, 0xC);
-            goto loop_3;
+        if (*(s32 *)((char *)n + 4) != 0) {
+            n = *(void **)((char *)n + 0xC);
+            continue;
         }
-        temp_2 = M2C_FIELD(var_16, void **, 0x10);
-        M2C_FIELD(temp_2, M2C_UNK (**)(void *), 0x14)(var_16 + M2C_FIELD(temp_2, s16 *, 0x10));
-        var_3 = 1;
-        M2C_FIELD(arg0, void **, 4) = (void *) M2C_FIELD(var_16, void **, 0xC);
+        void *vt = *(void **)((char *)n + 0x10);
+        s16 offset = *(s16 *)((char *)vt + 0x10);
+        void (*func)(void *) = *(void (**)(void *))((char *)vt + 0x14);
+        func((void *)((char *)n + (s32)offset));
+        ret = 1;
+        *(void **)((char *)arg0 + 4) = *(void **)((char *)n + 0xC);
+        break;
     }
-    return var_3;
+    
+    if (n == 0) {
+        *(void **)((char *)arg0 + 4) = 0;
+    }
+    
+    return ret;
 }

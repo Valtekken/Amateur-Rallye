@@ -1,52 +1,53 @@
-extern void func_00151A28(void *, void *, int, void *, int);
-extern void func_003FA310(void *, char *, int);
-extern int func_003FA9B8(void *);
-extern void func_002B2028(void *);
-extern char D_0040E658[];
+extern s32 func_00151930(void*);
+extern void func_00151A28(void*,u32,u32,void*,u32);
+extern void func_003FA310(void*,void*,s32);
+extern s32 func_003FA9B8(void*);
+extern void func_002B2028(void*);
+extern u32 D_0040E618[];
+extern u32 D_0040E658[];
 extern char D_00471298[];
 extern char D_0044E918[];
-extern char D_0040E618[];
 
-void *func_0018FAF0(void *arg0, void *arg1, int arg2) {
-    void *sp0;
-    char sp10[0x100];
-    void *p;
-    void *hdr;
-    int val;
+static inline void initstr(u32*out,char*name){s32 var3; if(D_0040E658[3]!=0){
+  var3=func_00151930(D_0040E658);
+ } else {
+  var3=(s32)D_0040E658+0x10;
+  D_0040E658[2]=D_0040E658[2]+1;
+ }
+ *out=var3;
+ func_00151A28(out,0,-1,name,func_003FA9B8(name));}
 
-    if (*(int *)(D_0040E658 + 0xC) != 0) {
-        p = (void *)func_00151930(D_0040E658);
+void *func_0018FAF0(void *arg0, void *arg1, s32 arg2)
+{
+    struct __attribute__((aligned(16))) {u32 value;} str;
+    char text[256];
+    u32 *t4;
+    u32 val;
+    s32 len;
+
+    initstr(&str.value,D_00471298);
+    func_003FA310(text,D_0044E918,arg2);
+    len=func_003FA9B8(text);
+    func_00151A28(&str.value,*(s32 *)((char *)str.value-0x10),0,text,len);
+
+    val=str.value;
+    t4=(u32*)val-4;
+    if(t4[3]!=0){
+        val=func_00151930(t4);
     } else {
-        p = D_0040E658 + 0x10;
-        *(int *)(D_0040E658 + 0x8) = *(int *)(D_0040E658 + 0x8) + 1;
+        t4[2]=t4[2]+1;
     }
-    sp0 = p;
+    *(u32*)arg0=val;
 
-    func_00151A28(&sp0, 0, -1, D_00471298, func_003FA9B8(D_00471298));
-
-    func_003FA310(sp10, D_0044E918, arg2);
-    func_00151A28(&sp0, *(void **)((char *)sp0 - 0x10), 0, sp10, func_003FA9B8(sp10));
-
-    hdr = (char *)sp0 - 0x10;
-    if (*(int *)((char *)hdr + 0xC) == 0) {
-        *(int *)((char *)hdr + 0x8) += 1;
+    t4=(u32*)str.value-4;
+    t4[2]=t4[2]-1;
+    if(t4[2]!=0) return arg0;
+    if(t4[1]+0x10!=0){
+        func_002B2028(t4);
     } else {
-        sp0 = (void *)func_00151930(hdr);
+        u32 old=D_0040E618[-1];
+        *(u32*)t4=old;
+        D_0040E618[-1]=(u32)t4;
     }
-
-    *(void **)arg0 = sp0;
-
-    hdr = (char *)sp0 - 0x10;
-    val = *(int *)((char *)hdr + 0x8) - 1;
-    *(int *)((char *)hdr + 0x8) = val;
-    if (val == 0) {
-        if (*(int *)((char *)hdr + 0x4) + 0x10 != 0) {
-            func_002B2028(hdr);
-        } else {
-            *(void **)((char *)sp0 - 0x10) = *(void **)(D_0040E618 - 4);
-            *(void **)(D_0040E618 - 4) = hdr;
-        }
-    }
-
     return arg0;
 }

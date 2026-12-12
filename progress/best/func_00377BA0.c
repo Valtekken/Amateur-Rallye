@@ -1,28 +1,28 @@
-extern void func_002FBE30(void *, void *, s32, void *);
-extern void func_0037BDD0(void *, void *, void *);
-
-typedef struct { u8 *f0; u8 *f4; u8 *f8; } U16Vec;
+typedef struct { u16 *f0; u16 *f4; } U16Vec;
 
 typedef struct {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ u16 unkC;
-    /* 0x0E */ u16 unkE;
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    u16 unkC;
+    u16 unkE;
 } Elem;
 
 typedef struct {
-    /* 0x00 */ Elem *start;
-    /* 0x04 */ Elem *end;
-    /* 0x08 */ Elem *cap;
-    /* 0x0C */ U16Vec vec;
-    /* 0x18 */ u8 pad[0x48];
-    /* 0x60 */ s32 count;
+    Elem *start;
+    Elem *end;
+    Elem *cap;
+    U16Vec vec;
+    u8 pad[0x48];
+    s32 count;
 } Arg0;
+
+extern void func_002FBE30(void *, void *, s32, void *);
+extern void func_0037BDD0(void *, void *, void *);
 
 void func_00377BA0(Arg0 *arg0, s16 *arg1, s32 arg2, s32 arg3)
 {
-    u16 sp0;
+    s16 sp0;
     s32 sp4;
     s32 sp8;
     u16 spC;
@@ -31,19 +31,19 @@ void func_00377BA0(Arg0 *arg0, s16 *arg1, s32 arg2, s32 arg3)
     u8 *start;
     u8 *end;
     u8 *p;
-    s32 idx;
+    s16 idx;
     s32 n;
     s32 count;
     Elem *e;
 
     idx = *arg1;
-    count = (s32)(vec->f4 - vec->f0) >> 1;
+    count = (s32)(vec->f4 - vec->f0);
     if (idx >= count) {
-        sp0 = 0xFFFF;
+        sp0 = -1;
         n = (idx + 0x10) & ~0xF;
         start = vec->f0;
         end = vec->f4;
-        count = (s32)(end - start) >> 1;
+        count = (s32)(vec->f4 - vec->f0);
         if ((u32)n < (u32)count) {
             p = start + (n << 1);
             if (p < end) {
@@ -53,7 +53,7 @@ void func_00377BA0(Arg0 *arg0, s16 *arg1, s32 arg2, s32 arg3)
             }
             vec->f4 = end - (end - p);
         } else {
-            func_002FBE30(vec, end, n - count, &sp0);
+            func_002FBE30(&arg0->vec.f0, end, n - count, &sp0);
         }
     }
 
@@ -75,19 +75,20 @@ void func_00377BA0(Arg0 *arg0, s16 *arg1, s32 arg2, s32 arg3)
         sp10 = (s16)sz;
         spC = (u16)*arg1;
         ((s16 *)vec->f0)[(u16)*arg1] = (s16)sz;
-
-        e = arg0->end;
-        if (e == arg0->cap) {
-            func_0037BDD0(arg0, e, &sp0);
-        } else {
-            if (e != NULL) {
-                e->unk0 = arg2;
-                e->unk4 = sp4;
-                e->unk8 = sp8;
-                e->unkC = spC;
-            }
-            arg0->end = e + 1;
-        }
-        arg0->count += arg2;
     }
+    sp0 = arg2;
+
+    e = arg0->end;
+    if (e == arg0->cap) {
+        func_0037BDD0(arg0, e, &sp0);
+    } else {
+        if (e != NULL) {
+            e->unk0 = arg2;
+            e->unk4 = sp4;
+            e->unk8 = sp8;
+            e->unkC = spC;
+        }
+        arg0->end = e + 1;
+    }
+    arg0->count += arg2;
 }

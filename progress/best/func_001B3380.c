@@ -11,10 +11,9 @@ void func_001B3380(void *arg0) {
     void *sp[4];
     if (A(s0, void *, 0xC8) != 0) {
         void *obj = A(s0, void *, 0xC8);
-        void *vt = A(obj, void *, 0);
-        s16 off = A(vt, s16, 0x10);
-        void (*fn)(void *, void *, void *) = A(vt, void *, 0x14);
-        fn((char *)obj + off, arg0, obj);
+        void *vt = *(void **)obj;
+        ((void (*)(void *, void *))A(vt, void *, 0x14))(
+            (char *)obj + A(vt, s16, 0x10), arg0);
     }
     {
         f32 *src = (f32 *)(s0 + 0x38);

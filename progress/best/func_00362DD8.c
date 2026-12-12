@@ -1,63 +1,66 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { int x[12]; } E; /* 0x30 bytes */
+typedef struct { E *begin; E *end; E *cap; } V;
+typedef struct { int unk0; V *v; int unk8; int unkC; int unk10; int flag14; } A;
 
-void *D_002AD408(M2C_UNK);                          /* extern */
-M2C_UNK *func_00152D28(M2C_UNK);                    /* extern */
-M2C_UNK *func_002B1FC0(s32);                        /* extern */
-M2C_UNK *func_00368390(s32, s32, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK *func_003D2910(s32);                        /* extern */
-extern M2C_UNK D_0040E618;
+extern void *D_002AD408(int);
+extern void *func_00152D28(unsigned);
+extern void *func_002B1FC0(unsigned);
+extern void *func_003D2910(unsigned);
+extern E *func_00368390(E *, E *, E *, int);
+extern u32 D_0040E618[];
 
-void func_00362DD8(void *arg0) {
-    M2C_UNK *temp_2_2;
-    M2C_UNK *var_6;
-    s32 temp_16;
-    s32 temp_18;
-    void *temp_19;
-    void *temp_2;
-
-    if ((M2C_FIELD(arg0, void **, 4) != NULL) && (M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
-        temp_2 = D_002AD408(0xC);
-        temp_19 = M2C_FIELD(arg0, void **, 4);
-        M2C_FIELD(temp_2, M2C_UNK **, 0) = NULL;
-        M2C_FIELD(temp_2, M2C_UNK **, 4) = NULL;
-        temp_18 = (s32) ((M2C_FIELD(temp_19, s32 *, 4) - M2C_FIELD(temp_19, s32 *, 0)) * 0xAAAAAAAB) >> 4;
-        M2C_FIELD(temp_2, void **, 8) = NULL;
-        if (temp_18 != 0) {
-            temp_16 = temp_18 * 0x30;
-            if (temp_16 != 0) {
-                temp_2_2 = func_002B1FC0(temp_16);
-                var_6 = temp_2_2;
-                if (temp_2_2 == NULL) {
-                    var_6 = func_003D2910(temp_16);
-                }
-            } else {
-                var_6 = M2C_FIELD(&D_0040E618, M2C_UNK **, -4);
-                if (var_6 != NULL) {
-                    M2C_FIELD(&D_0040E618, M2C_UNK **, -4) = (M2C_UNK *) *var_6;
-                } else {
-                    var_6 = func_00152D28(0);
-                }
-            }
-        } else {
-            var_6 = NULL;
-        }
-        M2C_FIELD(temp_2, M2C_UNK **, 0) = var_6;
-        M2C_FIELD(temp_2, M2C_UNK **, 4) = var_6;
-        M2C_FIELD(temp_2, void **, 8) = (void *) ((temp_18 * 0x30) + var_6);
-        M2C_FIELD(temp_2, M2C_UNK **, 4) = func_00368390(M2C_FIELD(temp_19, s32 *, 0), M2C_FIELD(temp_19, s32 *, 4), var_6, 0);
-        M2C_FIELD(arg0, s32 *, 0x14) = 1;
-        M2C_FIELD(arg0, void **, 4) = temp_2;
+static inline void *alloc(unsigned z) {
+    void *q = func_002B1FC0(z);
+    if (!q) {
+        q = func_003D2910(z);
     }
+    return q;
+}
+
+static inline void *za(void) {
+    u32 *q = (u32 *)D_0040E618[-1];
+    if (!q) {
+        return func_00152D28(0);
+    }
+    D_0040E618[-1] = *q;
+    return q;
+}
+
+void func_00362DD8(A *a) {
+    V *src;
+    V *dst;
+    int n;
+    unsigned size;
+    E *p;
+    volatile int allocator;
+
+    src = a->v;
+    if (src == 0) {
+        return;
+    }
+    if (a->flag14 != 0) {
+        return;
+    }
+    dst = (V *)D_002AD408(0xC);
+    src = a->v;
+    dst->begin = 0;
+    dst->end = 0;
+    n = src->end - src->begin;
+    dst->cap = 0;
+    if (n != 0) {
+        size = n * 0x30;
+        if (size != 0) {
+            p = (E *)alloc(size);
+        } else {
+            p = (E *)za();
+        }
+    } else {
+        p = 0;
+    }
+    dst->begin = p;
+    dst->end = p;
+    dst->cap = p + n;
+    dst->end = func_00368390(src->begin, src->end, p, 0);
+    a->flag14 = 1;
+    a->v = dst;
 }

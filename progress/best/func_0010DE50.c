@@ -23,12 +23,12 @@ extern char D_00446028[], D_00446040[], D_00446060[], D_00446080[], D_004460A0[]
 extern char D_00446120[], D_00446138[], D_00446158[], D_00446178[], D_00446198[], D_004461B8[], D_004461D8[], D_004461F8[];
 extern char D_00446218[], D_00446230[], D_00446250[], D_00446270[], D_00446290[], D_004462B0[], D_004462D0[], D_004462F0[];
 extern char D_00446310[], D_00446328[], D_00446348[], D_00446368[], D_00446388[], D_004463A8[], D_004463C8[], D_004463E8[];
-#define WI(k,e) do { t = func_001E4280(); func_001D4040(sp, k); func_001E3EC0(t, sp, (s32)(e)); } while (0)
-#define WF(k,e) do { t = func_001E4280(); func_001D4040(sp, k); func_001E3E90(t, sp, (f32)(e)); } while (0)
-#define WB(k,e) do { t = func_001E4280(); func_001D4040(sp, k); func_001E3D10(t, sp, (s32)(e)); } while (0)
+#define WI(k,e) do { s32 t = func_001E4280(); func_001D4040(sp, k); func_001E3EC0(t, sp, (s32)(e)); } while (0)
+#define WF(k,e) do { s32 t = func_001E4280(); func_001D4040(sp, k); func_001E3E90(t, sp, (f32)(e)); } while (0)
+#define WB(k,e) do { s32 t = func_001E4280(); func_001D4040(sp, k); func_001E3D10(t, sp, (s32)(e)); } while (0)
 
-void func_0010DE50(s32 arg1) {
-    s32 sp[4], t;
+void func_0010DE50(s32 arg0, s32 arg1) {
+    s32 sp[4];
     WI(D_00445E38, func_00196730(func_00196E10(), 0));
     WI(D_00445E50, func_00196800(func_00196E10(), 0));
     WI(D_00445E70, func_001968D0(func_00196E10(), 0));
@@ -84,7 +84,9 @@ void func_0010DE50(s32 arg1) {
         WB(D_00445DE0, 1);
         WI(D_00446408, func_00191710(func_00193B60()));
     }
-    t = func_002A1700();
-    func_001D4040(sp, D_00445BE0);
-    func_002A1290(t, sp, 3);
+    {
+        s32 t = func_002A1700();
+        func_001D4040(sp, D_00445BE0);
+        func_002A1290(t, sp, 3);
+    }
 }

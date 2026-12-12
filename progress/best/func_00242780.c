@@ -1,13 +1,46 @@
-typedef struct { int *begin,*end; } Vec;
-typedef struct { char pad[12]; Vec vec; } V;
-extern int func_00242898(int,int,int,int);
-void func_00242780(int a,V *v) {
- Vec *vec=&v->vec; int n=vec->end-vec->begin,done=1,i,j;
- do {
-  for(i=0;i<n;i++) { int *p0=vec->begin; int p; p0+=i; p=*p0; if(p) {
-   for(j=0;j<n;) { int off=j*4; int q; j++; q=*(int *)((char *)vec->begin+off); if(q && func_00242898(a,p,q,1)) { done=0; *(int *)((char *)v->vec.begin+off)=0; } }
-  }}
-  if(done) break;
-  done=1;
- } while(1);
+typedef struct {
+    void **begin;
+    void **end;
+} V;
+
+typedef struct {
+    char pad[0xC];
+    V vec;
+} S;
+
+extern int func_00242898(void *, void *, void *, int);
+
+void func_00242780(void *arg0, S *arg1) {
+    V *v = &arg1->vec;
+    int n = ((int)v->end - (int)v->begin) >> 2;
+    int changed = 1;
+    do {
+        int i;
+        changed = 1;
+        i = 0;
+        if (n > 0) {
+            do {
+                int offi = i << 2;
+                void *p = *(void **)((char *)v->begin + offi);
+                int i1 = i + 1;
+                if (p != 0) {
+                    int j = 0;
+                    if (n > 0) {
+                        do {
+                            int offj = j << 2;
+                            void *q = *(void **)((char *)v->begin + offj);
+                            j++;
+                            if (q != 0) {
+                                if (func_00242898(arg0, p, q, 1) != 0) {
+                                    changed = 0;
+                                    *(void **)((char *)arg1->vec.begin + offj) = 0;
+                                }
+                            }
+                        } while (j < n);
+                    }
+                }
+                i = i1;
+            } while (i < n);
+        }
+    } while (changed == 0);
 }

@@ -1,39 +1,65 @@
-void func_00142068(void *arg1, f32 fparg0) {
-    f32 sp0, sp4, sp8, spC;
-    f32 temp_f12, var_f12, var_f1;
-    var_f12 = fparg0;
-    var_f1 = 1.0f;
-    if (var_f12 > 1.0f) var_f12 = 1.0f;
-    if (var_f12 < 0.0f) var_f12 = 0.0f;
-    temp_f12 = 1.0f - var_f12;
-    if (temp_f12 > 0.8f) {
-        ((s32*)arg1)[3] = 0x3F800000;
-        sp0=sp4=sp8=spC=1.0f;
-        ((f32*)arg1)[0]=((f32*)arg1)[1]=((f32*)arg1)[2]=1.0f;
-    } else if (temp_f12 > 0.6f && temp_f12 <= 0.8f) {
-        ((f32*)arg1)[2]=0.0f;
-        ((s32*)arg1)[3]=0x3F800000;
-        sp0=0.0f; sp4=1.0f; sp8=0.0f; spC=1.0f;
-        ((f32*)arg1)[0]=0.0f;
-    } else if (temp_f12 > 0.4f && temp_f12 <= 0.6f) {
-        sp8=0.0f;
-        ((s32*)arg1)[3]=0x3F800000;
-        ((f32*)arg1)[2]=sp8;
-        sp0=1.0f; sp4=1.0f; spC=1.0f;
-        ((f32*)arg1)[0]=((f32*)arg1)[1]=1.0f;
-    } else if (temp_f12 > 0.2f && temp_f12 <= 0.4f) {
-        ((f32*)arg1)[1]=0.75f;
-        ((f32*)arg1)[2]=0.3f;
-        ((s32*)arg1)[3]=0x3F800000;
-        sp0=1.0f; sp4=0.75f; sp8=0.3f; spC=1.0f;
-        ((f32*)arg1)[0]=1.0f;
-    } else {
-        sp4=0.0f;
-        ((s32*)arg1)[3]=0x3F800000;
-        ((f32*)arg1)[2]=sp4;
-        sp0=1.0f; sp8=0.0f; spC=1.0f;
-        ((f32*)arg1)[0]=1.0f;
-        ((f32*)arg1)[1]=sp4;
+void func_00142068(float arg0, float *arg1)
+{
+    float sp0, sp4, sp8, spC;
+    float one = 1.0f;
+    float zero = 0.0f;
+    float x = arg0;
+
+    if (one < x) {
+        x = one;
     }
-    ((s32*)arg1)[3]=0;
+    if (x < zero) {
+        x = zero;
+    }
+
+    x = one - x;
+
+    if (0.8f < x) {
+        arg1[3] = one;
+        sp0 = one;
+        sp4 = one;
+        sp8 = one;
+        spC = one;
+        arg1[0] = one;
+        arg1[1] = one;
+        arg1[2] = one;
+    } else if (0.6f < x && x <= 0.8f) {
+        arg1[2] = zero;
+        arg1[3] = one;
+        sp0 = zero;
+        sp4 = one;
+        sp8 = zero;
+        spC = one;
+        arg1[0] = zero;
+        arg1[1] = one;
+    } else if (0.4f < x && x <= 0.6f) {
+        sp8 = zero;
+        arg1[3] = one;
+        arg1[2] = sp8;
+        sp0 = one;
+        sp4 = one;
+        spC = one;
+        arg1[0] = one;
+        arg1[1] = one;
+    } else if (0.2f < x && x <= 0.4f) {
+        arg1[1] = 0.75f;
+        arg1[2] = 0.3f;
+        arg1[3] = one;
+        sp0 = one;
+        sp4 = 0.75f;
+        sp8 = 0.3f;
+        spC = one;
+        arg1[0] = one;
+    } else {
+        sp4 = zero;
+        arg1[3] = one;
+        arg1[2] = sp4;
+        sp0 = one;
+        sp8 = zero;
+        spC = one;
+        arg1[0] = one;
+        arg1[1] = sp4;
+    }
+
+    arg1[3] = 0.0f;
 }

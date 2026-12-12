@@ -1,61 +1,117 @@
-#define A(p,t,o) (*(t*)((char*)(p)+(o)))
 typedef struct N N;
 struct N { N *f0; N *f4; N *f8; N *fC; s8 f10; };
-extern void func_001543D8(N **, N *, N *, s8 *, N **);
-extern void func_00154758(N **, s8 *, N *, s8 *, N **);
+typedef struct { N *f0; s32 f4; } Tree;
 
-void func_001548B0(void *arg0, void *arg1, N **arg2, s8 *arg3) {
-    N *sp0, *sp10, *t3, *t6, *v7, *t, *t2, *v;
-    s32 c;
-    t3 = A(arg1, N *, 0);
-    t6 = *arg2;
-    if (t6 == A(t3, N *, 8)) goto eq8;
-    if (t6 == t3) goto eqt3;
-    sp0 = t6;
-    if (A(t6, N *, 0) == 0) {
-        t = A(t6, N *, 4);
-        if (A(t, N *, 4) == t6) { sp0 = A(t, N *, 0xC); goto search_done; }
+extern void func_001543D8(N **, Tree *, N *, N *);
+extern void func_00154758(N **, Tree *, N *, N *);
+
+N **func_001548B0(N **out, Tree *tree, N **it, N *key)
+{
+    N *root = tree->f0;
+    N *node = *it;
+    N *k = key;
+    N *a, *b, *r7;
+    N *sp0, *sp10;
+    s8 k0;
+
+    if (node != root->f8)
+        goto L090C;
+    if (tree->f4 == 0) {
+        node = k;
+        goto L48FC;
     }
-    t = sp0;
-    t2 = A(t, N *, 8);
-    if (t2 == 0) {
-        v = A(t, N *, 4);
-        sp0 = v;
-        while (A(v, N *, 8) == t) { v = A(v, N *, 4); sp0 = v; }
-    } else if (A(t2, N *, 0xC) == 0) {
-        sp0 = t2;
-    } else {
-        v = A(t2, N *, 0xC);
-        while (A(v, N *, 0xC) != 0) v = A(v, N *, 0xC);
-        sp0 = v;
+    if (*(s8 *)k < node->f10)
+        goto L4A2C;
+    node = k;
+L48FC:
+    func_00154758(&sp0, tree, node, key);
+    goto L4A48;
+L090C:
+    if (node != root) {
+        sp0 = node;
+        goto L0940;
     }
-search_done:
-    v7 = sp0;
-    c = 0;
-    if (A(v7, s8, 0x10) < *arg3) c = (*arg3 < A(t6, s8, 0x10));
-    if (c == 0) {
-        func_00154758(&sp10, arg3, v7, arg3, arg2);
-        A(arg0, N *, 0) = sp10;
-        return;
+    a = node->fC;
+    if (a->f10 < *(s8 *)k) {
+        r7 = a;
+        goto L4A18;
     }
-    if (A(v7, N *, 0xC) == 0) {
-        func_001543D8((N **)arg0, 0, v7, arg3, arg2);
-        return;
+    node = k;
+    func_00154758(&sp0, tree, node, a);
+    goto L4A48;
+L0940:
+    if (node->f0 != 0)
+        goto L0968;
+    a = node->f4;
+    a = a->f4;
+    if (a != node) {
+        a = sp0;
+        goto L096C;
     }
-    goto call543;
-eqt3:
-    v7 = A(t6, N *, 0xC);
-    if (A(v7, s8, 0x10) < *arg3) goto call543;
-    func_00154758(&sp0, arg3, v7, arg3, arg2);
-    A(arg0, N *, 0) = sp0;
-    return;
-eq8:
-    if (A(arg1, s32, 4) == 0) goto call547;
-    if (*arg3 < A((s8 *)arg3, s8, 0x10)) goto call543;
-call547:
-    func_00154758(&sp0, arg3, t6, arg3, arg2);
-    A(arg0, N *, 0) = sp0;
-    return;
-call543:
-    func_001543D8((N **)arg0, t6, t6, arg3, arg2);
+    sp0 = a->fC;
+    goto L49DC;
+L0968:
+    a = sp0;
+L096C:
+    b = a->f8;
+    if (b == 0)
+        goto L49B4;
+    a = b;
+    if (a->fC == 0) {
+        sp0 = a;
+        goto L49DC;
+    }
+    a = a->fC;
+L0990:
+    if (a->fC != 0) {
+        a = a->fC;
+        goto L0990;
+    }
+    sp0 = a;
+    goto L49DC;
+L49B4:
+    b = a->f4;
+    sp0 = b;
+    if (a != b->f8)
+        goto L49DC;
+L49C0:
+    b = b->f4;
+    a = sp0;
+    sp0 = b;
+    if (a == b->f8)
+        goto L49C0;
+L49DC:
+    r7 = sp0;
+    k0 = *(s8 *)k;
+    if (r7->f10 < k0) {
+        b = *it;
+        if (!(k0 < b->f10))
+            goto L4A00f;
+        goto L4A00t;
+    }
+L4A00f:
+    goto L4A3C;
+L4A00t:
+    if (r7->fC != 0) {
+        node = *it;
+        goto L4A28;
+    }
+L4A18:
+    func_001543D8(out, tree, 0, r7);
+    goto L4A50;
+L4A28:
+    func_001543D8(out, tree, node, node);
+    goto L4A50;
+L4A3C:
+    func_00154758(&sp10, tree, k, r7);
+    *out = sp10;
+    goto L4A50;
+L4A48:
+    *out = sp0;
+L4A50:
+    return out;
+L4A2C:
+    node = *it;
+    func_001543D8(out, tree, node, node);
+    goto L4A50;
 }

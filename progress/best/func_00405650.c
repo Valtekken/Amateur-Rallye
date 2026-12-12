@@ -1,3 +1,4 @@
-void func_00405650(void) {
-    return 0;
-}
+extern s32 D_00441120; extern u8 D_0049E700[2048]; extern u8 D_0049EF00[2048]; extern u8 D_0049F700[2048]; extern s32 D_0049FF00[16];
+extern s32 func_0040AF58(void); extern void func_0040AFA0(s32); extern void func_00404F80(void); extern void func_00405268(s32,void *,s32 *); extern s32 func_00405950(void); extern s32 func_00405C10(void); extern s32 func_00405E00(void); extern s32 func_00405A08(void); extern s32 sceSifGetReg_2(s32); extern s32 sceSifSetReg_2(s32,s32); extern s32 func_004053F8(s32,void *,s32,s32,s32,s32,s32,s32,s32); extern s32 func_00404F38(s32);
+#define CACHE(p) ((u32)(u64)(p)|0x20000000U)
+void func_00405650(void){s32 intr;s32 *p;intr=func_0040AF58();if(D_00441120){func_0040AFA0(intr);return;}D_00441120=1;func_0040AFA0(intr);func_00404F80();intr=func_0040AF58();p=D_0049FF00;p[0]=1;p[1]=(s32)CACHE(D_0049E700);p[2]=32;p[3]=0;p[4]=0;p[5]=(s32)CACHE(D_0049EF00);p[6]=32;p[7]=(s32)CACHE(D_0049F700);p[8]=32;p[9]=0;func_00405268(0x80000008,(void*)func_00405950,p);func_00405268(0x80000009,(void*)func_00405C10,p);func_00405268(0x8000000A,(void*)func_00405E00,p);func_00405268(0x8000000C,(void*)func_00405A08,p);func_0040AFA0(intr);if(sceSifGetReg_2(0x80000002)==0){s32 *dma=(s32*)(D_0049E700+0x40);dma[0]=0;dma[1]=0;dma[2]=0;dma[3]=1;func_004053F8(0x80000002,dma,16,0,0,0,0,0,0);while(func_00404F38(0)==0){}sceSifSetReg_2(0x80000002,1);}}

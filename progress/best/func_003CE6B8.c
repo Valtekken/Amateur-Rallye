@@ -1,34 +1,33 @@
-s32 func_003CE6B8(void **arg0, s8 *arg1, u32 arg2, u32 arg3) {
-    u8 *ptr = *(u8 **)arg0;
-    u32 limit = *(u32 *)(ptr - 0x10);
-    u32 i, j;
-    u8 c;
-    if (limit == 0) {
-        return -1;
+static inline unsigned find(const signed char *set,unsigned n,const unsigned char *c){
+    unsigned k=0;
+    int ch=*c;
+    if(n!=0){
+        do { if(set[k]==(signed char)ch) return k; k++; } while(k<n);
     }
-    i = limit - 1;
-    if (arg2 < i) {
-        i = arg2;
-    }
-    i = i + 1;
-    if (i == 0) {
-        return -1;
-    }
-    i = i - 1;
-    for (;;) {
-        c = ptr[i];
-        if (arg3 == 0) {
-            return -1;
+    return ~0u;
+}
+unsigned func_003CE6B8(char **a,signed char *set,unsigned cap,unsigned n){
+    unsigned len=*(unsigned*)((unsigned char*)*a-16);
+    unsigned i;
+    unsigned t;
+    unsigned char tmp;
+    unsigned none;
+    unsigned char *p;
+    if(len==0) return ~0u;
+    p=(unsigned char*)*a;
+    i=len-1;
+    if(cap<i) i=cap;
+    i++;
+    t=i;
+    i--;
+    if(t){
+        none=~0u;
+        while(1){
+            tmp=p[i];
+            if(find(set,n,&tmp)!=none) return i;
+            if(i==0) return ~0u;
+            i--;
         }
-        for (j = 0; j < arg3; j++) {
-            if (arg1[j] == (s8)c) {
-                return (s32)j;
-            }
-        }
-        if (i == 0) {
-            break;
-        }
-        i--;
     }
-    return -1;
+    return ~0u;
 }

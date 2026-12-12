@@ -1,80 +1,66 @@
-void func_001412F8(void *arg1, f32 fparg0) {
+void func_001412F8(f32 *arg1, f32 fparg0) {
     f32 sp[4];
-    f32 one = 1.0f;
-    f32 zero = 0.0f;
-    f32 temp_f12 = fparg0;
+    f32 t;
     
-    if (one < temp_f12) {
-        temp_f12 = one;
-        // stack frame allocated in delay slot
-    }
-    if (temp_f12 < zero) {
-        temp_f12 = zero;
-    }
+    if (1.0f < fparg0) fparg0 = 1.0f;
+    if (fparg0 < 0.0f) fparg0 = 0.0f;
     
-    temp_f12 = one - temp_f12;
+    t = 1.0f - fparg0;
     
-    if (0.8f < temp_f12) {
-        *(f32*)((char*)arg1 + 0xC) = one;
-        sp[0] = one;
-        sp[1] = one;
-        sp[2] = one;
-        sp[3] = one;
-        *(f32*)((char*)arg1 + 0x0) = one;
-        *(f32*)((char*)arg1 + 0x4) = one;
-        *(f32*)((char*)arg1 + 0x8) = one;
+    if (0.8f < t) {
+        arg1[3] = 1.0f;
+        sp[0] = 1.0f;
+        sp[1] = 1.0f;
+        sp[2] = 1.0f;
+        sp[3] = 1.0f;
+        arg1[0] = 1.0f;
+        arg1[1] = 1.0f;
+        arg1[2] = 1.0f;
         return;
     }
     
-    if (0.6f < temp_f12) {
-        if (temp_f12 <= 0.8f) {
-            *(f32*)((char*)arg1 + 0xC) = one;
-            *(f32*)((char*)arg1 + 0x8) = zero;
-            sp[0] = zero;
-            sp[1] = one;
-            sp[2] = zero;
-            sp[3] = one;
-            *(f32*)((char*)arg1 + 0x0) = zero;
-            *(f32*)((char*)arg1 + 0x4) = one;
-            return;
-        }
+    if (0.6f < t && t <= 0.8f) {
+        arg1[3] = 1.0f;
+        arg1[2] = 0.0f;
+        sp[0] = 0.0f;
+        sp[1] = 1.0f;
+        sp[2] = 0.0f;
+        sp[3] = 1.0f;
+        arg1[0] = 0.0f;
+        arg1[1] = 1.0f;
+        return;
     }
     
-    if (0.4f < temp_f12) {
-        if (temp_f12 <= 0.6f) {
-            sp[2] = zero;
-            *(f32*)((char*)arg1 + 0xC) = one;
-            *(f32*)((char*)arg1 + 0x8) = zero;
-            sp[0] = one;
-            sp[1] = one;
-            sp[3] = one;
-            *(f32*)((char*)arg1 + 0x0) = one;
-            *(f32*)((char*)arg1 + 0x4) = one;
-            return;
-        }
+    if (0.4f < t && t <= 0.6f) {
+        sp[2] = 0.0f;
+        arg1[3] = 1.0f;
+        arg1[2] = sp[2];
+        sp[0] = 1.0f;
+        sp[1] = 1.0f;
+        sp[3] = 1.0f;
+        arg1[0] = 1.0f;
+        arg1[1] = 1.0f;
+        return;
     }
     
-    if (0.2f < temp_f12) {
-        if (temp_f12 <= 0.4f) {
-            *(f32*)((char*)arg1 + 0xC) = one;
-            *(f32*)((char*)arg1 + 0x4) = 0.75f;
-            *(f32*)((char*)arg1 + 0x8) = 0.3f;
-            sp[0] = one;
-            sp[1] = 0.75f;
-            sp[2] = 0.3f;
-            sp[3] = one;
-            *(f32*)((char*)arg1 + 0x0) = one;
-            return;
-        }
+    if (0.2f < t && t <= 0.4f) {
+        arg1[3] = 1.0f;
+        arg1[1] = 0.75f;
+        arg1[2] = 0.3f;
+        sp[0] = 1.0f;
+        sp[1] = 0.75f;
+        sp[2] = 0.3f;
+        sp[3] = 1.0f;
+        arg1[0] = 1.0f;
+        return;
     }
     
-    // temp_f12 <= 0.2
-    sp[1] = zero;  // delay slot store
-    *(f32*)((char*)arg1 + 0xC) = one;
-    *(f32*)((char*)arg1 + 0x8) = sp[1];  // load back
-    sp[0] = one;
-    sp[2] = zero;
-    sp[3] = one;
-    *(f32*)((char*)arg1 + 0x0) = one;
-    *(f32*)((char*)arg1 + 0x4) = sp[1];
+    sp[1] = 0.0f;
+    arg1[3] = 1.0f;
+    arg1[2] = sp[1];
+    sp[0] = 1.0f;
+    sp[2] = 0.0f;
+    sp[3] = 1.0f;
+    arg1[0] = 1.0f;
+    arg1[1] = sp[1];
 }

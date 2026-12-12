@@ -21,7 +21,7 @@ void func_00198070(void *arg0) {
                     void *x = func_0021E9C0(func_0021F4B0(), (u8 *)obj + 0x1C);
                     *(void **)((u8 *)obj + 0x20) = x;
                     if (x == 0) {
-                        void **dst = (void **)((u8 *)BEG(s1) + off);
+                        void **dst = (void **)(off + (s32)BEG(s1));
                         void **src = dst + 1;
                         void **end = END(s1);
                         if (src != end) {

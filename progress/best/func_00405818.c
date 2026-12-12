@@ -12,11 +12,13 @@ void *func_00405818(Pool05818 *arg0) {
     if (count > 0) {
         for (;;) {
             if ((cur->unk10 & 1) == 0) {
+                s32 old;
                 s32 tmp;
                 cur->unk10 = (i << 16) | 5;
-                tmp = arg0->unk0 + 1;
+                old = arg0->unk0;
+                tmp = old + 1;
                 arg0->unk0 = tmp;
-                if (tmp == 1) { tmp = 2; arg0->unk0 = 2; }
+                if (tmp == 1) { tmp = 1; arg0->unk0 = old + 2; }
                 cur->unk14 = cur;
                 cur->unk18 = tmp;
                 func_0040AFA0(count);

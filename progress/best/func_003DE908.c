@@ -1,104 +1,85 @@
-/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct FILE_LIKE {
+    int flags;        /* 0x00 */
+    char *p4;         /* 0x04 */
+    char *p8;         /* 0x08 */
+    char *pC;         /* 0x0C */
+    char *p10;        /* 0x10 */
+    char *p14;        /* 0x14 */
+    char *p18;        /* 0x18 */
+    char *p1C;        /* 0x1C */
+    char *p20;        /* 0x20 */
+} FILE_LIKE;
 
-M2C_UNK func_003D8350(void *, s32);                 /* extern */
-s32 func_003DE6B8(void *, s8 *, s32);               /* extern */
-s32 *func_003F73E0(s32);                            /* extern */
+extern void func_003D8350(FILE_LIKE *);
+extern int func_003DE6B8(FILE_LIKE *, char *, int);
+extern int *func_003F73E0(FILE_LIKE *);
 
-s32 func_003DE908(void *arg0, s8 arg1) {
-    s32 temp_3;
-    s32 temp_5_2;
-    s32 var_2;
-    s8 *temp_2;
-    s8 *temp_2_2;
-    s8 *temp_2_3;
-    s8 *temp_5;
-    s8 *temp_5_3;
-    s8 *temp_5_4;
-    s8 *temp_6;
-    s8 *temp_6_2;
-    s8 *temp_6_3;
-    s8 *var_4;
+int func_003DE908(FILE_LIKE *f, int c)
+{
+    int flags;
+    int neg1;
 
-    temp_5_2 = M2C_FIELD(arg0, s32 *, 0);
-    if (temp_5_2 & 8) {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (temp_5_2 | 0x20);
-        *func_003F73E0(temp_5_2) = 9;
+    neg1 = -1;
+    flags = f->flags;
+    if (flags & 8) {
+        f->flags = flags | 0x20;
+        *func_003F73E0(f) = 9;
         return -1;
     }
-    if (!(temp_5_2 & 0x800)) {
-        if (M2C_FIELD(arg0, s8 **, 0x10) == NULL) {
-            func_003D8350(arg0, temp_5_2);
-            temp_2 = M2C_FIELD(arg0, s8 **, 0x1C);
-            M2C_FIELD(arg0, s8 **, 8) = temp_2;
-            M2C_FIELD(arg0, s8 **, 0xC) = temp_2;
-            M2C_FIELD(arg0, s8 **, 4) = temp_2;
+
+    if (!(flags & 0x800)) {
+        if (f->p10 == 0) {
+            func_003D8350(f);
+            f->p8 = f->p1C;
+            f->pC = f->p1C;
+            f->p4 = f->p1C;
         }
-        var_4 = M2C_FIELD(arg0, s8 **, 4);
-        temp_6_2 = M2C_FIELD(arg0, s8 **, 0x20);
-        if (var_4 == temp_6_2) {
-            temp_2_2 = M2C_FIELD(arg0, s8 **, 0x1C);
-            M2C_FIELD(arg0, s8 **, 4) = temp_2_2;
-            var_4 = temp_2_2;
-            M2C_FIELD(arg0, s8 **, 8) = temp_2_2;
+        {
+            char *p4 = f->p4;
+            char *p20 = f->p20;
+            if (p4 == p20) {
+                char *p1c = f->p1C;
+                f->p4 = p1c;
+                p4 = p1c;
+                f->p8 = p1c;
+            }
+            f->p18 = p20;
+            f->pC = f->p8;
+            f->p14 = p4;
+            f->p10 = p4;
+            f->p4 = f->p8;
+            if (f->flags & 0x202) {
+                f->p18 = p4;
+            }
         }
-        temp_2_3 = M2C_FIELD(arg0, s8 **, 8);
-        M2C_FIELD(arg0, s8 **, 0x18) = temp_6_2;
-        M2C_FIELD(arg0, s8 **, 0xC) = temp_2_3;
-        M2C_FIELD(arg0, s8 **, 0x14) = var_4;
-        M2C_FIELD(arg0, s8 **, 0x10) = var_4;
-        M2C_FIELD(arg0, s8 **, 4) = temp_2_3;
-        if (M2C_FIELD(arg0, s32 *, 0) & 0x202) {
-            M2C_FIELD(arg0, s8 **, 0x18) = var_4;
-        }
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x800);
+        f->flags = f->flags | 0x800;
     }
-    temp_6 = M2C_FIELD(arg0, s8 **, 0x14);
-    if (arg1 == -1) {
-        temp_5 = M2C_FIELD(arg0, s8 **, 0x10);
-        return func_003DE6B8(arg0, temp_5, temp_6 - temp_5);
+
+    if (c == neg1) {
+        return func_003DE6B8(f, f->p10, f->p14 - f->p10);
     }
-    if (temp_6 == M2C_FIELD(arg0, s8 **, 0x20)) {
-        temp_5_3 = M2C_FIELD(arg0, s8 **, 0x10);
-        var_2 = -1;
-        if (func_003DE6B8(arg0, temp_5_3, temp_6 - temp_5_3) != -1) {
-            goto block_15;
+
+    if (f->p14 == f->p20) {
+        if (func_003DE6B8(f, f->p10, f->p14 - f->p10) == -1) {
+            return -1;
         }
-    } else {
-block_15:
-        *M2C_FIELD(arg0, s8 **, 0x14) = arg1;
-        temp_6_3 = M2C_FIELD(arg0, s8 **, 0x14) + 1;
-        temp_3 = M2C_FIELD(arg0, s32 *, 0);
-        M2C_FIELD(arg0, s8 **, 0x14) = temp_6_3;
-        if (!(temp_3 & 2)) {
-            if (temp_3 & 0x200) {
-                var_2 = arg1 & 0xFF;
-                if (arg1 == 0xA) {
-                    goto block_18;
-                }
-            } else {
-                goto block_19;
+    }
+
+    *f->p14 = (char)c;
+    f->p14 = f->p14 + 1;
+
+    if (!(f->flags & 2)) {
+        if (f->flags & 0x200) {
+            if (c != 0xA) {
+                return c & 0xFF;
             }
         } else {
-block_18:
-            temp_5_4 = M2C_FIELD(arg0, s8 **, 0x10);
-            var_2 = -1;
-            if (func_003DE6B8(arg0, temp_5_4, temp_6_3 - temp_5_4) != -1) {
-block_19:
-                var_2 = arg1 & 0xFF;
-            }
+            return c & 0xFF;
         }
     }
-    return var_2;
+
+    if (func_003DE6B8(f, f->p10, f->p14 - f->p10) == -1) {
+        return -1;
+    }
+    return c & 0xFF;
 }

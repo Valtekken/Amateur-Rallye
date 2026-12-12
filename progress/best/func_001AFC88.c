@@ -25,20 +25,27 @@ void func_001AFC88(char *arg0) {
         n = func_001D5EB0(func_001D5F70(), 0, 10);
         count = (*(int *)(v44 + 4) - *(int *)v44) >> 2;
         if ((u32)count >= (u32)n) count = n;
+        /* NOTE original best had inverted conditional; corrected min test separately if needed. */
         if (count > 0) {
             v68 = arg0 + 0x68;
             for (i = count; i != 0; i--) {
                 int *end = *(int **)(v44 + 4);
+                int *source_end;
+                int *out_end;
+                int *out_cap;
                 end--;
                 sp0 = *end;
                 *(int **)(v44 + 4) = end;
-                if (*(int *)(v68 + 4) != *(int *)(v68 + 8) && *(int *)v68 == *(int *)(v68 + 4)) {
-                    if (*(int *)v68 != 0) {
-                        *(int *)*(int **)v68 = sp0;
+
+                out_end = *(int **)(v68 + 4);
+                out_cap = *(int **)(v68 + 8);
+                if (out_end != out_cap) {
+                    if (out_end != 0) {
+                        *out_end = sp0;
                     }
-                    *(int *)(v68 + 4) += 4;
+                    *(int **)(v68 + 4) = out_end + 1;
                 } else {
-                    func_001577C8(v68, (void *)*(int *)v68, &sp0);
+                    func_001577C8(v68, out_end, &sp0);
                 }
             }
         }

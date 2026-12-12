@@ -45,11 +45,18 @@ typedef struct {
 void func_00129DD0(Arg *arg0) {
     Frame fr;
     void *o1, *o2;
+    char *b80;
+    char *tmp;
+    char *s;
+
     fr.v118 = 0x32000;
     fr.v114 = func_002B1FC0(0x32000);
     func_001D1AD8(fr.b64);
-    func_001D4040(fr.b80, D_00448868);
-    o1 = func_002A1880(fr.b110, fr.b80, 2);
+    tmp = fr.b110;
+    s = D_00448868;
+    func_001D4040(fr.b80, s);
+    b80 = fr.b80;
+    o1 = func_002A1880(tmp, b80, 2);
     func_001DF640(&fr, o1, &fr.v114, &fr.v118);
     if (o1 != 0) {
         V *vt = ((O *)o1)->vt;
@@ -58,18 +65,25 @@ void func_00129DD0(Arg *arg0) {
     fr.v124 = 0x32000;
     fr.v120 = func_002B1FC0(0x32000);
     func_001D1AD8(fr.bF4);
-    func_001D4040(fr.b80, D_00448868);
-    o2 = func_002A1880(fr.b11C, fr.b80, 3);
+    tmp = fr.b11C;
+    func_001D4040(b80, s);
+    o2 = func_002A1880(tmp, b80, 3);
     func_001DF640(fr.b90, o2, &fr.v120, &fr.v124);
     if (o2 != 0) {
         V *vt = ((O *)o2)->vt;
         vt->fn((char *)o2 + vt->off, 3);
     }
-    arg0->v14 = fr.v120;
-    arg0->v44 = fr.v118;
-    arg0->v48 = fr.v124;
-    arg0->v10 = fr.v114;
-    func_002B33D8(func_002B4740(fr.v120, fr.v124), arg0->v80, 0, &arg0->v10, 0, 0);
+    {
+        s32 v120 = fr.v120;
+        s32 v124 = fr.v124;
+        s32 v114 = fr.v114;
+        s32 v118 = fr.v118;
+        arg0->v14 = v120;
+        arg0->v44 = v118;
+        arg0->v48 = v124;
+        arg0->v10 = v114;
+        func_002B33D8(func_002B4740(v120, v124), arg0->v80, 0, &arg0->v10, 0, 0);
+    }
     func_002B2028(fr.v114);
     func_002B2028(fr.v120);
 }

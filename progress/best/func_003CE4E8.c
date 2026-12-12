@@ -1,49 +1,30 @@
-s32 func_003F9288(s8 *, s8 *, u32);
-
-s32 func_003CE4E8(void **arg0, s8 *arg1, u32 arg2, u32 arg3) {
-    void *base;
-    u32 limit;
-    s32 i;
-    s8 c1, c2;
+s32 func_003F9288(s8 *a, s8 *b, u32 n);
+u32 func_003CE4E8(void **a, s8 *b, u32 n, u32 nn)
+{
+    u32 limit = *(u32 *)((s8 *)*a - 0x10);
+    u32 i;
     s8 *ptr;
-    s32 result;
-    
-    base = *arg0;
-    limit = *(u32 *)((u8 *)base - 0x10);
-    
-    if (limit < arg3) {
-        return -1;
-    }
-    
-    i = limit - arg3;
-    if (arg2 < (u32)i) {
-        i = arg2;
-    }
-    
-    i = i + 1;
-    if (i == 0) {
-        return -1;
-    }
-    
-    i = i - 1;
-    
-    while (1) {
-        c1 = *arg1;
-        ptr = (s8 *)base + i;
-        c2 = *ptr;
-        
-        if (c1 == c2) {
-            result = func_003F9288(ptr, arg1, arg3);
-            if (result == 0) {
-                return i;
+    s32 r;
+    if (limit >= nn) {
+        i = limit - nn;
+        if (n < i)
+            i = n;
+        i = i + 1;
+        if (i != 0) {
+            i = i - 1;
+            ptr = (s8 *)*a + i;
+            for (;;) {
+                if (*b == *ptr) {
+                    r = func_003F9288(ptr, b, nn);
+                    if (r == 0)
+                        return i;
+                }
+                if (i == 0)
+                    break;
+                i--;
+                ptr = (s8 *)*a + i;
             }
         }
-        
-        if (i == 0) {
-            break;
-        }
-        i--;
     }
-    
-    return -1;
+    return 0xFFFFFFFFu;
 }

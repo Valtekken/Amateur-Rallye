@@ -13,8 +13,9 @@ typedef struct A0 {
 s32 func_001E35D0(A0 *arg0) {
     E *p = arg0->begin;
     E *end = arg0->end;
-    s32 count = 0;
+    s32 count;
     if (p != end) {
+        count = 0;
         do {
             s32 v = p->field8;
             s32 n = count + 1;

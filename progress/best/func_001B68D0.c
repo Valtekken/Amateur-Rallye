@@ -1,50 +1,71 @@
+typedef struct { f32 x, y, z; } Vec3;
+
+typedef struct {
+    u8 pad0[0x14];
+    void *p14;
+    s32 flag18;
+    Vec3 v1C;
+    void *p28;
+    u8 pad2C[0x38];
+    Vec3 b;
+    Vec3 d;
+    Vec3 c;
+    u8 pad88[0x44];
+    s32 cc;
+} Obj;
+
 extern void *func_001FDE60(void);
 extern void *func_001FDBA8(void *, void *);
 extern void func_001B6BA8(void *, void *, void *, void **, void **);
 extern void func_001B6C70(void *, void *, void *, void *, void *);
 
-s32 func_001B68D0(void *arg0) {
-    f32 sp[3];
-    void *sp10, *sp14;
+s32 func_001B68D0(Obj *arg0)
+{
+    Vec3 t;
+    void *p10, *p14;
 
-    *(s32 *)((char *)arg0 + 0xCC) = 0;
-    if (*(s32 *)((char *)arg0 + 0x18) == 0) {
-        *(f32 *)((char *)arg0 + 0x7C) = *(f32 *)((char *)arg0 + 0x1C);
-        *(f32 *)((char *)arg0 + 0x80) = *(f32 *)((char *)arg0 + 0x20);
-        *(f32 *)((char *)arg0 + 0x84) = *(f32 *)((char *)arg0 + 0x24);
+    arg0->cc = 0;
+    if (arg0->flag18 != 0) {
+        void *r = func_001FDE60();
+        r = func_001FDBA8(r, &arg0->p14);
+        func_001B6BA8(arg0, r, &arg0->b, &p10, &p14);
+        if (p10 == NULL) {
+            t.x = 0.0f;
+            t.y = 0.0f;
+            t.z = 0.0f;
+            arg0->c.x = t.x;
+            arg0->c.y = t.y;
+            arg0->c.z = t.z;
+            return 0;
+        }
+        {
+            Vec3 *p = (Vec3 *)((char *)p10 + 0x40);
+            Vec3 *c = &arg0->c;
+
+            t.x = p->x;
+            t.y = p->y;
+            t.z = p->z;
+            c->x = t.x;
+            c->y = t.y;
+            c->z = t.z;
+        }
+        {
+            Vec3 *q = (Vec3 *)((char *)p14 + 0x40);
+
+            t.x = q->x;
+            t.y = q->y;
+            t.z = q->z;
+        }
+        func_001B6C70(arg0, &arg0->c, &t, &arg0->b, &arg0->d);
+        {
+            void *old = arg0->p28;
+            arg0->p28 = p10;
+            arg0->cc = (p10 != old);
+        }
         return 1;
     }
-
-    func_001B6BA8(arg0, func_001FDBA8(func_001FDE60(), (char *)arg0 + 0x14), (char *)arg0 + 0x64, &sp10, &sp14);
-
-    if (sp10 != NULL) {
-        char *s10 = (char *)sp10 + 0x40;
-        sp[0] = *(f32 *)s10;
-        sp[1] = *(f32 *)(s10 + 4);
-        sp[2] = *(f32 *)(s10 + 8);
-        *(f32 *)((char *)arg0 + 0x7C) = sp[0];
-        *(f32 *)((char *)arg0 + 0x80) = sp[1];
-        *(f32 *)((char *)arg0 + 0x84) = sp[2];
-        {
-            char *s14 = (char *)sp14 + 0x40;
-            sp[0] = *(f32 *)s14;
-            sp[1] = *(f32 *)(s14 + 4);
-            sp[2] = *(f32 *)(s14 + 8);
-        }
-        func_001B6C70(arg0, (char *)arg0 + 0x7C, sp, (char *)arg0 + 0x64, (char *)arg0 + 0x70);
-        {
-            void *old = *(void **)((char *)arg0 + 0x28);
-            *(void **)((char *)arg0 + 0x28) = sp10;
-            *(s32 *)((char *)arg0 + 0xCC) = (sp10 != old);
-        }
-        return 1;
-    }
-
-    sp[0] = 0;
-    sp[1] = 0;
-    sp[2] = 0;
-    *(f32 *)((char *)arg0 + 0x7C) = sp[0];
-    *(f32 *)((char *)arg0 + 0x80) = sp[1];
-    *(f32 *)((char *)arg0 + 0x84) = sp[2];
-    return 0;
+    arg0->c.x = arg0->v1C.x;
+    arg0->c.y = arg0->v1C.y;
+    arg0->c.z = arg0->v1C.z;
+    return 1;
 }

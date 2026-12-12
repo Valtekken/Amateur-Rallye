@@ -8,10 +8,11 @@ extern u32 D_0044DCD8[];
 typedef struct {
     u32 m0[2];
     u32 vtable;
-    void *begin;
-    void *end;
-    void *cap;
-    u32 pad[3];
+    u32 padC;
+    u8 *begin;
+    u8 *end;
+    u8 *cap;
+    u32 pad1[3];
     u32 unk28;
     u32 pad2[6];
     u32 unk44;
@@ -19,7 +20,7 @@ typedef struct {
 
 void func_0014CFB8(Obj *arg0, s32 arg1) {
     u8 *b, *e, *p;
-    u32 n;
+    s32 n;
 
     arg0->vtable = (u32)&D_0044C7C0;
     if (arg0->unk44)
@@ -29,7 +30,7 @@ void func_0014CFB8(Obj *arg0, s32 arg1) {
 
     b = arg0->begin;
     e = arg0->end;
-    n = (u32)(e - b);
+    n = e - b;
     if (b < e)
         for (p = b + 4; p < e; p += 4);
     arg0->end = e - n;
@@ -39,14 +40,12 @@ void func_0014CFB8(Obj *arg0, s32 arg1) {
     if (b < e)
         for (p = b + 4; p < e; p += 4);
 
-    n = ((u32)arg0->cap - (u32)arg0->begin) >> 2;
+    n = (arg0->cap - arg0->begin) >> 2;
     if (n) {
-        u32 sz = n << 2;
-        if (sz)
+        if (n * 4)
             func_002B2028(arg0->begin);
         else {
-            u32 fl = D_0040E618[-1];
-            *(u32 *)arg0->begin = fl;
+            *(u32 *)arg0->begin = D_0040E618[-1];
             D_0040E618[-1] = (u32)arg0->begin;
         }
     }

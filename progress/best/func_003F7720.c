@@ -1,74 +1,52 @@
-/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+struct BlockF { s32 f0; s32 f4; s32 f8; s16 fC; s16 fE; s32 f10; s32 f14; s32 f18; s32 pad1[5]; s32 f30; s32 f34; s32 pad2[3]; s32 f44; s32 f48; s32 pad3[2]; void *owner; };
+struct NodeF { struct NodeF *next; s32 count; struct BlockF *blocks; };
+struct ObjF { s32 f0; char pad[0x34]; s32 f38; char pad2[0x19C]; struct NodeF node; };
+void func_003F7820(struct ObjF *);
+struct NodeF *func_003F76B0(struct ObjF *, s32);
 
-void *func_003F76B0(void *, M2C_UNK);               /* extern */
-M2C_UNK func_003F7820();                            /* extern */
-
-void *func_003F7720(void *arg0) {
-    s32 var_3;
-    void *temp_2;
-    void *temp_2_2;
-    void *var_16;
-    void *var_3_2;
-    void *var_4;
-
-    var_16 = arg0 + 0x1D8;
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0) {
-        func_003F7820();
+void *func_003F7720(struct ObjF *obj) {
+    struct NodeF *node;
+    struct NodeF *temp;
+    struct BlockF *block;
+    s32 count;
+    node = &obj->node;
+    if (obj->f38 == 0) {
+        func_003F7820(obj);
     }
-loop_4:
-    var_3 = M2C_FIELD(var_16, s32 *, 4) - 1;
-    var_4 = M2C_FIELD(var_16, void **, 8);
-    if (var_3 >= 0) {
-loop_5:
-        var_3 -= 1;
-        if (M2C_FIELD(var_4, s16 *, 0xC) != 0) {
-            var_4 += 0x58;
-            if (var_3 < 0) {
-                goto block_7;
-            }
-            goto loop_5;
-        }
-        M2C_FIELD(var_4, s16 *, 0xC) = 1;
-        M2C_FIELD(var_4, s16 *, 0xE) = -1;
-        M2C_FIELD(var_4, void **, 0x54) = arg0;
-        M2C_FIELD(var_4, s32 *, 0) = 0;
-        M2C_FIELD(var_4, s32 *, 8) = 0;
-        M2C_FIELD(var_4, s32 *, 4) = 0;
-        M2C_FIELD(var_4, s32 *, 0x10) = 0;
-        M2C_FIELD(var_4, s32 *, 0x14) = 0;
-        M2C_FIELD(var_4, s32 *, 0x18) = 0;
-        M2C_FIELD(var_4, s32 *, 0x30) = 0;
-        M2C_FIELD(var_4, s32 *, 0x34) = 0;
-        M2C_FIELD(var_4, s32 *, 0x44) = 0;
-        M2C_FIELD(var_4, s32 *, 0x48) = 0;
-        return var_4;
+search:
+    count = node->count - 1;
+    block = node->blocks;
+    if (count >= 0) {
+        do {
+            if (block->fC == 0) goto found;
+            count--;
+            block++;
+        } while (count >= 0);
     }
-block_7:
-    temp_2 = M2C_FIELD(var_16, void **, 0);
-    var_3_2 = temp_2;
-    if (temp_2 == NULL) {
-        temp_2_2 = func_003F76B0(arg0, 4);
-        M2C_FIELD(var_16, void **, 0) = temp_2_2;
-        if (temp_2_2 == NULL) {
-            M2C_FIELD(arg0, s32 *, 0) = 0xC;
+    temp = node->next;
+    if (temp == NULL) {
+        temp = func_003F76B0(obj, 4);
+        node->next = temp;
+        if (temp == NULL) {
+            obj->f0 = 12;
             return NULL;
         }
-        var_3_2 = temp_2_2;
-        goto block_3;
     }
-block_3:
-    var_16 = var_3_2;
-    goto loop_4;
+    node = temp;
+    goto search;
+found:
+    block->fC = 1;
+    block->fE = -1;
+    block->owner = obj;
+    block->f0 = 0;
+    block->f8 = 0;
+    block->f4 = 0;
+    block->f10 = 0;
+    block->f14 = 0;
+    block->f18 = 0;
+    block->f30 = 0;
+    block->f34 = 0;
+    block->f44 = 0;
+    block->f48 = 0;
+    return block;
 }

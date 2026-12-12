@@ -47,11 +47,11 @@ s32 func_00408758(void)
     func_00406B48();
     return -9;
   }
-  v0 = tmp[0];
   if (tmp[1] == 0) {
     func_00406B48();
     return -9;
   }
+  v0 = tmp[0];
   attr.a4 = 1;
   wp->fC = v0;
   attr.a8 = 0;

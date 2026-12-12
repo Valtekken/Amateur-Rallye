@@ -1,56 +1,77 @@
-extern void *func_002B1FC0(int, void *);
-extern void *func_003D2910(int, void *);
+extern void *func_002B1FC0(int);
+extern void *func_003D2910(int);
 
-typedef struct S1 {
-    struct S1 *next;
-    short unk4;
-    int unk8;
-} S1;
+typedef struct Node {
+    struct Node *next;
+    short key;
+    short pad;
+} Node;
 
-typedef struct T1 {
-    int unk4;
-    int unk8;
-    void **unkC;
-    int unk10;
-} T1;
+typedef struct Container {
+    int pad0;
+    Node **start;
+    Node **end;
+    int padC;
+    int count;
+} Container;
 
-void *func_001531D8(void *arg0, T1 *arg1, S1 *arg2) {
-    int rem;
-    S1 *cur;
-    S1 *p;
-    S1 *newp;
+typedef struct Key {
+    short key;
+    short pad;
+} Key;
+
+typedef struct Result {
+    Node *node;
+    Container *cont;
+    int flag;
+} Result;
+
+typedef struct { char b[4]; } B4;
+
+Result *func_001531D8(Result *out, Container *c, Key *key) {
+    unsigned int rem;
+    Node *cur;
+    Node *p;
+    Node *node;
     int tmp;
-    rem = (short)arg2->unk4 % ((arg1->unk8 - arg1->unk4) >> 2);
-    cur = *(S1 **)(arg1->unk4 + rem * 4);
+    int zero;
+
+    rem = key->key % (unsigned int)(c->end - c->start);
+    cur = c->start[rem];
     p = cur;
-    if (p) {
+    zero = 0;
+    if (p != 0) {
         do {
-            if (p->unk4 == arg2->unk4) {
-                *(int *)arg0 = p->unk8;
-                *(int *)(arg0 + 4) = (int)arg1;
-                ((int *)arg0)[2] = 0;
-                return arg0;
+            if (p->key == key->key) {
+                int pair[2];
+                pair[0] = (int)p;
+                pair[1] = (int)c;
+                __builtin_memcpy(out, pair, 8);
+                out->flag = zero;
+                return out;
             }
             p = p->next;
-        } while (p);
+        } while (p != 0);
     }
-    newp = (S1 *)func_002B1FC0(8, 0);
-    tmp = (int)newp + 4;
-    if (newp == 0) {
-        newp = (S1 *)func_003D2910(8, 0);
-        tmp = (int)newp + 4;
+    node = (Node *)func_002B1FC0(8);
+    tmp = (int)node + 4;
+    if (node == 0) {
+        node = (Node *)func_003D2910(8);
+        tmp = (int)node + 4;
     }
+    node->next = 0;
     if (tmp != 0) {
-        *(int *)(tmp) = 0;
+        *(B4 *)((char *)node + 4) = *(B4 *)key;
     }
-    if (newp != 0) {
-        *(short *)((char *)newp + 4) = *(short *)((char *)arg2);
+    node->next = cur;
+    c->start[rem] = node;
+    c->count = c->count + 1;
+    {
+        int pair[2];
+        pair[0] = (int)node;
+        pair[1] = (int)c;
+        __builtin_memcpy(out, pair, 8);
+        out->flag = 1;
     }
-    newp->next = cur;
-    *(S1 **)(arg1->unk4 + rem * 4) = newp;
-    arg1->unk10++;
-    *(int *)arg0 = *(int *)((char *)newp + 4);
-    *(int *)(arg0 + 4) = (int)arg1;
-    ((int *)arg0)[2] = 1;
-    return arg0;
+    return out;
 }

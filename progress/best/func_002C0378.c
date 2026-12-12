@@ -1,73 +1,96 @@
 extern s32 func_002C00D8(void *, s32);
-extern s32 func_003F94D0(s32 *, s32, s32);
+extern void func_003F94D0(void *, s32, s32);
 
 s32 func_002C0378(void) {
-    s32 var_5 = 0xF;
-    s32 sp40 = 0;
-    s32 sp_val = 0;
+    u8 frame[0x50];
+    s32 i;
+    s32 r;
+    s32 ok;
+    s32 *s0;
+    s32 *p;
+    s32 n;
+    u8 *v;
 
-    // Initialize buffer with 0xF down to 0x1
-    do {
-        // Store byte at address determined by sp+var_2 offset
-        // (modeled implicitly by the stack frame)
-        var_5 -= 1;
-    } while (var_5 >= 0);
-
-    // Call func_002C00D8 with stack pointer and 4
-    s32 r = func_002C00D8(&sp_val, 4);
-
-    // Call func_003F94D0 with &sp40, 0xFF, 4
-    func_003F94D0(&sp40, 0xFF, 4);
-
-    // Compute conditional result
-    s32 temp_3 = sp_val;
-    s32 temp_17 = (temp_3 >= 4) ? 0 : ((temp_3 > -1) ? 1 : 0);
-
-    s32 var_17 = (~sp40 != 0) ? 0 : (((sp40 ^ 0xFFFF) != 0) ? 0 : temp_17);
-
-    s32 var_2;
-    if (var_17 == 1) {
-        // Inner loop
-        s32 var_5_2 = 7;
-        do {
-            var_5_2 -= 1;
-            var_17 = (((s32)&sp40 ^ (s32)&sp40) != 0) ? 0 : var_17;
-        } while (var_5_2 >= 0);
-
-        if (var_17 == 1) {
-            // Store loop 2
-            s32 var_5_3 = 9;
-            s32 *var_2_3 = &sp40 + 6;
-
-            do {
-                *var_2_3 = sp40;
-                var_5_3 -= 1;
-                var_2_3 -= 1;
-            } while (var_5_3 >= 0);
-
-            // Second func_003F94D0 call
-            func_003F94D0(&sp40 + 1, 0, 0x20);
-
-            // Check struct field
-            s32 *var_4_2 = &sp40 + 1;
-            s32 var_5_4 = 7;
-            s32 var_17_2 = ((*var_4_2 ^ (s32)&sp40) != 0) ? 0 : var_17;
-
-            do {
-                s32 temp_2 = *var_4_2;
-                var_5_4 -= 1;
-                var_4_2 += 1;
-                var_17_2 = (temp_2 != 0) ? 0 : var_17_2;
-            } while (var_5_4 >= 0);
-
-            s32 temp_17_2 = (((s32)**((s32 ***)&sp40 + 6) ^ (s32)&sp40) != 0) ? 0 : var_17_2;
-            var_2 = temp_17_2;
-        } else {
-            var_2 = var_17;
-        }
-    } else {
-        var_2 = var_17;
+    for (i = 0xF; i >= 0; i--) {
+        frame[0x30 + i] = i;
     }
-
-    return var_2;
+    r = func_002C00D8(frame, 4);
+    s0 = (s32 *)(frame + r);
+    ok = 0;
+    if ((s32)((u8 *)s0 - frame) > -1) {
+        ok = 1;
+    }
+    if ((s32)((u8 *)s0 - frame) < 4) {
+    } else {
+        ok = 0;
+    }
+    func_003F94D0(frame + 0x40, 0xFF, 4);
+    if (*(u16 *)(frame + 0x40) != 0xFFFF) {
+        ok = 0;
+    }
+    if (*(s32 *)(frame + 0x40) != -1) {
+        ok = 0;
+    }
+    if (ok == 1) {
+        p = s0;
+        for (i = 7; i >= 0; i--) {
+            if (*p ^ *p) {
+                ok = 0;
+            }
+            p++;
+        }
+        if (p[1] != (s32)s0) {
+            ok = 0;
+        }
+    }
+    if (ok != 1) {
+        return ok;
+    }
+    for (i = 0x24; i >= 0; i -= 4) {
+        *(s32 *)((u8 *)s0 + i) = (s32)s0;
+    }
+    func_003F94D0((u8 *)s0 + 4, 0, 0x20);
+    if (s0[0] != (s32)s0) {
+        ok = 0;
+    }
+    p = s0 + 1;
+    for (i = 7; i >= 0; i--) {
+        if (*p) {
+            ok = 0;
+        }
+        p++;
+    }
+    if (s0[9] != (s32)s0) {
+        ok = 0;
+    }
+    if (ok != 1) {
+        return ok;
+    }
+    v = (u8 *)s0 + 0x31;
+    n = func_002C00D8(v, 4) + 1;
+    p = (s32 *)(frame + n);
+    if (n == 0) {
+        ok = 0;
+    }
+    if (n >= 5) {
+        ok = 0;
+    }
+    if (((s32)p & 3) != 0) {
+        ok = 0;
+    }
+    if ((u32)p >= (u32)v) {
+        ok = 0;
+    }
+    if ((u32)p >= (u32)(frame + 5)) {
+        ok = 0;
+    }
+    if (ok == 1) {
+        if (p[0]) {
+            ok = 0;
+        }
+        if (*(s32 *)(frame + n + 4)) {
+            ok = 0;
+        }
+    }
+    return ok;
 }

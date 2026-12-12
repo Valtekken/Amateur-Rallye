@@ -1,83 +1,55 @@
-typedef struct {
-    void *begin;
-    void *end;
-    void *cap;
-} Vec;
+extern void *D_002AD408(int);
+extern void *func_0021E290(void *);
+extern void *func_0021E9C0(void *, void *);
+extern int func_0021F4B0(int);
+extern void func_001577C8(void *, void *, void *);
 
-typedef struct {
-    void *begin;
-    void *end;
-} Vec2;
+typedef struct { s32 x; f32 f1, f2, f3, f4, f5, f6, f7; } Elem;
+typedef struct { char *begin, *end; } Vec2;
+typedef struct { void **begin, **end, **cap; } Vec;
+typedef struct { s32 id; s32 pad[3]; } Key;
 
-extern s32 D_002AD408(s32);
-extern s32 func_001577C8(void *, s32 *, s32 *);
-extern s32 func_0021E290(s32);
-extern s32 func_0021E9C0(s32, s32 *, s32 *);
-extern s32 func_0021F4B0(s32);
+void func_00263548(Vec *a, Vec2 *b) {
+    Elem local;
+    Key key;
+    s32 id;
+    void *t30, *t34, *r2;
+    void *r1;
+    int i;
 
-void func_00263548(Vec *arg0, Vec2 *arg1) {
-    s32 stack[16];
-    
-    Vec2 *s2 = arg1;
-    Vec *s0 = arg0;
-    s32 s1 = 0;
-    s32 count;
-    char *element;
-    s32 res1;
-    s32 res2;
-    s32 res3;
-    
-    count = ((char*)s2->end - (char*)s2->begin) >> 5;
-    if (count == 0) goto L_end;
-    
-L_loop:
-    element = (char*)s2->begin + s1 * 32;
-    
-    stack[0] = *(s32*)element;
-    *(f32*)&stack[1] = *(f32*)(element + 4);
-    *(f32*)&stack[2] = *(f32*)(element + 8);
-    *(f32*)&stack[3] = *(f32*)(element + 12);
-    *(f32*)&stack[4] = *(f32*)(element + 16);
-    *(f32*)&stack[5] = *(f32*)(element + 20);
-    *(f32*)&stack[6] = *(f32*)(element + 24);
-    *(f32*)&stack[7] = *(f32*)(element + 28);
-    
-    res1 = func_0021F4B0(*(s32*)element);
-    stack[8] = *(s32*)element;
-    
-    res2 = func_0021E9C0(res1, (s32*)(element + 4), &stack[8]);
-    
-    if (res2 == 0) goto L_res2_zero;
-    
-    stack[12] = (s32)(element + 4);
-    if (s0->end == s0->cap) goto L_full_res2_nonzero;
-    
-L_not_full_res2_nonzero:
-    if (s0->end != NULL) {
-        *(s32*)s0->end = (s32)(element + 4);
+    if (((b->end - b->begin) >> 5) == 0) return;
+    for (i = 0; i < ((b->end - b->begin) >> 5); i++) {
+        Elem *e = (Elem *)(b->begin + (i << 5));
+        float *src = &e->f1;
+        float *dst = &local.f1;
+        id = e->x;
+        local.x = id;
+        dst[0] = src[0];
+        dst[1] = src[1];
+        dst[2] = src[2];
+        local.f4 = e->f4;
+        local.f5 = e->f5;
+        local.f6 = e->f6;
+        local.f7 = e->f7;
+        r1 = (void *)func_0021F4B0(id);
+        key.id = local.x;
+        r2 = func_0021E9C0(r1, &key);
+        t30 = r2;
+        if (t30) {
+            if (a->end != a->cap) {
+                if (a->end) *a->end = r2;
+                a->end++;
+            } else {
+                func_001577C8(a, a->end, &t30);
+            }
+        } else {
+            t34 = func_0021E290(D_002AD408(0x7C));
+            if (a->end != a->cap) {
+                if (a->end) *a->end = t34;
+                a->end++;
+            } else {
+                func_001577C8(a, a->end, &t34);
+            }
+        }
     }
-    s0->end = (char*)s0->end + 4;
-    goto L_loop_inc;
-    
-L_full_res2_nonzero:
-    func_001577C8(s0, (s32*)&s0->end, &stack[12]);
-    goto L_loop_inc;
-    
-L_res2_zero:
-    res3 = func_0021E290(D_002AD408(0x7C));
-    stack[13] = res3;
-    if (s0->end == s0->cap) goto L_full_res2_zero;
-    
-L_not_full_res2_zero:
-    stack[13] = (s32)(element + 4);
-    
-L_full_res2_zero:
-    func_001577C8(s0, (s32*)&s0->end, &stack[13]);
-    
-L_loop_inc:
-    s1++;
-    if (s1 < count) goto L_loop;
-    
-L_end:
-    return;
 }

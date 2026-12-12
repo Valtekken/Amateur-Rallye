@@ -1,49 +1,49 @@
-/* func_003D6568: with struct types */ 
-typedef struct {
-    s32 unk4;
-    void *unk0;
-} S_func_003D5D00_arg0;
+typedef struct Buf {
+    void *data;
+    int n;
+    char pad[18];
+    unsigned char flags;
+} Buf;
 
-extern s32 func_003D4D70(s32, s32, s32);
-extern s32 func_003D9E30(void *, s32, s32, s8, s32, s32);
+typedef struct R {
+    Buf *b;
+    int n;
+} R;
 
-void func_003D6568(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
-    S_func_003D5D00_arg0 *p0 = (S_func_003D5D00_arg0 *)arg0;
-    
-    p0->unk4 = 0;
-    
-    if (arg2 <= 0) {
-        /* temp_4 = arg0->unk0; */
-        /* temp_4->unk1A = (u8)(temp_4->unk1A | 2); */
-        /* return arg0; */
-        return;
+extern void func_003D4D70(void *);
+extern int func_003D9E30(void *, char *, int, int, int, int *);
+
+R *func_003D6568(R *r, char *dst, int n, signed char delim) {
+    int local;
+    Buf *b;
+    int ok;
+
+    r->n = 0;
+    if (n <= 0) {
+        r->b->flags |= 2;
+        return r;
     }
-    
-    /* temp_3 = arg0->unk0; */
-    /* temp_2 = temp_3->unk1A; */
-    /* if (temp_2 != 0) */;
-    /*     var_4 = 0; */
-    /*     temp_3->unk1A = (u8)(temp_2 | 2); */
-    /* } else { */
-    /*     temp_5 = temp_3->unk4; */
-    /*     var_4 = 1; */
-    /*     if (temp_5 != 0) */;
-    /*         temp_2_2 = temp_3->unk0; */
-    /*         var_4 = 1; */
-    /*         if (temp_2_2->unk8 == temp_2_2->unk4) */;
-    /*             func_003D4D70(temp_5, temp_5, arg3 << 0x18); */
-    /*             var_4 = 1; */
-    /*         */;
-    /*     */;
-    /* } */
-    /* if (var_4 != 0) */;
-    /*     temp_2_3 = func_003D9E30(arg0->unk0->unk0, arg1, arg2 - 1, arg3, -1, sp); */
-    /*     arg0->unk4 = temp_2_3; */
-    /*     if ((temp_2_3 == 0) && (sp0 == -1)) */;
-    /*         temp_3_2 = arg0->unk0; */
-    /*         temp_3_2->unk1A = (u8)(temp_3_2->unk1A | 3); */
-    /*     */;
-    /* */;
-    /* *(arg1 + arg0->unk4) = 0; */
-    /* return; */
+
+    b = r->b;
+    if (b->flags) {
+        b->flags |= 2;
+        ok = 0;
+    } else {
+        if (b->n && ((int *)b->data)[2] == ((int *)b->data)[1]) {
+            func_003D4D70((void *)b->n);
+        }
+        ok = 1;
+    }
+
+    if (ok) {
+        r->n = func_003D9E30(r->b->data, dst, n - 1, (int)delim, -1, &local);
+        if (r->n == 0) {
+            if (local == -1) {
+                r->b->flags |= 3;
+            }
+        }
+    }
+
+    dst[r->n] = 0;
+    return r;
 }

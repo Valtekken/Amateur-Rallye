@@ -1,44 +1,32 @@
-extern s32 func_00233CA8(void *);
-extern s32 func_00244788(void *);
-extern s32 func_0024F6E0(void **, s32);
+typedef struct { float x, y, z; } V;
+typedef struct { int id; float r; } O;
+typedef struct R { int refs; char *vt; char pad[12]; V *v; } R;
+extern void func_00233CA8(O *);
+extern void func_00244788(void *);
+extern void func_0024F6E0(R **, int);
 
-s32 func_002600B0(void *arg0, void *arg1, void *arg2) {
-    f32 f0, f1, f2, f3, f4, f5, f6, f7;
-    void *sp10;
-    void *temp_ptr;
-    s32 temp_int;
-    s32 (*func_ptr)(void *, s32, void *);
-    s32 result;
+int func_002600B0(void *unused, O *a, void *b) {
+    V x;
+    R *r;
+    R *t1;
+    V *v;
+    float dx, dy, dz, t;
 
-    func_00233CA8(arg1);
-    func_00244788(arg2);
-    func_0024F6E0(&sp10, *(s32 *)arg1);
-    temp_ptr = *(void **)((char *)sp10 + 0x14);
-    f0 = *(f32 *)temp_ptr;
-    f1 = *(f32 *)((char *)temp_ptr + 4);
-    f2 = *(f32 *)((char *)temp_ptr + 8);
-    if (sp10 != NULL) {
-        temp_int = *(s32 *)sp10 - 1;
-        *(s32 *)sp10 = temp_int;
-        if (temp_int == 0) {
-            temp_ptr = *(void **)((char *)sp10 + 4);
-            func_ptr = *(s32 (**)(void *, s32, void *))((char *)temp_ptr + 0xC);
-            func_ptr((char *)temp_ptr + *(s16 *)((char *)temp_ptr + 8), 3, sp10);
-        }
+    func_00233CA8(a);
+    func_00244788(b);
+    func_0024F6E0(&r, a->id);
+    t1 = r;
+    v = t1->v;
+    x.x = v->x;
+    x.y = v->y;
+    x.z = v->z;
+    if (t1 && --t1->refs == 0) {
+        char *vt = t1->vt;
+        ((void (*)(void *, int))*(void **)(vt + 12))((char *)t1 + *(short *)(vt + 8), 3);
     }
-    f3 = f0 - *(f32 *)((char *)arg2 + 0x1C);
-    f4 = f1 - *(f32 *)((char *)arg2 + 0x20);
-    f5 = f2 - *(f32 *)((char *)arg2 + 0x24);
-    f6 = *(f32 *)((char *)arg1 + 4) + *(f32 *)((char *)arg2 + 0x14) + (*(f32 *)((char *)arg2 + 0x18) * 0.5f);
-    f3 = f3 * f3;
-    f4 = f4 * f4;
-    f5 = f5 * f5;
-    f6 = f6 * f6;
-    f3 = f3 + f4;
-    f3 = f3 + f5;
-    result = 1;
-    if (!(f3 < f6)) {
-        result = 0;
-    }
-    return result;
+    dx = x.x - *(float *)((char *)b + 0x1C);
+    dy = x.y - *(float *)((char *)b + 0x20);
+    dz = x.z - *(float *)((char *)b + 0x24);
+    t = a->r + *(float *)((char *)b + 0x14) + (*(float *)((char *)b + 0x18) * 0.5f);
+    return dx * dx + dy * dy + dz * dz < t * t;
 }

@@ -1,6 +1,6 @@
 extern u32 D_0049B9D0[];
 extern void *func_003CA3B0(s32, s32);
-extern s32 func_003C9D98(s32, s32, void *, void *);
+extern s32 func_003C9D98(s32, s32);
 
 s32 func_003CAAB0(s32 arg0, s32 arg1, u8 *arg2) {
     void *obj;
@@ -25,7 +25,7 @@ s32 func_003CAAB0(s32 arg0, s32 arg1, u8 *arg2) {
     } while (i < 6);
     *(s32 *)(p + 4) = 1;
     *(s32 *)(p + 8) = 6;
-    res = func_003C9D98(arg0, arg1, p, dst);
+    res = func_003C9D98(arg0, arg1);
     r = 1;
     if (res != 1) {
         r = 0;

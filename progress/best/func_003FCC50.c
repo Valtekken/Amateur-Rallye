@@ -7,7 +7,6 @@ char *func_003FCC50(s32 arg0, s64 arg1, s32 arg2, s32 arg3, char *arg4, s32 *arg
     s32 var_19;
     s32 var_20 = arg2;
     s64 var_18 = arg1;
-    s64 vv;
     char *temp_19;
     char *var_16;
     u32 var_3, var_4;
@@ -19,8 +18,7 @@ char *func_003FCC50(s32 arg0, s64 arg1, s32 arg2, s32 arg3, char *arg4, s32 *arg
         var_19 = 2;
     }
 
-    vv = var_18;
-    if ((s32)(vv >> 32) < 0) {
+    if (var_18 < 0) {
         var_18 = func_002ABF20(0, var_18);
         *arg4 = '-';
     } else {
@@ -29,7 +27,7 @@ char *func_003FCC50(s32 arg0, s64 arg1, s32 arg2, s32 arg3, char *arg4, s32 *arg
 
     temp_19 = func_003FDF48(arg0, var_18, var_19, var_20, arg5, &sp, &sp.sp4);
 
-    if ((arg6 != 0x67) || (arg3 & 1)) {
+    if (((arg6 != 0x67) && (arg6 != 0x47)) || (arg3 & 1)) {
         var_16 = &temp_19[var_20];
         if (arg6 == 0x66) {
             if ((*temp_19 == '0') && (func_002AC4B0(var_18, 0) != 0)) *arg5 = -var_20 + 1;

@@ -15,6 +15,7 @@ extern u8 D_004A2B78[0x48];
 void func_0030C1B8(void) {
     int i = 0;
     void *var;
+    int dummy[4]; // Force larger stack frame
     
     do {
         D_004A2AE8[i] = 0;

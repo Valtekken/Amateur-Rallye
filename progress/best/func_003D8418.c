@@ -1,71 +1,22 @@
-typedef signed int s32;
-typedef unsigned int u32;
-typedef unsigned long long u64;
-typedef signed long long s64;
-typedef unsigned char u8;
-
-typedef struct Buf {
-    u8 pad0[0x14];
-    u8 *ptr;
-    u8 *end;
-} Buf;
-
+typedef struct Buf { u8 pad0[0x14]; u8 *ptr; u8 *end; } Buf;
 extern s32 func_003D7F50(Buf *buf, u8 c);
-extern void func_003F931C(u8 *dst, u8 *src, s64 n);
+extern void *func_003F931C(void *dst, const void *src, s32 n);
 
-s32 func_003D8418(Buf *arg0, u8 *arg1, u64 arg2) {
-    u64 var_18;
-    u8 *var_17;
-    s64 count;
-    u8 *p;
-
-    var_18 = arg2;
-    var_17 = arg1;
-    if (arg2 == 0) {
-        return 0;
-    }
+s32 func_003D8418(Buf *arg0, u8 *arg1, u32 arg2) {
+    u32 rem = arg2; u32 orig = arg2; u8 *src = arg1; 
+    if (rem == 0) return 0;
     while (1) {
-        s32 avail = arg0->end - arg0->ptr;
-        p = arg0->ptr;
+        s32 avail = arg0->end - arg0->ptr; s64 cnt = 0;
         if (avail > 0) {
-            count = (s64)(s32)avail;
-            if (var_18 < (u64)count) {
-                count = (s64)(s32)(u32)var_18;
-            }
-            if (count >= 0x15) {
-                s64 n = count;
-                func_003F931C(p, var_17, n);
-                var_17 += n;
-                arg0->ptr = p + n;
-            } else {
-                s32 i = (s32)count - 1;
-                if ((s32)count > 0) {
-                    s64 n = (s64)(s32)count;
-                    if (i >= 0) {
-                        do {
-                            *p++ = *var_17++;
-                        } while (--i >= 0);
-                        arg0->ptr = p;
-                    } else {
-                        arg0->ptr = p;
-                    }
-                    count = n;
-                } else {
-                    count = 0;
-                }
-            }
-            var_18 -= (u64)count;
+            cnt = avail;
+            if ((u64)rem < (u64)cnt) cnt = (u32)rem;
+            if (cnt >= 0x15) { func_003F931C(arg0->ptr, src, (s32)cnt); src += cnt; arg0->ptr += cnt; }
+            else if (cnt > 0) { u8 *p=arg0->ptr; s32 i=(s32)cnt; while(--i>=0) *p++=*src++; arg0->ptr=p; }
+            rem -= (u32)cnt;
         }
-        if (var_18 == 0) {
-            break;
-        }
-        {
-            u8 c = *var_17++;
-            if (func_003D7F50(arg0, c) == -1) {
-                break;
-            }
-            var_18--;
-        }
+        if (rem == 0) break;
+        if (func_003D7F50(arg0, *src) == -1) break;
+        src++; rem--;
     }
-    return (s32)(arg2 - var_18);
+    return (s32)(orig - rem);
 }

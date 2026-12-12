@@ -1,16 +1,16 @@
 typedef struct Node {
     struct Node *next;   /* 0x0 */
-    /* 0x4: unknown */
-    void *obj;           /* 0x8 — attached object */
+    char pad[4];         /* 0x4 */
+    void *obj;           /* 0x8 */
 } Node;
 
 typedef struct Obj {
-    /* 0x0: unknown */
+    char pad[4];         /* 0x0 */
     s32 field_4;         /* 0x4 */
 } Obj;
 
 typedef struct Container {
-    Node *head;          /* 0x0 — sentinel */
+    Node *head;          /* 0x0 */
 } Container;
 
 s32 func_00251898(Container *c) {

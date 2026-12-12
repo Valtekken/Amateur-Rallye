@@ -1,4 +1,4 @@
-extern void func_0017B1C8(void *, s32, void *, void *, f32, f32);
+extern void func_0017B1C8(void *, f32, f32, s32, void *, void *);
 extern void func_001C83A8(void *, void *, void *);
 extern char D_0040E8D0[];
 
@@ -15,8 +15,11 @@ void func_0017B038(void *arg0, f32 arg1, f32 arg2) {
     for (i = 0; i < count; i++) {
         sp0[0] = 0.0f; sp0[1] = 0.0f; sp0[2] = 0.0f;
         sp10[0] = 0.0f; sp10[1] = 0.0f; sp10[2] = 0.0f;
-        func_0017B1C8(arg0, i, sp10, sp0, arg1, arg2);
+        func_0017B1C8(arg0, arg1, arg2, i, sp10, sp0);
 
+        extra[0] = sp0[0];
+        extra[1] = sp0[1];
+        extra[2] = sp0[2];
         buf[1] = sp10[1];
         buf[2] = sp10[2];
         buf[3] = sp0[0];
@@ -24,9 +27,6 @@ void func_0017B038(void *arg0, f32 arg1, f32 arg2) {
         buf[5] = sp0[2];
         buf[13] = 0.0f;
         buf[0] = sp10[0];
-        extra[0] = sp0[0];
-        extra[1] = sp0[1];
-        extra[2] = sp0[2];
 
         vec = (char **)D_0040E8D0;
         if (vec[1] != vec[2]) {

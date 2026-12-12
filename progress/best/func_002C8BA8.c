@@ -1,62 +1,56 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    s32 unk0;
+    s32 count;
+    void *unk8;
+    void *entries;
+} InputManager;
 
-M2C_UNK func_001D6D88(s32, s32);                    /* extern */
-M2C_UNK func_001D6D90(s32, s32);                    /* extern */
-s32 func_001D6E40();                                /* extern */
-s32 func_002C74A8(s32, s16, s16);                   /* extern */
-M2C_UNK func_003C9EB0(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_003F9698(M2C_UNK *);                   /* extern */
+extern void func_003F9698(const char *);
+extern void func_003C9EB0(s32, s32);
+extern s32 func_002C74A8(void *, s32, s32);
+extern s32 func_001D6E40(void);
+extern void func_001D6D90(s32, void *);
+extern void func_001D6D88(s32, void *);
+
 extern s32 D_00429038;
-extern M2C_UNK D_00482168;
+extern const char D_00482168[];
 
-s32 func_002C8BA8(void *arg0) {
-    s16 var_18;
-    s16 var_5;
-    s32 var_16;
-    s32 var_20;
-    s32 var_22;
+s32 func_002C8BA8(InputManager *arg0) {
+    InputManager *mgr = arg0;
+    s32 ret = 1;
+    s32 port = 0;
+    s32 slot;
+    s32 entry_idx;
+    s32 port_plus1;
 
-    var_22 = 1;
     func_003F9698(&D_00482168);
-    var_5 = 0;
+
     if (D_00429038 == 0) {
         func_003C9EB0(0, 0);
         D_00429038 = 1;
-        var_5 = 0;
     }
-    var_20 = 0;
-    var_16 = 0 * 0x98;
+
+    entry_idx = 0;
     do {
-        var_18 = 0;
-loop_4:
-        if (func_002C74A8(M2C_FIELD(arg0, s32 *, 0xC) + var_16, var_5, var_18) == 0) {
-            var_22 = 0;
-            var_18 += 1;
-        } else {
-            var_18 += 1;
-            func_001D6D90(func_001D6E40(), M2C_FIELD(arg0, s32 *, 0xC) + var_16);
-            M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
-        }
-        var_16 += 0x98;
-        var_20 += 1;
-        if (var_18 <= 0) {
-            goto loop_4;
-        }
-        var_5 += 1;
-        var_16 = var_20 * 0x98;
-    } while (var_5 < 2);
-    func_001D6D88(func_001D6E40(), M2C_FIELD(arg0, s32 *, 8));
-    return var_22;
+        slot = 0;
+        do {
+            void *entry = (char *)mgr->entries + entry_idx;
+            s32 port_se = (s16)port;
+            s32 slot_se = (s16)slot;
+            if (func_002C74A8(entry, port_se, slot_se) == 0) {
+                ret = 0;
+            } else {
+                func_001D6D90(func_001D6E40(), entry);
+                mgr->count++;
+            }
+            slot++;
+            entry_idx += 0x98;
+        } while (slot <= 0);
+        port++;
+        port_plus1 = port;
+        entry_idx = port * 0x98;
+    } while (port_plus1 < 2);
+
+    func_001D6D88(func_001D6E40(), mgr->unk8);
+    return ret;
 }

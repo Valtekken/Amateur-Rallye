@@ -1,83 +1,76 @@
-/* func_001BE000: based on m2c draft */ 
+extern void func_002B2028(void*);
+extern void D_002AD390(void*);
+extern char D_00472F40[];
+extern char D_004737B0[];
+extern s32 D_0040E618[];
+
+typedef struct { void *begin; void *end; void *cap; } Vec;   /* wrong sizes? adjusted below */
+typedef struct { void **begin; void **end; void **cap; } VecP;
+
 typedef struct {
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk18;
-    void *unk1C;
-    void *unk20;
-    void *unk24;
-    void *unk2C;
-} S_D_00472F40;
+    void *vt;
+    VecP v1;       /* +4 */
+    VecP v2;       /* +0x10 */
+    void *p1C;     /* +0x1C */
+    void *p20;     /* +0x20 */
+    void *p24;     /* +0x24 */
+    void *p28;     /* +0x28 */
+    void *p2C;     /* +0x2C */
+} Obj;
 
-extern void func_002B2028(s32);
-extern void D_002AD390(s32);
+static inline void condDestroy(void *p){
+    char *vt;
+    void (*fn)(void *, s32);
+    s16 offset;
+    if(p==0) return;
+    vt = *(char **)((char *)p + 0xDC);
+    offset = *(s16 *)(vt + 8);
+    fn = *(void (**)(void *, s32))(vt + 0xC);
+    fn((char *)p + offset, 3);
+}
 
-void func_001BE000(s32 arg1) {
-    S_D_00472F40 *this = (S_D_00472F40 *)0;  /* simplified */
-    s32 temp_18;
-    s32 var_16 = 0;
-    s32 temp_6_2;
-    s32 temp_6_3;
-    s32 temp_6_4;
-    s32 temp_6_5;
-    s32 temp_4;
-    s32 temp_4_2;
-    s32 temp_2_7;
-    
-    /* this->unk0 = &D_00472F40; */;
-    
-    temp_18 = (s32)((this->unk8 - this->unk4) >> 2);
-    /* if (temp_18 > 0) */;
-    if (temp_18 > 0) {
+static inline void free4(VecP *v){
+    void *b = v->begin;
+    s32 n = ((u32 *)v->cap - (u32 *)v->begin);   /* capacity in elements */
+    if(n != 0) {
+        if (n * 4 != 0) {
+            func_002B2028(b);
+        } else {
+            *(s32 *)b = D_0040E618[-1];
+            D_0040E618[-1] = (s32)b;
+        }
+    }
+}
+
+void func_001BE000(Obj *arg0, s32 arg1)
+{
+    s32 count;
+    s32 i;
+    void **begin;
+
+    arg0->vt = D_00472F40;
+
+    count = (s32)((char *)arg0->v1.end - (char *)arg0->v1.begin) >> 2;
+    i = 0;
+    if (count > 0) {
+        begin = arg0->v1.begin;
         do {
-            /* temp_6 = *(this->unk4 + (var_16 * 4)) */;
-            /* if (temp_6 != NULL) */;
-            /* temp_2 = temp_6->unkDC; */;
-            /* temp_2->unkC(temp_6 + temp_2->unk8, 3, temp_6) */;
-            var_16 += 1;
-        } while (var_16 < temp_18);
+            condDestroy(begin[i]);
+            i++;
+            begin = arg0->v1.begin;
+        } while (i < count);
     }
-    /* temp_6_2 = this->unk1C; */;
-    /* if (temp_6_2 != NULL) */;
-    /* temp_2_2 = temp_6_2->unkDC; */;
-    /* temp_2_2->unkC(temp_6_2 + temp_2_2->unk8, 3, temp_6_2) */;
-    /* temp_6_3 = this->unk20; */;
-    /* if (temp_6_3 != NULL) */;
-    /* temp_2_3 = temp_6_3->unkDC; */;
-    /* temp_2_3->unkC(temp_6_3 + temp_2_3->unk8, 3, temp_6_3) */;
-    /* temp_6_4 = this->unk24; */;
-    /* if (temp_6_4 != NULL) */;
-    /* temp_2_4 = temp_6_4->unkDC; */;
-    /* temp_2_4->unkC(temp_6_4 + temp_2_4->unk8, 3, temp_6_4) */;
-    /* temp_6_5 = this->unk2C; */;
-    /* if (temp_6_5 != NULL) */;
-    /* temp_2_5 = temp_6_5->unkDC; */;
-    /* temp_2_5->unkC(temp_6_5 + temp_2_5->unk8, 3, temp_6_5) */;
-    /* temp_4 = this->unk10; */;
-    temp_2_7 = (s32)((this->unk18 - temp_4) >> 2);
-    /* if (temp_2_6 != 0) */;
-    if (temp_2_7 != 0) {
-        /* if ((temp_2_7 * 4) != 0) */;
-        func_002B2028(temp_4);
-    } else {
-        /* *temp_4 = D_0040E618.unk-4; */;
-        /* D_0040E618.unk-4 = temp_4; */;
-    }
-    /* temp_4_2 = this->unk4; */;
-    /* temp_2_7 = (s32) (this->unkC - temp_4_2) >> 2; */;
-    /* if (temp_2_7 != 0) */;
-    if (temp_2_7 != 0) {
-        /* if ((temp_2_7 * 4) != 0) */;
-        func_002B2028(temp_4_2);
-    } else {
-        /* *temp_4_2 = D_0040E618.unk-4; */;
-        /* D_0040E618.unk-4 = temp_4_2; */;
-    }
-    /* this->unk0 = &D_004737B0; */;
-    /* if (arg1 & 1) */;
+
+    condDestroy(arg0->p1C);
+    condDestroy(arg0->p20);
+    condDestroy(arg0->p24);
+    condDestroy(arg0->p2C);
+
+    free4(&arg0->v2);
+    free4(&arg0->v1);
+
+    arg0->vt = D_004737B0;
     if (arg1 & 1) {
-        D_002AD390(0);  /* simplified */
+        D_002AD390(arg0);
     }
 }

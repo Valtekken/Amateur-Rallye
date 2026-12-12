@@ -29,6 +29,7 @@ void func_0017C268(void *arg0, void *arg1) {
     f0 = -f3;
     
 L_2B8:
+    f7 = f9 - f1;
     if (f0 <= f9) goto L_2E0;
     
     f0 = -f2;

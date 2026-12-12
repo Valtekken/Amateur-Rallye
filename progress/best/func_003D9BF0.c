@@ -1,39 +1,65 @@
-/* func_003D9BF0: simple char loop */ 
-void func_003D9BF0(s32 arg0, s32 arg1) {
-    s32 var_8 = 0xFF;
-    s32 var_2 = arg0 + 0xFF;
-    s32 var_7 = arg1;
-    s32 var_9 = 0;
-    s32 temp_8;
-    s32 temp_8_2;
-    
-    if (var_7 == 0x5E) {
-        var_9 = 1;
+char *func_003D9BF0(char *buf, char *pat)
+{
+    int c;
+    int include;
+    int flag;
+    int cur;
+    int next;
+    int c_val;
+    char *p;
+    int i;
+
+    c = (unsigned char)pat[0];
+    c_val = c;
+    if (c == 0x5E) {
+        include = 1;
+        pat++;
+        c = (unsigned char)pat[0];
+        c_val = c;
+        pat++;
+    } else {
+        include = 0;
+        pat++;
     }
-    
+
+    i = 0xFF;
+    p = buf + 0xFF;
     do {
-        var_2 = var_2 - 1;
-        *((char *)var_2) = (char)var_9;
-    } while (var_8 >= 0);
-    
-    temp_8 = 1 - var_9;
-    
+        *p = (char)include;
+        i--;
+        p--;
+    } while (i >= 0);
+
+    flag = 1 - include;
+
     for (;;) {
-        if (*((char *)var_7) == 0x2D) {
-            temp_8_2 = *((char *)var_7 + 1);
-            if (temp_8_2 != 0x5D) {
-                if ((s32)temp_8_2 >= var_7) {
-                    var_7 = 0x2D;
-                    goto loop_8;
-                }
-            } else {
-                var_7 = 0x2D;
-                goto loop_8;
+        buf[c_val] = (char)flag;
+        p = pat + 1;
+        cur = (unsigned char)pat[0];
+        if (cur == 0x2D) {
+            next = (unsigned char)p[0];
+            if (next == 0x5D) {
+                c_val = 0x2D;
+                continue;
             }
-            goto loop_9;
+            if ((unsigned char)next < (unsigned char)c_val) {
+                pat = p + 1;
+                c_val = 0x2D;
+                continue;
+            }
+            p += 2;
+            do {
+                c_val++;
+                buf[c_val] = (char)flag;
+            } while (c_val < next);
+            cur = (unsigned char)pat[0];
+            continue;
         }
-loop_9:;
+        pat = p;
+        if (cur == 0)
+            return p - 1;
+        if (cur < 0x2E)
+            ;
+        c_val = cur;
     }
-loop_8:
-    ;
 }

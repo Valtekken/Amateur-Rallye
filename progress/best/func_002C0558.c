@@ -1,67 +1,63 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern s32 func_002C0368(void);
+extern s32 func_002C0370(void);
+extern s32 func_002C0378(void);
+extern s32 func_002C0668(void);
+extern s32 func_002C06A0(s32 *);
 
-s32 func_002C0368();                                /* extern */
-s32 func_002C0370();                                /* extern */
-s32 func_002C0378();                                /* extern */
-s32 func_002C0668();                                /* extern */
-s32 func_002C06A0(s32 *);                           /* extern */
 extern u32 D_00428DD8;
-extern s32 D_00496968;
+extern s32 D_00496968[];
 
 s32 func_002C0558(void) {
-    s8 spF;
-    s32 *var_5;
-    s32 temp_16;
-    s32 temp_16_2;
-    s32 temp_16_3;
-    s32 var_3;
-    s8 *var_2;
-    s8 var_3_2;
-    u32 var_3_3;
+    s8 buf[16];
+    s32 s0;
+    s32 s1;
+    s32 i;
+    s32 ret;
+    s8 *p;
 
-    temp_16 = func_002C0368() & 1;
-    if ((temp_16 & func_002C0370()) == 1) {
-        var_3_2 = 0xF;
-        var_2 = &spF;
-        do {
-            *var_2 = var_3_2;
-            var_3_2 -= 1;
-            var_2 -= 1;
-        } while (var_3_2 >= 0);
-        var_3 = 1 ^ 1;
-        if (1 == 1) {
-            temp_16_2 = (func_002C0668() != 0) ? 0 : 1;
-            var_3 = temp_16_2 ^ 1;
-            if (temp_16_2 == 1) {
-                var_3_3 = 0;
-                if (D_00428DD8 != 0) {
-                    var_5 = &D_00496968;
-                    do {
-                        *var_5 = var_3_3 - 3;
-                        var_3_3 += 1;
-                        var_5 += 4;
-                    } while (var_3_3 < (u32) D_00428DD8);
-                }
-                temp_16_3 = (func_002C06A0(&D_00496968) == 0) ? temp_16_2 : 0;
-                var_3 = temp_16_3 ^ 1;
-                if (temp_16_3 == 1) {
-                    var_3 = (func_002C0378() & 1) ^ 1;
-                }
+    s0 = func_002C0368() & 1;
+    ret = func_002C0370();
+    s0 = s0 & ret;
+    if (s0 != 1) {
+        return -1;
+    }
+
+    *(s32 *)buf = 0;
+    s1 = 1;
+    *(s16 *)buf = 0;
+    i = 15;
+    p = &buf[15];
+    do {
+        *p = (s8)i;
+        i--;
+        p--;
+    } while (i >= 0);
+
+    s0 = s1;
+    if (s0 == 1) {
+        ret = func_002C0668();
+        if (ret != 0) s0 = 0;
+        if (s0 == s1) {
+            s1 = s0;
+            if (D_00428DD8 != 0) {
+                u32 j = 0;
+                s32 *q = D_00496968;
+                u32 count = D_00428DD8;
+                do {
+                    *q = (s32)j - 3;
+                    j++;
+                    q++;
+                } while (j < count);
+            }
+            s0 = 0;
+            ret = func_002C06A0(D_00496968);
+            if (ret == 0) s0 = s1;
+            if (s0 == 1) {
+                s0 = func_002C0378() & 1;
             }
         }
-        return (var_3 == 0) ? 0 : -1;
     }
+
+    if ((s0 ^ 1) == 0) return 0;
     return -1;
 }

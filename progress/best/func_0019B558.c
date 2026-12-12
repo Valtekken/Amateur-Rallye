@@ -1,37 +1,40 @@
-extern void func_001D4040(void *);
-extern s32 D_0044E820;
-extern s32 D_00473A18;
-extern s32 D_00474288;
+extern void func_001D4040(void *, const char *);
+extern char D_0044E820[];
+extern char D_00474288[];
+extern char D_00473A18[];
 
-void func_0019B558(void *arg0) {
-    void *temp_2;
-    void *temp_3;
-    void *temp_4;
+void *func_0019B558(void *arg0) {
+    int *p = (int *)arg0;
+    int *q;
+    int *r;
+    float *f;
 
-    *(s32 *)arg0 = 0;
-    *(s32 **)((char*)arg0 + 4) = (s32 *)&D_00474288;
-    func_001D4040(&D_0044E820);
-    *(s32 *)((char*)arg0 + 0x28) = 0;
-    temp_3 = (char*)arg0 + 0x28;
-    *(s32 **)((char*)arg0 + 4) = (s32 *)&D_00473A18;
-    temp_4 = (char*)arg0 + 0x34;
-    *(s32 *)((char*)temp_3 + 8) = 0;
-    *(s32 *)((char*)temp_3 + 4) = 0;
-    temp_2 = (char*)arg0 + 0x40;
-    *(s32 *)((char*)arg0 + 0x34) = 0;
-    *(s32 *)((char*)temp_4 + 8) = 0;
-    *(s32 *)((char*)temp_4 + 4) = 0;
-    *(s32 *)temp_2 = 1;
-    *(float *)((char*)temp_2 + 0x2C) = 90.0f;
-    *(s32 *)((char*)temp_2 + 4) = 1;
-    *(float *)((char*)temp_2 + 8) = 0.05f;
-    *(float *)((char*)temp_2 + 0x10) = 4.0f;
-    *(float *)((char*)temp_2 + 0x14) = 10.0f;
-    *(float *)((char*)temp_2 + 0x1C) = 0.6f;
-    *(float *)((char*)temp_2 + 0x20) = 6.0f;
-    *(float *)((char*)temp_2 + 0x24) = 2.0f;
-    *(s32 *)((char*)temp_2 + 0x28) = 2;
-    *(float *)((char*)temp_2 + 0xC) = 10.0f;
-    *(float *)((char*)temp_2 + 0x18) = 0.6f;
-    for (;;) {}
+    p[0] = 0;
+    p[1] = (int)D_00474288;
+    func_001D4040(arg0, D_0044E820);
+    p[10] = 0;
+    q = p + 10;
+    p[1] = (int)D_00473A18;
+    r = p + 13;
+    q[1] = 0;
+    q[2] = 0;
+    p[13] = 0;
+    r[1] = 0;
+    r[2] = 0;
+    f = (float *)(p + 16);
+    ((int *)f)[0] = 1;
+    f[11] = 90.0f;
+    ((int *)f)[1] = 1;
+    f[2] = 0.05f;
+    f[4] = 4.0f;
+    f[5] = 10.0f;
+    f[7] = 0.6f;
+    f[8] = 6.0f;
+    f[9] = 2.0f;
+    ((int *)f)[10] = 2;
+    f[3] = 10.0f;
+    f[6] = 0.6f;
+    for (;;) {
+    }
+    return arg0;
 }

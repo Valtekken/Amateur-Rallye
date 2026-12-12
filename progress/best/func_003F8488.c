@@ -3,81 +3,69 @@ struct Unk54 {
     s32 unk20; s32 unk24; s32 unk28; s32 unk2C; s32 unk30; s32 unk34; s32 unk38;
     void (*unk3C)(void *);
 };
+
 struct UnkStruct {
     void *unk0; s32 unk4; s32 unk8; u16 unkC; s16 unkE; void *unk10; s32 unk14; s32 unk18;
     s32 unk1C; s32 unk20; s32 unk24; void *unk28; s32 unk2C; s32 unk30; s32 unk34; s32 unk38;
     s32 unk3C; s32 unk40; s32 unk44; s32 unk48; u32 unk4C; s32 unk50; struct Unk54 *unk54;
 };
+
 extern s32 func_003F82F0(struct Unk54 *, s16, void *);
 extern void *func_003F8A30(struct Unk54 *, s32);
-extern void *func_003F7800;
-extern void *func_003FA4F8;
+extern void func_003F7800(void *);
+extern void func_003FA4F8(void);
 extern s32 func_00403690(s16, void *);
 
 void func_003F8488(struct UnkStruct *arg0) {
-    s16 a1;
-    s32 var17 = 0;
-    u16 v0;
-    u16 v1;
     void *p;
-    s32 s1 = 0;
-    s32 s2 = 0x400;
-    u32 sp4;
+    u32 sp[2];
+    s32 var17 = 0;
+    s32 size = 0x400;
 
-    v1 = arg0->unkC;
-    if (v1 & 0x2) {
+    if (arg0->unkC & 0x2) {
         p = (u8 *)arg0 + 0x43;
         arg0->unk14 = 1;
         arg0->unk10 = p;
         arg0->unk0 = p;
         return;
     }
-    a1 = arg0->unkE;
-    v0 = v1 | 0x800;
-    if (a1 < 0) {
-        var17 = 0;
-        arg0->unkC = v0;
-    } else {
-        if (func_003F82F0(arg0->unk54, a1, &sp4) < 0) {
-            v0 = arg0->unkC | 0x800;
-            arg0->unkC = v0;
-            return;
-        }
-        v0 = v1 | 0x800;
-        s1 = (sp4 & 0xF000);
-        if (s1 == 0x8000) {
-            var17 = (s1 == 0x2000) ? 1 : 0;
-            if (arg0->unk28 == func_003FA4F8) {
-                arg0->unk4C = 0x400;
-                v0 = arg0->unkC | 0x400;
-            } else {
-                v0 = arg0->unkC | 0x800;
-            }
+
+    if (arg0->unkE >= 0) {
+        if (func_003F82F0(arg0->unk54, arg0->unkE, sp) < 0) {
+            arg0->unkC |= 0x800;
         } else {
-            var17 = 0;
-            v0 = arg0->unkC | 0x800;
+            s32 kind = sp[1] & 0xF000;
+            var17 = (kind == 0x2000);
+            if (kind == 0x8000) {
+                if (arg0->unk28 == (void *)func_003FA4F8) {
+                    arg0->unk4C = size;
+                    arg0->unkC |= 0x400;
+                } else {
+                    arg0->unkC |= 0x800;
+                }
+            } else {
+                arg0->unkC |= 0x800;
+            }
         }
-        arg0->unkC = v0;
+    } else {
+        arg0->unkC |= 0x800;
     }
+
     p = func_003F8A30(arg0->unk54, 0x400);
-    if (p == 0) {
-        void *p2 = (u8 *)arg0 + 0x43;
-        arg0->unk10 = p2;
+    if (p == NULL) {
+        p = (u8 *)arg0 + 0x43;
+        arg0->unk10 = p;
         arg0->unk14 = 1;
-        arg0->unkC = arg0->unkC | 0x2;
-        arg0->unk0 = p2;
-        return;
+        arg0->unkC |= 0x2;
+        arg0->unk0 = p;
     } else {
         arg0->unk10 = p;
-        arg0->unk54->unk3C = (void(*)(void*))func_003F7800;
-        arg0->unkC = arg0->unkC | 0x80;
-        arg0->unk14 = 0x400;
+        arg0->unk54->unk3C = func_003F7800;
+        arg0->unkC |= 0x80;
+        arg0->unk14 = size;
         arg0->unk0 = p;
-        if (var17) {
-            if (func_00403690(arg0->unkE, p)) {
-                arg0->unkC = arg0->unkC | 0x1;
-            }
+        if (var17 && func_00403690(arg0->unkE, p)) {
+            arg0->unkC |= 0x1;
         }
-        return;
     }
 }

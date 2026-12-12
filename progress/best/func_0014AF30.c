@@ -11,7 +11,7 @@ void func_0014AF30(A *a,B *b) {
  if (r) {
  v=*(float *)(*(char **)((char *)r+8)+16); v/=1000.0f; v*=3600.0f;
  if (!a->unit) v*=0.621f;
- n=(int)v; if(n<0) { n=-n; if(n==a->value) return; }
+ n=__builtin_abs((int)v);
  if(n!=a->value) {
  p=b->text;
  if(p) {

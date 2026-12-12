@@ -21,10 +21,8 @@ void func_002DA8D8(S002DA068 *arg0, S002DA068 *arg1, S002DA068 *arg2, s32 arg3) 
     S002DA068 *last;
     S002DA068 *p4;
     S002DA068 *p10;
-    s32 count;
 
-    count = (s32)(arg1 - arg0);
-    if (count < 0x11) {
+    if (arg1 - arg0 < 0x11) {
         return;
     }
 
@@ -74,7 +72,7 @@ loop_2:
                 }
             } else {
                 cond = 1;
-                if (!(f2 < last->unk1C)) {
+                if (!(f1 < last->unk1C)) {
                     cond = 0;
                 }
                 if (cond != 0) {
@@ -110,8 +108,7 @@ loop_2:
         }
     }
 
-    count = (s32)(arg1 - arg0);
-    if (count >= 0x11) {
+    if (arg1 - arg0 >= 0x11) {
         goto loop_2;
     }
 }

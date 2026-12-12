@@ -1,8 +1,8 @@
 extern void func_003E0EA0(s32, void*);
 extern void func_003E4F40(void*, s32);
-extern void func_003E4F70(void*);
-extern void func_0040AF58(void);
-extern void func_0040AFA0(void);
+extern int func_003E4F70(void*);
+extern int func_0040AF58(void);
+extern int func_0040AFA0(void);
 
 void func_003E1D20(void *p, s32 a, u32 addr) {
     s32 cmd[8];

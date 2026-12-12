@@ -35,17 +35,18 @@ extern s32 func_004053F8(s32, s32, s32, s32, s32, s32);
 extern s32 sceSifSetDma_2(void *, s32);
 extern u8 D_0049FF00[64];
 
-void func_004063A8(S_arg0_4063A8 *arg0) {
+s32 func_004063A8(S_arg0_4063A8 *arg0) {
     s32 ret;
     s32 var_20 = 0;
     void *var_2;
     s32 var_19;
-    s32 r;
+    s32 spin_x;
     DMAEntry dma[2];
-    volatile u32 spin_x;
+    s32 v1c;
+    u32 shifted;
 
     ret = arg0->func_0x04(arg0->unk_0x24, arg0->unk_0x08, arg0->unk_0x0C);
-    if (ret == 0) {
+    if (ret != 0) {
         var_20 = arg0->unk_0x2C;
     }
 
@@ -59,16 +60,18 @@ void func_004063A8(S_arg0_4063A8 *arg0) {
 
     func_0040AF58();
 
+    shifted = arg0->unk_0x34 >> 16;
     if (arg0->unk_0x34 & 4) {
-        var_2 = func_00405910(D_0049FF00, arg0->unk_0x34 >> 16);
+        var_2 = func_00405910(D_0049FF00, shifted);
     } else {
-        var_2 = func_004058E0(D_0049FF00, arg0->unk_0x34 >> 16);
+        var_2 = func_004058E0(D_0049FF00, shifted);
     }
 
     func_0040AFA0();
 
+    v1c = arg0->unk_0x1C;
     ((S_dma_4063A8 *)var_2)->unk_0x20 = 0x8000000A;
-    ((S_dma_4063A8 *)var_2)->unk_0x1C = arg0->unk_0x1C;
+    ((S_dma_4063A8 *)var_2)->unk_0x1C = v1c;
 
     if (arg0->unk_0x30 != 0) {
         ((S_dma_4063A8 *)var_2)->unk_0x18 = 0;
@@ -76,8 +79,9 @@ void func_004063A8(S_arg0_4063A8 *arg0) {
         } while (func_004053F8(0x80000008, (s32)(u32)var_2, 0x40, ret, arg0->unk_0x28, var_20) == 0);
     } else {
         var_19 = 0;
+        ((S_dma_4063A8 *)var_2)->unk_0x18 = 0;
+        ((S_dma_4063A8 *)var_2)->unk_0x10 = 0;
         if (var_20 > 0) {
-            ((S_dma_4063A8 *)var_2)->unk_0x10 = 0;
             var_19 = 1;
             dma[0].a = ret;
             dma[0].b = arg0->unk_0x28;
@@ -91,13 +95,12 @@ void func_004063A8(S_arg0_4063A8 *arg0) {
         dma[var_19].d = 0;
         var_19++;
 
-        do {
-            r = sceSifSetDma_2(dma, var_19);
-            if (r != 0) break;
-            spin_x = 0x000F0000u;
+        for (;;) {
+            if (sceSifSetDma_2(dma, var_19) != 0) break;
+            spin_x = 0x000F0000;
             do {
-                spin_x += 0xFFFFu;
-            } while (spin_x != 0xFFFFFFFFu);
-        } while (r == 0);
+                spin_x--;
+            } while (spin_x != -1);
+        }
     }
 }

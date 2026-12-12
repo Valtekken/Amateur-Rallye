@@ -1,41 +1,23 @@
-typedef struct {
-    void **begin;
-    void **end;
-    void **limit;
-} Vec;
+extern void func_001CAB58(void *, void **, void **);
+typedef struct { void **begin,**end,**limit; } Vec;
+typedef struct { void **begin,**end; } Arr;
+typedef struct { void *unk0; int unk4; } Elem;
 
-typedef struct {
-    void **begin;
-    void **end;
-} Array;
-
-typedef struct {
-    void *unk0;
-    s32 unk4;
-} Element;
-
-extern void func_001CAB58(void *vec, void **end, void **elem);
-
-void func_00251DF0(void *arg0, void *arg1, Array *arr, Vec *yes, Vec *no) {
-    s32 count = (s32)((u32)arr->end - (u32)arr->begin) >> 2;
-    if (count <= 0) return;
-
-    for (s32 i = 0; i < count; i++) {
-        Element *elem = (Element *)arr->begin[i];
-        if (elem->unk4 == -1) {
-            if (yes->end == yes->limit) {
-                func_001CAB58(yes, yes->end, (void **)&elem);
-            } else {
-                if (yes->end) *yes->end = elem;
-                yes->end = (void **)((u32)yes->end + 4);
-            }
-        } else if (elem->unk4 == 1) {
-            if (no->end == no->limit) {
-                func_001CAB58(no, no->end, (void **)&elem);
-            } else {
-                if (no->end) *no->end = elem;
-                no->end = (void **)((u32)no->end + 4);
-            }
+void func_00251DF0(int a, int b, Arr *arr, Vec *yes, Vec *no) {
+    Vec *dst; int i,n; void *p,*t1,*t2; void **end, **tp;
+    n = (int)((char*)arr->end - (char*)arr->begin); /* wrong byte count? */
+    n = arr->end - arr->begin;
+    for(i=0;i<n;i++) {
+        void **q=arr->begin; q+=i; p=*q;
+        if(((Elem*)p)->unk4 == -1) {
+            t1=p; dst=yes; end=dst->end;
+            if(end==dst->limit) { func_001CAB58(dst,end,&t1); continue; }
+        } else {
+            if(((Elem*)p)->unk4 != 1) { continue; }
+            t2=p; tp=&t2; dst=no; end=dst->end;
+            if(end!=dst->limit) { insert: if(end) *end=p; dst->end++; } else func_001CAB58(dst,end,tp);
+            continue;
         }
+        goto insert;
     }
 }

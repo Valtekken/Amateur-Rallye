@@ -1,18 +1,4 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0 -fno-schedule-insns, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK func_001CF448(f32 *, s32, s32, f32, f32, f32); /* extern */
+extern void func_001CF448(f32 *, s32, s32);
 extern f32 D_004264A0;
 
 s32 func_002509C8(void *arg0, s32 arg1, s32 arg2) {
@@ -43,35 +29,35 @@ s32 func_002509C8(void *arg0, s32 arg1, s32 arg2) {
 
     var_5 = arg1;
     var_6 = arg2;
-    temp_2 = M2C_FIELD(arg0, void **, 0);
-    var_17 = M2C_FIELD(temp_2, void **, 0);
-    var_20 = M2C_FIELD(M2C_FIELD(temp_2, void **, 4), void **, 8);
+    temp_2 = *(void **)arg0;
+    var_17 = *(void **)temp_2;
+    var_20 = *(void **)((char *)*(void **)((char *)temp_2 + 4) + 8);
     if (var_17 != temp_2) {
-        temp_21 = arg0 + 8;
+        temp_21 = (char *)arg0 + 8;
 loop_2:
-        temp_18 = M2C_FIELD(var_17, void **, 8);
-        temp_16 = M2C_FIELD(var_20, void **, 0xC);
-        temp_2_2 = M2C_FIELD(temp_18, void **, 0xC);
-        temp_f2 = M2C_FIELD(temp_16, f32 *, 0) - M2C_FIELD(temp_2_2, f32 *, 0);
-        temp_f1 = M2C_FIELD(temp_16, f32 *, 4) - M2C_FIELD(temp_2_2, f32 *, 4);
-        temp_f5 = M2C_FIELD(arg0, f32 *, 8);
-        temp_f0 = M2C_FIELD(temp_16, f32 *, 8) - M2C_FIELD(temp_2_2, f32 *, 8);
-        temp_f3 = M2C_FIELD(temp_21, f32 *, 8);
-        temp_f4 = M2C_FIELD(temp_21, f32 *, 4);
+        temp_18 = *(void **)((char *)var_17 + 8);
+        temp_16 = *(void **)((char *)var_20 + 0xC);
+        temp_2_2 = *(void **)((char *)temp_18 + 0xC);
+        temp_f2 = *(f32 *)((char *)temp_16 + 0) - *(f32 *)((char *)temp_2_2 + 0);
+        temp_f1 = *(f32 *)((char *)temp_16 + 4) - *(f32 *)((char *)temp_2_2 + 4);
+        temp_f5 = *(f32 *)((char *)arg0 + 8);
+        temp_f0 = *(f32 *)((char *)temp_16 + 8) - *(f32 *)((char *)temp_2_2 + 8);
+        temp_f3 = *(f32 *)((char *)temp_21 + 8);
+        temp_f4 = *(f32 *)((char *)temp_21 + 4);
         sp24 = (temp_f0 * temp_f5) - (temp_f2 * temp_f3);
         sp28 = (temp_f2 * temp_f4) - (temp_f1 * temp_f5);
         sp20 = (temp_f1 * temp_f3) - (temp_f0 * temp_f4);
-        func_001CF448(&sp20, var_5, var_6, temp_f2, temp_f1, temp_f0);
+        func_001CF448(&sp20, var_5, var_6);
         var_6 = 0;
         var_5 = 0;
-        temp_2_3 = M2C_FIELD(arg0, void **, 0);
-        var_3 = M2C_FIELD(temp_2_3, void **, 0);
+        temp_2_3 = *(void **)arg0;
+        var_3 = *(void **)temp_2_3;
         if (var_3 != temp_2_3) {
 loop_4:
-            temp_2_4 = M2C_FIELD(var_3, void **, 8);
+            temp_2_4 = *(void **)((char *)var_3 + 8);
             if ((temp_2_4 != var_20) && (temp_2_4 != temp_18)) {
-                temp_2_5 = M2C_FIELD(temp_2_4, void **, 0xC);
-                temp_f0_2 = (sp20 * M2C_FIELD(temp_2_5, f32 *, 0)) + (sp24 * M2C_FIELD(temp_2_5, f32 *, 4)) + (sp28 * M2C_FIELD(temp_2_5, f32 *, 8)) + -((sp20 * M2C_FIELD(temp_16, f32 *, 0)) + (sp24 * M2C_FIELD(temp_16, f32 *, 4)) + (sp28 * M2C_FIELD(temp_16, f32 *, 8)));
+                temp_2_5 = *(void **)((char *)temp_2_4 + 0xC);
+                temp_f0_2 = (sp20 * *(f32 *)((char *)temp_2_5 + 0)) + (sp24 * *(f32 *)((char *)temp_2_5 + 4)) + (sp28 * *(f32 *)((char *)temp_2_5 + 8)) + -((sp20 * *(f32 *)((char *)temp_16 + 0)) + (sp24 * *(f32 *)((char *)temp_16 + 4)) + (sp28 * *(f32 *)((char *)temp_16 + 8)));
                 if (temp_f0_2 < -D_004264A0) {
                     var_5 += 1;
                 } else if (D_004264A0 < temp_f0_2) {
@@ -82,7 +68,7 @@ loop_4:
                 }
             } else {
 block_12:
-                var_3 = M2C_FIELD(var_3, void **, 0);
+                var_3 = *(void **)var_3;
                 if (var_3 == temp_2_3) {
                     goto block_13;
                 }
@@ -90,9 +76,9 @@ block_12:
             }
         } else {
 block_13:
-            var_17 = M2C_FIELD(var_17, void **, 0);
+            var_17 = *(void **)var_17;
             var_20 = temp_18;
-            if (var_17 == M2C_FIELD(arg0, void **, 0)) {
+            if (var_17 == *(void **)arg0) {
                 goto block_14;
             }
             goto loop_2;

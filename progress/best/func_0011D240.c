@@ -13,6 +13,7 @@ void func_0011D240(void *arg0, void *arg1) {
     s32 key, temp, flag, val, unkc;
     void *p;
     float *v;
+    float *q;
 
     func_003FA310(fmtbuf, D_00447398);
     key = func_001E4280();
@@ -24,9 +25,10 @@ void func_0011D240(void *arg0, void *arg1) {
     v[0] = 1.0f; v[1] = 1.0f; v[2] = 1.0f; v[3] = 1.0f;
     val = flag;
     if (unkc == 0) {
-        sp60[0] = 0.9f; sp60[1] = 0.9f; sp60[2] = 0.9f; sp60[3] = 0.5f;
+        q = sp60;
+        q[0] = 0.9f; q[1] = 0.9f; q[2] = 0.9f; q[3] = 0.5f;
         val = flag ? 3 : 2;
-        v[0] = sp60[0]; v[1] = sp60[1]; v[2] = sp60[2]; v[3] = sp60[3];
+        v[0] = q[0]; v[1] = q[1]; v[2] = q[2]; v[3] = q[3];
     }
     p = *(void**)((char*)arg1 + 4);
     if (p != 0) {

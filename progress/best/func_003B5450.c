@@ -1,79 +1,88 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct S_func_003B5450_arg0 {
+    s32 *ptr;
+} S_func_003B5450_arg0;
 
-s32 D_002AD408(M2C_UNK);                            /* extern */
-M2C_UNK func_00258610(M2C_UNK *, M2C_UNK);          /* extern */
-s32 *func_00258688(s32, s32, s32);                  /* extern */
-M2C_UNK func_00258F20(s32 *, s32, M2C_UNK *);       /* extern */
-M2C_UNK func_00258F50(s32 *, s32, M2C_UNK *);       /* extern */
-M2C_UNK func_003B5A70(M2C_UNK *, s32, void *);      /* extern */
-M2C_UNK func_003B5B20(M2C_UNK *, s32, void *);      /* extern */
+typedef struct S_func_003B5450_arg2 {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+} S_func_003B5450_arg2;
 
-s32 **func_003B5450(s32 **arg0, s32 arg1, void *arg2) {
-    s32 *sp0;
-    M2C_UNK sp10;
-    s32 sp20;
-    s32 sp24;
-    s32 *temp_2;
-    s32 temp_2_2;
-    s32 temp_5;
-    s32 temp_5_2;
-    s32 var_16;
-    s32 var_16_2;
-    void *temp_2_3;
-    void *temp_3;
-    void *temp_3_2;
+typedef struct S_callbacks {
+    char pad[0x90];
+    s16 offset;
+    s16 pad2;
+    s32 (*func)(void *, s32 *);
+} S_callbacks;
 
-    temp_3 = M2C_FIELD(arg2, void **, 8);
-    M2C_FIELD(temp_3, M2C_UNK (**)(void *, s32 *), 0x94)(arg2 + M2C_FIELD(temp_3, s16 *, 0x90), &sp20);
-    temp_3_2 = M2C_FIELD(arg2, void **, 8);
-    M2C_FIELD(temp_3_2, M2C_UNK (**)(void *, s32 *), 0x94)(arg2 + M2C_FIELD(temp_3_2, s16 *, 0x90), &sp24);
-    temp_2 = func_00258688(D_002AD408(0x1C), sp20, sp24);
-    sp0 = temp_2;
-    if (temp_2 != NULL) {
-        *temp_2 += 1;
+extern s32 D_002AD408(s32);
+extern s32 *func_00258688(s32, s32, s32);
+extern s32 func_00258F20(s32 *, s32, s32 *);
+extern s32 func_00258F50(s32 *, s32, s32 *);
+extern s32 func_003B5A70(s32 *, s32, void *);
+extern s32 func_003B5B20(s32 *, s32, void *);
+extern s32 func_00258610(s32 *, s32);
+
+s32 **func_003B5450(s32 **arg0, s32 arg1, S_func_003B5450_arg2 *arg2) {
+    s32 *ref_obj;
+    s32 count1, count2;
+    s32 temp_obj;
+    s32 i;
+    S_callbacks *cb;
+
+    cb = (S_callbacks *)arg2->unk8;
+    
+    // First callback
+    cb->func((void *)((char *)arg2 + cb->offset), &count1);
+    
+    // Second callback
+    cb->func((void *)((char *)arg2 + cb->offset), &count2);
+    
+    // Create object
+    ref_obj = func_00258688(D_002AD408(0x1C), count1, count2);
+    
+    // Save ref_obj to stack (0($sp))
+    if (ref_obj != NULL) {
+        (*ref_obj)++;
     }
-    var_16 = 0;
-    if (sp20 > 0) {
+    
+    // First loop
+    i = 0;
+    if (count1 > 0) {
         do {
-            func_003B5A70(&sp10, arg1, arg2);
-            temp_5 = var_16;
-            var_16 += 1;
-            func_00258F20(sp0, temp_5, &sp10);
-        } while (var_16 < sp20);
+            func_003B5A70(&temp_obj, arg1, arg2);
+            func_00258F20(ref_obj, i, &temp_obj);
+            i++;
+        } while (i < count1);
     }
-    var_16_2 = 0;
-    if (sp24 > 0) {
+    
+    // Second loop
+    i = 0;
+    if (count2 > 0) {
         do {
-            func_003B5B20(&sp10, arg1, arg2);
-            temp_5_2 = var_16_2;
-            var_16_2 += 1;
-            func_00258F50(sp0, temp_5_2, &sp10);
-            func_00258610(&sp10, 2);
-        } while (var_16_2 < sp24);
+            func_003B5B20(&temp_obj, arg1, arg2);
+            func_00258F50(ref_obj, i, &temp_obj);
+            func_00258610(&temp_obj, 2);
+            i++;
+        } while (i < count2);
     }
-    *arg0 = sp0;
-    if (sp0 != NULL) {
-        M2C_FIELD(sp0, s32 *, 0) += 1;
+    
+    *arg0 = ref_obj;
+    
+    if (ref_obj != NULL) {
+        (*ref_obj)++;
     }
-    if (sp0 != NULL) {
-        temp_2_2 = M2C_FIELD(sp0, s32 *, 0) - 1;
-        M2C_FIELD(sp0, s32 *, 0) = temp_2_2;
-        if (temp_2_2 == 0) {
-            temp_2_3 = M2C_FIELD(sp0, void **, 4);
-            M2C_FIELD(temp_2_3, M2C_UNK (**)(void *, M2C_UNK, s32 *), 0xC)(sp0 + M2C_FIELD(temp_2_3, s16 *, 8), 3, sp0);
+    
+    if (ref_obj != NULL) {
+        s32 new_count = *ref_obj - 1;
+        *ref_obj = new_count;
+        if (new_count == 0) {
+            void *cleanup_obj = *(void **)((char *)ref_obj + 4);
+            s16 cleanup_offset = *(s16 *)((char *)cleanup_obj + 8);
+            s32 (*cleanup_func)(void *, s32, s32 *) = *(s32 (**)(void *, s32, s32 *))((char *)cleanup_obj + 0xC);
+            cleanup_func((void *)((char *)cleanup_obj + cleanup_offset), 3, ref_obj);
         }
     }
+    
     return arg0;
 }
