@@ -2,7 +2,7 @@ typedef struct N { struct N *next, *prev; s32 value; } N;
 extern void *func_002B1FC0(s32), *func_003D2910(s32);
 extern void func_002B2028(void *);
 extern void func_00271A28(N **);
-extern void func_00276D00(void *, N **, N *, N *);
+extern void func_00276D00(void *, N **, N *, N *, s32);
 extern s32 func_0024C568(s32, s32);
 
 #define ALLOC(p) do { p = (N *)func_002B1FC0(12); if (!p) p = (N *)func_003D2910(12); } while (0)
@@ -32,7 +32,7 @@ void func_002522B8(void *unused, N **arg1) {
     temp9 = sp0->next;
     sp20 = temp9;
     sp30 = temp9;
-    func_00276D00((void *)slots, &sp30, temp2->next, temp2);
+    func_00276D00((void *)slots, &sp30, temp2->next, temp2, 0);
     func_00271A28(arg1);
     temp5 = *arg1;
     sp10 = sp0->next;

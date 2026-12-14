@@ -1,229 +1,167 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0 -fno-schedule-insns, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+s32 func_002C0CD0(u8 *src, s32 len, u8 *dst, s32 *outSize) {
+    u8 *end;
+    u8 *p;
+    u8 *q;
+    u8 *m;
+    u32 t;
+    u32 mlen;
+    u8 b2;
 
-s32 func_002C0CD0(u8 *arg0, s32 arg1, u8 *arg2, s32 *arg3) {
-    s32 temp_5_2;
-    s32 var_5;
-    s32 var_8_3;
-    u32 temp_10;
-    u32 var_8;
-    u8 *temp_5;
-    u8 *var_4;
-    u8 *var_4_2;
-    u8 *var_5_4;
-    u8 *var_9;
-    u8 temp_2;
-    u8 temp_2_2;
-    u8 temp_2_3;
-    u8 temp_2_4;
-    u8 temp_2_5;
-    u8 temp_3;
-    u8 temp_3_2;
-    u8 temp_3_3;
-    u8 var_8_2;
-    void *temp_4;
-    void *temp_9;
-    void *var_5_2;
-    void *var_5_3;
+    p = src;
+    *outSize = 0;
+    end = src + len;
+    q = dst;
 
-    /* Flowgraph is not reducible, falling back to gotos-only mode. */
-    var_4 = arg0;
-    *arg3 = 0;
-    temp_10 = var_4 + arg1;
-    var_9 = arg2;
-    if ((u8) *var_4 < 0x12U) {
-        goto block_6;
+    if (*p < 0x12) {
+        goto literal_run;
     }
-    var_8 = *var_4 - 0x11;
-    var_4 += 1;
-    if (var_8 < 4U) {
-        goto loop_41;
+    t = *p - 0x11;
+    p++;
+    if (t < 4) {
+        goto small_literal;
     }
-loop_3:
-    temp_2 = *var_4;
-    var_8 -= 1;
-    var_4 += 1;
-    *var_9 = temp_2;
-    var_9 += 1;
-    if (var_8 != 0) {
-        goto loop_3;
+    do {
+        *q++ = *p++;
+        t--;
+    } while (t != 0);
+    goto after_literal;
+
+literal_run:
+    t = *p++;
+    if (t >= 0x10) {
+        goto match;
     }
-    goto block_14;
-block_6:
-    var_8_2 = M2C_FIELD(var_4, u8 *, 0);
-    var_4_2 = var_4 + 1;
-    if (var_8_2 >= 0x10U) {
-        goto block_17;
+    if (t != 0) {
+        goto lit_copy;
     }
-    if (var_8_2 != 0) {
-        goto block_12;
+    if (*p != 0) {
+        goto lit_ext_done;
     }
-    if (M2C_FIELD(var_4, u8 *, 1) != 0) {
-        goto block_11;
+    do {
+        p++;
+        t += 0xFF;
+    } while (*p == 0);
+lit_ext_done:
+    b2 = *p++;
+    t += 0xF;
+    t += b2;
+lit_copy:
+    *q++ = *p++;
+    *q++ = *p++;
+    *q++ = *p++;
+    do {
+        *q++ = *p++;
+        t--;
+    } while (t != 0);
+
+after_literal:
+    t = *p++;
+    if (t >= 0x10) {
+        goto match;
     }
-loop_10:
-    var_4_2 += 1;
-    var_8_2 += 0xFF;
-    if (*var_4_2 == 0) {
-        goto loop_10;
+    b2 = *p++;
+    m = (q - 0x801) - (t >> 2) - (b2 * 4);
+    *q++ = *m++;
+    goto copy2;
+
+match:
+    if (t >= 0x40) {
+        m = (q - 1) - ((t >> 2) & 7) - (*p++ * 8);
+        mlen = (t >> 5) - 1;
+        goto copy_mlen;
     }
-block_11:
-    temp_3 = *var_4_2;
-    var_4_2 += 1;
-    var_8_2 = var_8_2 + 0xF + temp_3;
-block_12:
-    temp_4 = var_4_2 + 1;
-    M2C_FIELD(var_9, u8 *, 0) = M2C_FIELD(var_4_2, u8 *, 0);
-    temp_9 = var_9 + 1;
-    M2C_FIELD(var_9, u8 *, 1) = (u8) M2C_FIELD(var_4_2, u8 *, 1);
-    var_4 = temp_4 + 1 + 1;
-    M2C_FIELD(temp_9, u8 *, 1) = (u8) M2C_FIELD(temp_4, u8 *, 1);
-    var_9 = temp_9 + 1 + 1;
-loop_13:
-    temp_2_2 = *var_4;
-    var_8_2 -= 1;
-    var_4 += 1;
-    *var_9 = temp_2_2;
-    var_9 += 1;
-    if (var_8_2 != 0) {
-        goto loop_13;
+    if (t < 0x20) {
+        goto m16;
     }
-block_14:
-    var_8_2 = M2C_FIELD(var_4, u8 *, 0);
-    var_4_2 = var_4 + 1;
-    if (var_8_2 >= 0x10U) {
-        goto block_17;
+    mlen = t & 0x1F;
+    if (mlen == 0) {
+        if (*p != 0) {
+            goto m32_ext_done;
+        }
+        do {
+            p++;
+            mlen += 0xFF;
+        } while (*p == 0);
+m32_ext_done:
+        b2 = *p++;
+        mlen += 0x1F;
+        mlen += b2;
     }
-    temp_2_3 = M2C_FIELD(var_4, u8 *, 1);
-    var_4 = var_4_2 + 1;
-    temp_5 = ((var_9 - 0x801) - (var_8_2 >> 2)) - (temp_2_3 * 4);
-    var_5_2 = temp_5 + 1;
-    *var_9 = *temp_5;
-    var_9 += 1;
-    goto block_36;
-block_17:
-    if (var_8_2 < 0x40U) {
-        goto block_19;
+    m = (q - 1) - (((u8)*p >> 2) + ((u8)p[1] << 6));
+    p += 2;
+    goto copy_mlen;
+
+m16:
+    if (t < 0x10) {
+        goto short_match;
     }
-    var_5_3 = ((var_9 - 1) - ((var_8_2 >> 2) & 7)) - (*var_4_2 * 8);
-    var_8_3 = (var_8_2 >> 5) - 1;
-    var_4 = var_4_2 + 1;
-    goto block_37;
-block_19:
-    if (var_8_2 < 0x20U) {
-        goto block_25;
+    {
+        u32 flag = t & 8;
+        mlen = t & 7;
+        m = q - (flag << 11);
+        if (mlen == 0) {
+            if (*p != 0) {
+                goto m16_ext_done;
+            }
+            do {
+                p++;
+                mlen += 0xFF;
+            } while (*p == 0);
+m16_ext_done:
+            b2 = *p++;
+            mlen += 7;
+            mlen += b2;
+        }
+        {
+            s32 off = ((u8)*p >> 2) + ((u8)p[1] << 6);
+            p += 2;
+            m = m - off;
+            if (m == q) {
+                goto done;
+            }
+            m = m - 0x4000;
+        }
+        goto copy_mlen;
     }
-    var_8_3 = var_8_2 & 0x1F;
-    if (var_8_3 != 0) {
-        goto block_24;
+
+short_match:
+    b2 = *p++;
+    m = (q - 1) - (t >> 2) - (b2 * 4);
+
+copy2:
+    *q++ = m[0];
+    *q++ = m[1];
+    goto match_tail;
+
+copy_mlen:
+    *q++ = *m++;
+    *q++ = *m++;
+    do {
+        *q++ = *m++;
+        mlen--;
+    } while (mlen != 0);
+
+match_tail:
+    t = (u32)(p[-2] & 3);
+    if (t == 0) {
+        goto literal_run;
     }
-    if (*var_4_2 != 0) {
-        goto block_23;
+
+small_literal:
+    do {
+        *q++ = *p++;
+        t--;
+    } while (t != 0);
+    t = *p++;
+    goto match;
+
+done:
+    *outSize = (s32)(q - dst);
+    if (p == end) {
+        return 0;
     }
-loop_22:
-    var_4_2 += 1;
-    var_8_3 += 0xFF;
-    if (*var_4_2 == 0) {
-        goto loop_22;
+    if ((u32)p < (u32)end) {
+        return -8;
     }
-block_23:
-    temp_3_2 = *var_4_2;
-    var_4_2 += 1;
-    var_8_3 = var_8_3 + 0x1F + temp_3_2;
-block_24:
-    var_4 = var_4_2 + 2;
-    var_5_3 = (var_9 - 1) - (((u8) M2C_FIELD(var_4_2, u8 *, 0) >> 2) + (M2C_FIELD(var_4_2, u8 *, 1) << 6));
-    goto block_37;
-block_25:
-    if (var_8_2 >= 0x10U) {
-        goto block_27;
-    }
-    goto block_35;
-block_27:
-    var_8_3 = var_8_2 & 7;
-    if (var_8_3 != 0) {
-        goto block_33;
-    }
-    if (*var_4_2 != 0) {
-        goto block_32;
-    }
-loop_31:
-    var_4_2 += 1;
-    var_8_3 += 0xFF;
-    if (*var_4_2 == 0) {
-        goto loop_31;
-    }
-block_32:
-    temp_3_3 = *var_4_2;
-    var_4_2 += 1;
-    var_8_3 = var_8_3 + 7 + temp_3_3;
-block_33:
-    temp_5_2 = (var_9 - ((var_8_2 & 8) << 0xB)) - (((u8) M2C_FIELD(var_4_2, u8 *, 0) >> 2) + (M2C_FIELD(var_4_2, u8 *, 1) << 6));
-    var_4 = var_4_2 + 2;
-    if (temp_5_2 == var_9) {
-        goto block_43;
-    }
-    var_5_3 = temp_5_2 - 0x4000;
-    goto block_37;
-block_35:
-    var_4 = var_4_2 + 1;
-    var_5_2 = ((var_9 - 1) - (var_8_2 >> 2)) - (*var_4_2 * 4);
-block_36:
-    M2C_FIELD(var_9, u8 *, 0) = M2C_FIELD(var_5_2, u8 *, 0);
-    M2C_FIELD(var_9, u8 *, 1) = (u8) M2C_FIELD(var_5_2, u8 *, 1);
-    var_9 = var_9 + 1 + 1;
-    goto block_39;
-block_37:
-    M2C_FIELD(var_9, u8 *, 0) = M2C_FIELD(var_5_3, u8 *, 0);
-    var_5_4 = var_5_3 + 1 + 1;
-    M2C_FIELD(var_9, u8 *, 1) = (u8) M2C_FIELD(var_5_3, u8 *, 1);
-    var_9 = var_9 + 1 + 1;
-loop_38:
-    temp_2_4 = *var_5_4;
-    var_8_3 -= 1;
-    var_5_4 += 1;
-    *var_9 = temp_2_4;
-    var_9 += 1;
-    if (var_8_3 != 0) {
-        goto loop_38;
-    }
-block_39:
-    var_8 = M2C_FIELD(var_4, u8 *, -2) & 3;
-    if (var_8 == 0) {
-        goto block_6;
-    }
-loop_41:
-    temp_2_5 = *var_4;
-    var_8 -= 1;
-    var_4 += 1;
-    *var_9 = temp_2_5;
-    var_9 += 1;
-    if (var_8 != 0) {
-        goto loop_41;
-    }
-    var_8_2 = *var_4;
-    var_4_2 = var_4 + 1;
-    goto block_17;
-block_43:
-    *arg3 = var_9 - arg2;
-    if (var_4 == temp_10) {
-        goto block_45;
-    }
-    var_5 = ((u32) var_4 < temp_10) ? -8 : -4;
-    goto block_46;
-block_45:
-    var_5 = 0;
-block_46:
-    return var_5;
+    return -4;
 }

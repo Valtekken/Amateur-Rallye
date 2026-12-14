@@ -15,11 +15,10 @@ void func_00290F88(void *arg0) {
     base_ptr = func_00201350();
     base = *(s32 *)base_ptr + 0x90;
     
-    v0 = b[0];
-    v1 = a[0];
-    tmp0[0] = v1 + v0;
+    v0 = a[0];
+    v1 = b[0];
+    tmp0[0] = v0 + v1;
     
-    b = (f32 *)(p + 0x3C);
     v0 = b[1];
     v1 = a[1];
     tmp0[1] = v1 + v0;

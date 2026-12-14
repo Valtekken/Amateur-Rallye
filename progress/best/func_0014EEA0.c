@@ -18,20 +18,21 @@ extern void func_00205CE0(void *arg0, s32 arg1);
 extern s32 func_00193B60(void);
 extern s32 func_00192398(s32, s32);
 extern s32 func_001189C0(void);
-extern s32 func_003FA310(char *buf, char *fmt, ...);
+extern s32 func_003FA310(char *buf, const char *fmt, ...);
 extern f32 fabsf(f32);
 
 void func_0014EEA0(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
     f32 sp[3];
     char sp10[32];
     u8 *a0 = (u8 *)arg0;
-    void *temp_17;
+    u8 *p = a0 + arg1 * 4;
+    u8 *temp_17;
 
-    *(s32 *)(a0 + arg1 * 4 + 0x74) = arg2;
-    temp_17 = *(void **)(*(u8 **)(a0 + arg1 * 4 + 0xC) + 0x4C);
+    *(s32 *)(p + 0x74) = arg2;
+    temp_17 = *(u8 **)(*(u8 **)(p + 0xC) + 0x4C);
     func_002060F8(temp_17);
     if (arg2 < 0) {
-        return;
+        goto end;
     }
 
     func_002062A8(temp_17, a0 + 0x18);
@@ -52,10 +53,10 @@ void func_0014EEA0(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
             func_00206338(temp_17, D_0048DCE0);
         }
         {
-            u8 *obj = (u8 *)temp_17;
+            u8 *obj = temp_17;
             u8 *vt = *(u8 **)obj;
-            s32 (*fn)(void *, char *) = *(s32 (**)(void *, char *))(vt + 0x14);
-            fn((void *)(obj + *(s16 *)(vt + 0x10)), sp10);
+            void (*fn)(void *, char *) = *(void (**)(void *, char *))(vt + 0x14);
+            fn(obj + *(s16 *)(vt + 0x10), sp10);
         }
         break;
     case 2:
@@ -67,10 +68,10 @@ void func_0014EEA0(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
             func_00206338(temp_17, D_0048DCF0);
         }
         {
-            u8 *obj = (u8 *)temp_17;
+            u8 *obj = temp_17;
             u8 *vt = *(u8 **)obj;
-            s32 (*fn)(void *, char *) = *(s32 (**)(void *, char *))(vt + 0x14);
-            fn((void *)(obj + *(s16 *)(vt + 0x10)), (char *)sp);
+            void (*fn)(void *, char *) = *(void (**)(void *, char *))(vt + 0x14);
+            fn(obj + *(s16 *)(vt + 0x10), (char *)sp);
         }
         break;
     default:
@@ -78,8 +79,8 @@ void func_0014EEA0(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
     }
 
     func_00206338(temp_17, D_0048DCD0);
-    sp[1] = D_0040E60C;
-    sp[0] = D_0040E608;
+    sp[0] = D_0040E60C;
+    sp[1] = D_0040E608;
     *(s32 *)&sp[2] = 0;
     func_002063A0(temp_17, sp);
     func_002062A8(temp_17, a0 + 0x1C);
@@ -87,4 +88,7 @@ void func_0014EEA0(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
         s32 t16 = func_00192398(func_00193B60(), arg2);
         func_00205CE0(temp_17, *(s32 *)((u8 *)(t16 * 0x34 + func_001189C0()) + 0x18));
     }
+
+end:
+    return;
 }

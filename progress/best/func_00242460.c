@@ -1,6 +1,9 @@
 typedef struct { f32 x,y,z; } V;
 typedef struct { V *a,*b; f32 pad[3]; f32 lim; s32 x18, x1c; } S;
 
+extern float func_003F3E80(float);
+float sqrtf(float) __attribute__((alias("func_003F3E80")));
+
 #define TEST(p,q,f1,f2,g1,g2) do { \
     V *pp = (p), *qq = (q); \
     f32 dx = pp->x - qq->x; \

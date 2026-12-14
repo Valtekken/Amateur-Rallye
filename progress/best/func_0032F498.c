@@ -1,129 +1,99 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { u8 d[24]; } Block24;
 
-M2C_UNK func_002C51B8(void *, s32, void *, void *); /* extern */
-M2C_UNK func_002C54D8(void *, s32, u32, s32, M2C_UNK); /* extern */
-M2C_UNK func_002C5A40(void *, s32, s32, s32, M2C_UNK, void *); /* extern */
+typedef struct {
+    s32 f00;
+    f32 f04;
+    u8 *p08;
+    u8 *p0c;
+    u8 *p10;
+    u8 *p14;
+    u8 *p18;
+    s32 pad1c;
+    u8 *p20;
+    u8 *p24;
+    s32 pad28;
+    s32 f2c;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3c;
+    s32 f40;
+} S468;
 
-void func_0032F498(void *arg0, void *arg1) {
-    s32 temp_2;
-    s32 temp_2_2;
-    s32 temp_5;
-    s32 temp_5_3;
-    s32 temp_6;
-    u32 temp_3;
-    u32 temp_4_3;
-    u32 temp_5_2;
-    u32 var_4;
-    u32 var_4_2;
-    void *temp_16;
-    void *temp_16_2;
-    void *temp_4;
-    void *temp_4_2;
-    void *temp_4_4;
-    void *temp_4_5;
-    void *temp_4_6;
-    void *temp_9;
-    void *var_7;
-    void *var_7_2;
+typedef struct {
+    u8 pad[0x468];
+    S468 *p468;
+} Obj;
 
-    if ((u32) ((s32) (M2C_FIELD(arg1, s32 *, 4) - M2C_FIELD(arg1, s32 *, 0)) >> 3) < 0x41U) {
-        temp_16 = M2C_FIELD(arg0, void **, 0x468);
-        temp_2 = (s32) (M2C_FIELD(temp_16, s32 *, 0x24) - M2C_FIELD(temp_16, u32 *, 0x20)) >> 3;
-        var_7 = temp_16 + 0x20;
-        if (temp_2 >= M2C_FIELD(temp_16, s32 *, 0x40)) {
-            M2C_FIELD(temp_16, s32 *, 0x3C) = temp_2;
-            temp_4 = temp_16 + 8;
-            temp_5 = M2C_FIELD(temp_4, s32 *, 4);
-            if (temp_5 != M2C_FIELD(temp_4, s32 *, 8)) {
-                if (temp_5 != 0) {
-                    M2C_ERROR(/* unknown instruction: ldl $v0, 0x33($s0) */);
-                    M2C_ERROR(/* unknown instruction: ldr $v0, 0x2c($s0) */);
-                    M2C_ERROR(/* unknown instruction: ldl $v1, 0x3b($s0) */);
-                    M2C_ERROR(/* unknown instruction: ldr $v1, 0x34($s0) */);
-                    M2C_ERROR(/* unknown instruction: ldl $a2, 0x43($s0) */);
-                    M2C_ERROR(/* unknown instruction: ldr $a2, 0x3c($s0) */);
-                    M2C_ERROR(/* unknown instruction: sdl $v0, 0x7($a1) */);
-                    M2C_ERROR(/* unknown instruction: sdr $v0, ($a1) */);
-                    M2C_ERROR(/* unknown instruction: sdl $v1, 0xf($a1) */);
-                    M2C_ERROR(/* unknown instruction: sdr $v1, 0x8($a1) */);
-                    M2C_ERROR(/* unknown instruction: sdl $a2, 0x17($a1) */);
-                    M2C_ERROR(/* unknown instruction: sdr $a2, 0x10($a1) */);
+typedef struct {
+    s32 a;
+    s32 b;
+} Pair;
+
+void func_002C51B8(void *, s32, void *, void *);
+void func_002C54D8(void *, s32, u32, s32, s32);
+void func_002C5A40(void *, s32, s32, s32, s32, void *);
+
+void func_0032F498(Obj *arg0, Pair *arg1) {
+    S468 *s;
+
+    if ((u32)((arg1->b - arg1->a) >> 3) < 0x41) {
+        s = arg0->p468;
+        if (((s->p24 - s->p20) >> 3) >= s->f40) {
+            s->f3c = (s->p24 - s->p20) >> 3;
+            if (s->p0c != s->p10) {
+                if (s->p0c) {
+                    *(Block24 *)s->p0c = *(Block24 *)&s->f2c;
                 }
-                M2C_FIELD(temp_4, s32 *, 4) = (s32) (M2C_FIELD(temp_4, s32 *, 4) + 0x18);
+                s->p0c = s->p0c + 0x18;
             } else {
-                func_002C51B8(temp_4, temp_5, temp_16 + 0x2C, var_7);
+                func_002C51B8(&s->p08, (s32)s->p0c, &s->f2c, &s->p20);
             }
-            temp_4_2 = temp_16 + 0x14;
-            func_002C54D8(temp_4_2, M2C_FIELD(temp_4_2, s32 *, 4), M2C_FIELD(temp_16, u32 *, 0x20), M2C_FIELD(temp_16, s32 *, 0x24), 0);
-            var_7 = temp_16 + 0x20;
+            func_002C54D8(&s->p14, (s32)s->p18, (u32)s->p20, (s32)s->p24, 0);
         }
-        temp_5_2 = M2C_FIELD(var_7, u32 *, 4);
-        temp_4_3 = M2C_FIELD(temp_16, u32 *, 0x20);
-        temp_9 = temp_16 + 0x14;
-        if (temp_4_3 < temp_5_2) {
-            var_4 = temp_4_3 + 8;
-            do {
-                var_4 += 8;
-            } while (var_4 < temp_5_2);
-        }
-        M2C_FIELD(var_7, u32 *, 4) = (u32) (temp_5_2 - (temp_5_2 - temp_4_3));
-        M2C_FIELD(temp_16, s32 *, 0x34) = 4;
-        M2C_FIELD(temp_16, s32 *, 0x40) = 2;
-        M2C_FIELD(temp_16, s32 *, 0x38) = (s32) ((s32) (M2C_FIELD(temp_9, s32 *, 4) - M2C_FIELD(temp_16, s32 *, 0x14)) >> 3);
-        M2C_FIELD(temp_16, s32 *, 0x30) = (s32) M2C_FIELD(temp_16, s32 *, 0);
-        M2C_FIELD(temp_16, f32 *, 0x2C) = (f32) M2C_FIELD(temp_16, f32 *, 4);
-        temp_4_4 = M2C_FIELD(arg0, void **, 0x468) + 0x20;
-        func_002C5A40(temp_4_4, M2C_FIELD(temp_4_4, s32 *, 4), M2C_FIELD(arg1, s32 *, 0), M2C_FIELD(arg1, s32 *, 4), 0, temp_9);
-        temp_16_2 = M2C_FIELD(arg0, void **, 0x468);
-        temp_2_2 = (s32) (M2C_FIELD(temp_16_2, s32 *, 0x24) - M2C_FIELD(temp_16_2, u32 *, 0x20)) >> 3;
-        var_7_2 = temp_16_2 + 0x20;
-        if (temp_2_2 >= M2C_FIELD(temp_16_2, s32 *, 0x40)) {
-            M2C_FIELD(temp_16_2, s32 *, 0x3C) = temp_2_2;
-            temp_4_5 = temp_16_2 + 8;
-            temp_5_3 = M2C_FIELD(temp_4_5, s32 *, 4);
-            if (temp_5_3 != M2C_FIELD(temp_4_5, s32 *, 8)) {
-                if (temp_5_3 != 0) {
-                    M2C_ERROR(/* unknown instruction: ldl $v0, 0x33($s0) */);
-                    M2C_ERROR(/* unknown instruction: ldr $v0, 0x2c($s0) */);
-                    M2C_ERROR(/* unknown instruction: ldl $v1, 0x3b($s0) */);
-                    M2C_ERROR(/* unknown instruction: ldr $v1, 0x34($s0) */);
-                    M2C_ERROR(/* unknown instruction: ldl $a2, 0x43($s0) */);
-                    M2C_ERROR(/* unknown instruction: ldr $a2, 0x3c($s0) */);
-                    M2C_ERROR(/* unknown instruction: sdl $v0, 0x7($a1) */);
-                    M2C_ERROR(/* unknown instruction: sdr $v0, ($a1) */);
-                    M2C_ERROR(/* unknown instruction: sdl $v1, 0xf($a1) */);
-                    M2C_ERROR(/* unknown instruction: sdr $v1, 0x8($a1) */);
-                    M2C_ERROR(/* unknown instruction: sdl $a2, 0x17($a1) */);
-                    M2C_ERROR(/* unknown instruction: sdr $a2, 0x10($a1) */);
+        {
+            u8 *end = s->p24;
+            u8 *cur = s->p20;
+            s32 diff = end - cur;
+            if (cur < end) {
+                u8 *p = cur + 8;
+                while (p < end) {
+                    p += 8;
                 }
-                M2C_FIELD(temp_4_5, s32 *, 4) = (s32) (M2C_FIELD(temp_4_5, s32 *, 4) + 0x18);
-            } else {
-                func_002C51B8(temp_4_5, temp_5_3, temp_16_2 + 0x2C, var_7_2);
             }
-            temp_4_6 = temp_16_2 + 0x14;
-            func_002C54D8(temp_4_6, M2C_FIELD(temp_4_6, s32 *, 4), M2C_FIELD(temp_16_2, u32 *, 0x20), M2C_FIELD(temp_16_2, s32 *, 0x24), 0);
-            var_7_2 = temp_16_2 + 0x20;
+            s->p24 = end - diff;
         }
-        temp_3 = M2C_FIELD(var_7_2, u32 *, 4);
-        var_4_2 = M2C_FIELD(temp_16_2, u32 *, 0x20);
-        temp_6 = temp_3 - var_4_2;
-        if (var_4_2 < temp_3) {
-            do {
-                var_4_2 += 8;
-            } while (var_4_2 < temp_3);
+        s->f34 = 4;
+        s->f40 = 2;
+        s->f38 = (s->p18 - s->p14) >> 3;
+        s->f30 = s->f00;
+        *(f32 *)&s->f2c = s->f04;
+        func_002C5A40(&s->p20, (s32)s->p24, arg1->a, arg1->b, 0, &s->p14);
+
+        s = arg0->p468;
+        if (((s->p24 - s->p20) >> 3) >= s->f40) {
+            s->f3c = (s->p24 - s->p20) >> 3;
+            if (s->p0c != s->p10) {
+                if (s->p0c) {
+                    *(Block24 *)s->p0c = *(Block24 *)&s->f2c;
+                }
+                s->p0c = s->p0c + 0x18;
+            } else {
+                func_002C51B8(&s->p08, (s32)s->p0c, &s->f2c, &s->p20);
+            }
+            func_002C54D8(&s->p14, (s32)s->p18, (u32)s->p20, (s32)s->p24, 0);
         }
-        M2C_FIELD(var_7_2, u32 *, 4) = (u32) (temp_3 - temp_6);
+        {
+            u8 *end = s->p24;
+            u8 *cur = s->p20;
+            s32 diff = end - cur;
+            if (cur < end) {
+                u8 *p = cur + 8;
+                while (p < end) {
+                    p += 8;
+                }
+            }
+            s->p24 = end - diff;
+        }
     }
 }

@@ -1,57 +1,74 @@
-extern s32 func_00231290(s32, void *, f32 *, f32, f32, f32);
-extern f32 func_003F3E80(f32, f32, f32);
+typedef struct { float x; float y; float z; } V;
+typedef struct { float x; float y; float z; float w; } V4;
 
-typedef struct { f32 f0; f32 f4; f32 f8; f32 fC; } Arg1;
-typedef struct { f32 f0; f32 f4; f32 f8; f32 fC; f32 f10; f32 f14; } Arg2;
+extern void func_00231290(void *arg0, V *arg1, V *arg2);
+extern float func_003F3E80(float);
 
-s32 func_00232070(s32 arg0, void *arg1, void *arg2) {
-    Arg1 *a1 = (Arg1 *)arg1;
-    Arg2 *a2 = (Arg2 *)arg2;
-    f32 f8 = a1->f0;
-    f32 f11 = a1->f4;
-    f32 f13 = a1->f8;
-    f32 f5 = a2->f0;
-    f32 f7 = a2->f4;
-    f32 f10 = a2->f8;
-    f32 f6 = a2->fC;
-    f32 temp_f24 = (f13 * f5) - (f8 * f10);
-    f32 temp_f23 = (f8 * f7) - (f11 * f5);
-    f32 temp_f14 = temp_f24 * temp_f24;
-    f32 temp_f12 = temp_f23 * temp_f23;
-    f32 temp_f22 = (f11 * f10) - (f13 * f7);
-    f32 temp_f4 = temp_f22 * temp_f22;
-    f32 var_f25 = 0.0f;
-    f32 var_f20, var_f21;
-    if ((temp_f14 < temp_f12) && (temp_f4 < temp_f12) && (temp_f12 > 0.0f)) {
-        var_f20 = -((f5 * f6) - (f8 * f10)) / temp_f23; // need check
-        var_f21 = -((f11 * f6) - (f7 * f10)) / temp_f23;
-    } else if (temp_f4 < temp_f14) {
-        var_f20 = 0.0f;
-        if (temp_f14 > 0.0f) {
-            var_f25 = ((f5 * f6) - (f8 * f10)) / temp_f14;
-            var_f21 = ((f13 * f6) - (f10 * f10)) / temp_f14; // wrong offsets
+float sqrtf(float x) { return func_003F3E80(x); }
+
+void *func_00232070(void *arg0, V4 *arg1, V4 *arg2) {
+    float a1x = arg1->x;
+    float a1y = arg1->y;
+    float a1z = arg1->z;
+    float a1w = arg1->w;
+    float a2x = arg2->x;
+    float a2y = arg2->y;
+    float a2z = arg2->z;
+    float a2w = arg2->w;
+
+    float cy = a1z * a2x - a1x * a2z;
+    float cz = a1x * a2y - a1y * a2x;
+    float cy2 = cy * cy;
+    float cz2 = cz * cz;
+    float cx = a1y * a2z - a1z * a2y;
+    float cx2 = cx * cx;
+
+    float bx;
+    float by;
+    float bz;
+
+    if (cy2 < cz2 && cx2 < cz2 && 0.0f < cz2) {
+        bz = 0.0f;
+        by = -((a2x * a1w) - (a1x * a2w)) / cz;
+        bx = -((a1y * a2w) - (a2y * a1w)) / cz;
+    } else if (cx2 < cy2) {
+        by = 0.0f;
+        if (0.0f < cy2) {
+            bz = ((a2x * a1w) - (a1x * a2w)) / cy;
+            bx = ((a1z * a2w) - (a2z * a1w)) / cy;
         } else {
-            // block_8
+            bx = 0.0f;
+            bz = 0.0f;
         }
     } else {
-        var_f21 = 0.0f;
-        if (temp_f4 > 0.0f) {
-            var_f25 = -((f7 * f6) - (f11 * f10)) / temp_f22;
-            var_f20 = -((f13 * f6) - (f10 * f10)) / temp_f22;
+        bx = 0.0f;
+        if (0.0f < cx2) {
+            bz = -((a2y * a1w) - (a1y * a2w)) / cx;
+            by = -((a1z * a2w) - (a2z * a1w)) / cx;
         } else {
-            var_f20 = 0.0f;
-            var_f21 = 0.0f;
-            var_f25 = 0.0f;
+            by = 0.0f;
+            bx = 0.0f;
+            bz = 0.0f;
         }
     }
-    f32 var_f0 = temp_f4 + temp_f14;
-    // unknown instruction c1 0xc0004
-    if (var_f0 != var_f0) {
-        var_f0 = func_003F3E80(var_f0 + temp_f12, f13, temp_f14);
+
+    {
+        float len2 = (cx2 + cy2) + cz2;
+        float inv;
+        V a;
+        V b;
+
+        inv = __builtin_sqrtf(len2);
+
+        b.x = bx;
+        b.y = by;
+        b.z = bz;
+        a.x = cx / inv;
+        a.y = cy / inv;
+        a.z = cz / inv;
+
+        func_00231290(arg0, &a, &b);
     }
-    f32 sp10 = var_f21;
-    f32 sp14 = var_f20;
-    f32 sp18 = var_f25;
-    func_00231290(arg0, &sp10, &temp_f22, temp_f24 / var_f0, temp_f14 / var_f0, temp_f23 / var_f0);
+
     return arg0;
 }

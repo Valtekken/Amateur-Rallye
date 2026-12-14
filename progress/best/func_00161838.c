@@ -24,17 +24,10 @@ void func_00161838(void *arg0, s32 arg1)
     elem = vec + ((*((s32 *) (vec - 0x10))) * 0x70);
     if (vec != elem)
     {
-      elem -= 0x70;
-      for (;;)
-      {
-        func_00262D58(elem, 0);
-        if (p->vec == elem)
-        {
-          break;
-        }
+      do {
         elem -= 0x70;
-      }
-
+        func_00262D58(elem, 0);
+      } while (p->vec != elem);
     }
     D_002AD530(p->vec - 0x10);
   }

@@ -1,34 +1,25 @@
-extern unsigned char D_0046FC60[];
-extern unsigned char D_0046FC70[];
-extern unsigned char D_0046FC78[];
-extern unsigned char D_0046FC88[];
+extern void func_001D4040(void *, const char *);
 extern unsigned char D_004700C8[];
-extern unsigned char D_00473C90[];
 extern unsigned char D_00473D90[];
-void func_001E2460(void *, s32);
-void func_001E2510(void *, const char *, void *);
-void func_001E25B0(void *, const char *, void *);
-void func_001D4040(void *, const char *);
-void func_00182550(s32 arg0, s32 arg1, s32 arg2);
-void *func_001825E0(void *arg0);
-void *func_00184E38(void *arg0)
+void *func_00184E38(s32 *p)
 {
-  char sp[16];
-  u8 *new_var2;
-  int new_var;
-  func_001D4040(sp, (const char *) D_004700C8);
-  *((s32 *) (((u8 *) arg0) + 0)) = -1;
-  new_var2 = (u8 *) arg0;
-  *((s32 *) (((u8 *) arg0) + 4)) = *((s32 *) sp);
-  *((s32 *) (((u8 *) arg0) + 8)) = (s32) D_00473D90;
-  *((s32 *) (((u8 *) arg0) + 0xC)) = 1;
-  *((s32 *) (((u8 *) arg0) + 0x38)) = 0;
-  new_var = 0x18;
-  *((s32 *) (((u8 *) arg0) + new_var)) = (*((s32 *) (((u8 *) arg0) + 0x1C)) = 0);
-  *((s32 *) (((u8 *) arg0) + 0x28)) = (*((s32 *) (((u8 *) arg0) + 0x24)) = 0);
-  *((s32 *) (((u8 *) arg0) + 0x2C)) = 0;
-  *((s32 *) (((u8 *) arg0) + 0x20)) = 1;
-  *((s32 *) (((u8 *) arg0) + 0x34)) = (*((s32 *) (((u8 *) arg0) + 0x30)) = 0);
-  return arg0;
+    s32 k[4];
+    s32 one = 1;
+    s32 name;
+    func_001D4040(k, (const char *) D_004700C8);
+    name = k[0];
+    p[0] = -1;
+    p[1] = name;
+    p[2] = (s32) D_00473D90;
+    p[14] = 0;
+    p[6] = 0;
+    p[7] = 0;
+    p[10] = 0;
+    p[9] = 0;
+    p[11] = 0;
+    p[8] = one;
+    p[12] = 0;
+    p[13] = 0;
+    p[3] = one;
+    return p;
 }
-

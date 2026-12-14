@@ -13,8 +13,8 @@ extern float D_00426508[];
 
 typedef struct { void *begin, *end, *cap; } Vec3;
 typedef struct { float x, y, z; int w, id; } Elem;
-typedef struct { int count; Elem elems[63]; } Alloc;
-typedef struct LoopCtx { unsigned char _0[8]; float negv[4]; void *sp_18; void *sp_1c; void *sp_20; void *sp_24; void *sp_28; } LoopCtx;
+typedef struct { int count; int pad[3]; Elem elems[64]; } Alloc;
+typedef struct LoopCtx { float negv[4]; void *p_slot; void *q_slot; void *sp_18; void *sp_1c; void *sp_20; void *sp_24; void *sp_28; } LoopCtx;
 
 static inline void *alloc4(int bytes){
     if (bytes) { void *p = func_002B1FC0(bytes); if (p) return p; return func_003D2910(bytes); }
@@ -23,87 +23,86 @@ static inline void *alloc4(int bytes){
 static inline void dealloc(void *ptr, int n){
     if (n) { if (n * 4) func_002B2028(ptr); else { *(void **)ptr = (void *)D_0040E618[-1]; D_0040E618[-1] = (unsigned int)ptr; } }
 }
-static inline void push_back(Vec3 *v, void *value){
+static inline void push_back(Vec3 *v, void **value){
     if ((unsigned char *)v->end != (unsigned char *)v->cap) {
-        if ((unsigned char *)v->end) *(void **)v->end = value;
+        if (v->end) *(void **)v->end = *value;
         v->end = (unsigned char *)v->end + 4;
     } else {
-        func_0026FE08(v, v->end, &value);
+        func_0026FE08(v, v->end, value);
     }
 }
 
 void func_00239848(Vec3 *arg0) {
     LoopCtx ctx;
-    void *a, *b, *cur, *v;
-    void *last, *dst, *curptr;
+    void *a, *it, *v, *last, *dst, *begin, *end, *nw;
+    void **resp;
+    Vec3 *g, *vec, *w, *v1;
+    Alloc *alloc;
+    Elem *p, *q;
+    float fx, fy, fz;
+    int n, need, bytes, i, off;
     a = *(void **)arg0;
-    b = *(void **)a;
+    it = *(void **)a;
+    ctx.sp_20 = it;
     ctx.sp_1c = arg0;
-    ctx.sp_20 = b;
-    if (b == a) return;
+    if (it == a) return;
     do {
-        cur = *(void **)((unsigned char *)b + 8);
-        ctx.sp_24 = cur;
-        v = *(void **)((unsigned char *)cur + 0x24);
-        if (v != 0 && func_00239BB8(arg0, cur, 1)) {
-            Vec3 *g = (Vec3 *)D_004264C0;
-            unsigned char *pv = D_004264C4;
+        ctx.sp_24 = *(void **)((unsigned char *)ctx.sp_20 + 8);
+        v = *(void **)((unsigned char *)ctx.sp_24 + 0x24);
+        if (v != 0 && func_00239BB8(ctx.sp_1c, ctx.sp_24, 1)) {
+            g = (Vec3 *)D_004264C0;
             ctx.sp_18 = 0;
-            if (*(void **)((unsigned char *)g + 4) == *(void **)(pv + 4)) {
-                Alloc *alloc = (Alloc *)D_002AD5A8(0x510);
-                Elem *p = alloc->elems;
-                Vec3 *vec = (Vec3 *)((unsigned char *)g + 4);
-                Vec3 *vec2 = (Vec3 *)((unsigned char *)g + 0x1C);
-                ctx.sp_28 = (void *)((unsigned char *)&ctx + 0x14);
-                ctx.sp_18 = p;
+            resp = &ctx.sp_18;
+            if (*(void **)((unsigned char *)g + 4) == *(void **)(D_004264C4 + 4)) {
+                alloc = (Alloc *)D_002AD5A8(0x510);
+                vec = (Vec3 *)((unsigned char *)g + 4);
+                ctx.sp_28 = &ctx.q_slot;
+                p = alloc->elems;
                 alloc->count = 0x40;
-                { int i = 0x3F; Elem *q = p; do {
-                    q->x = D_00426508[0]; q->y = D_00426508[1]; q->z = D_00426508[2]; q->w = 0; q->id = -1; q++;
+                fx = D_00426508[0]; fy = D_00426508[1]; fz = D_00426508[2];
+                q = p; i = 0x3F;
+                do {
+                    q->x = fx; q->y = fy; q->z = fz; q->w = 0; q->id = -1; q++;
                     i--;
-                } while (i != -1); }
-                push_back(vec2, p);
-                {
-                    int n = ((int)vec->end - (int)g->end) >> 2;
-                    int need = n + 0x40;
-                    unsigned int cap = (unsigned int)((int)vec->cap - (int)g->end) >> 2;
-                    if (cap < (unsigned int)need) {
-                        int bytes = need << 2;
-                        void *nw = alloc4(bytes);
-                        func_003F93CC(nw, g->end, n << 2);
-                        dealloc(g->end, ((int)vec->cap - (int)g->end) >> 2);
-                        vec->cap = (unsigned char *)nw + bytes;
-                        vec->end = (unsigned char *)nw + (n << 2);
-                        g->end = nw;
-                    }
+                } while (i != -1);
+                ctx.p_slot = p;
+                push_back((Vec3 *)((unsigned char *)g + 0x1C), &ctx.p_slot);
+                begin = *(void **)((unsigned char *)g + 4);
+                end = vec->end;
+                n = ((int)end - (int)begin) >> 2;
+                need = n + 0x40;
+                if (((unsigned int)((int)vec->cap - (int)begin) >> 2) < (unsigned int)need) {
+                    bytes = need << 2;
+                    nw = alloc4(bytes);
+                    func_003F93CC(nw, begin, n << 2);
+                    dealloc(vec->begin, ((int)vec->cap - (int)vec->begin) >> 2);
+                    vec->end = (unsigned char *)nw + (n << 2);
+                    vec->begin = nw;
+                    vec->cap = (unsigned char *)nw + bytes;
                 }
-                { int i = 0x3F; Elem *q = p; do {
-                    push_back(vec, q);
-                    q++; i--;
-                } while (i >= 0); }
+                w = vec;
+                off = 0; i = 0x3F;
+                do {
+                    ctx.q_slot = (unsigned char *)ctx.p_slot + off;
+                    push_back(w, ctx.sp_28);
+                    off += 0x14; i--;
+                } while (i >= 0);
             }
-            {
-                Vec3 *v1 = (Vec3 *)((unsigned char *)g + 4);
-                v1->end = (unsigned char *)v1->end - 4;
-                last = *(void **)v1->end;
-                ctx.sp_18 = last;
-                push_back((Vec3 *)((unsigned char *)g + 0x10), ctx.sp_18);
-            }
-            {
-                ctx.negv[0] = -*(float *)((unsigned char *)v + 0);
-                ctx.negv[1] = -*(float *)((unsigned char *)v + 4);
-                ctx.negv[2] = -*(float *)((unsigned char *)v + 8);
-                dst = ctx.sp_18;
-                *(float *)((unsigned char *)dst + 0) = ctx.negv[0];
-                *(float *)((unsigned char *)dst + 4) = ctx.negv[1];
-                *(float *)((unsigned char *)dst + 8) = ctx.negv[2];
-                *(float *)((unsigned char *)dst + 0xC) = -*(float *)((unsigned char *)v + 0xC);
-                curptr = ctx.sp_24;
-                *(void **)((unsigned char *)curptr + 0x1C) = dst;
-            }
+            v1 = (Vec3 *)((unsigned char *)g + 4);
+            v1->end = (unsigned char *)v1->end - 4;
+            last = *(void **)v1->end;
+            ctx.sp_18 = last;
+            push_back((Vec3 *)((unsigned char *)g + 0x10), resp);
+            ctx.negv[0] = -*(float *)((unsigned char *)v + 0);
+            ctx.negv[1] = -*(float *)((unsigned char *)v + 4);
+            ctx.negv[2] = -*(float *)((unsigned char *)v + 8);
+            dst = ctx.sp_18;
+            *(float *)((unsigned char *)dst + 0) = ctx.negv[0];
+            *(float *)((unsigned char *)dst + 4) = ctx.negv[1];
+            *(float *)((unsigned char *)dst + 8) = ctx.negv[2];
+            *(float *)((unsigned char *)dst + 0xC) = -*(float *)((unsigned char *)v + 0xC);
+            *(void **)((unsigned char *)ctx.sp_24 + 0x1C) = dst;
         }
-        b = *(void **)b;
-        ctx.sp_20 = b;
-        cur = *(void **)((unsigned char *)b + 8);
-        ctx.sp_24 = cur;
-    } while (b != ctx.sp_20);
+        ctx.sp_20 = *(void **)ctx.sp_20;
+    } while (ctx.sp_20 != *(void **)ctx.sp_1c);
 }

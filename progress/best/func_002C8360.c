@@ -13,31 +13,34 @@ typedef struct {
     u64 unk_30;
 } S_func_002C8360;
 
-void func_002C8360(S_func_002C8360 *arg0, u8 arg1, s32 arg2) {
-    s32 idx;
-    u8 *entry;
+void func_002C8360(S_func_002C8360 *arg0, s32 arg1, s32 arg2) {
+    S_func_002C8360 *self = arg0;
+    s32 ch = arg1;
+    s32 v;
 
-    if (arg0->unk_20 == 0)
+    if (self->unk_20 == 0)
         return;
     if (D_00428F98 == 0)
         return;
-    if (!(arg0->unk_30 & ((u64)0x8000 << 20)))
+    if (!(self->unk_30 & ((u64)0x8000 << 20)))
         return;
 
-    idx = (arg0->unk_16 + arg0->unk_14) * 6;
-    entry = D_0049AE40 + idx;
-    if (entry[1] == arg1) {
-        if (entry[0] == (arg2 ? 1 : 0))
-            return;
-    }
-
+    v = 1;
+    if (arg2 == 0)
+        v = 0;
+    if (D_0049AE40[(self->unk_16 + self->unk_14) * 6 + 1] != ch)
+        goto store;
+    if (D_0049AE40[(self->unk_16 + self->unk_14) * 6] != v)
+        goto store;
+    return;
+store:
     if (arg2) {
-        entry[0] = 1;
+        D_0049AE40[(self->unk_16 + self->unk_14) * 6] = 1;
     } else {
-        entry[0] = 0;
+        D_0049AE40[(self->unk_16 + self->unk_14) * 6] = 0;
     }
-    D_0049AE40[(arg0->unk_16 + arg0->unk_14) * 6 + 1] = arg1;
-    func_003CAAB0(arg0->unk_14, arg0->unk_16,
-                  D_0049AE40 + (arg0->unk_14 + arg0->unk_16) * 6,
-                  D_0049AE40 + arg0->unk_16 * 6);
+    D_0049AE40[(self->unk_16 + self->unk_14) * 6 + 1] = ch;
+    func_003CAAB0(self->unk_14, self->unk_16,
+                  D_0049AE40 + (self->unk_14 + self->unk_16) * 6,
+                  D_0049AE40 + self->unk_16 * 6);
 }

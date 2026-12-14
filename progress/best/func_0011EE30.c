@@ -28,16 +28,15 @@ void func_0011EE30(G *arg0) {
     s32 v;
     u32 *d = D_0044DBA0, *pf;
 
-    i = 0;
     v = func_001E4280();
     func_001D4040(buf, D_00444B30);
     func_001E3D10(v, buf, 1);
     a[8] = (u32)d;
     a[0] = 0; a[1] = 0; a[2] = 0; a[3] = 0; a[4] = 0; a[5] = 0;
-    func_00152688(a);
     a[3] = 1;
+    func_00152688(a);
     pf = &a[3];
-    do {
+    for (i = 0; i < 10; i++) {
         u32 p = a[1];
         t60 = i;
         if (p != a[2]) {
@@ -46,8 +45,7 @@ void func_0011EE30(G *arg0) {
         } else {
             func_00152720(a, (void *)p, &t60);
         }
-        i++;
-    } while (i < 10);
+    }
     func_00152918(a, &t64);
     func_00191C50(func_00193B60(), 0x1C);
     func_00191FD0(func_00193B60(), 1);

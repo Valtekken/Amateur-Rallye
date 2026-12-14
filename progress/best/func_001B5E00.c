@@ -7,6 +7,9 @@ extern void func_001B25D8(void *, void *, s32);
 extern void func_001B28C0(void *, void *, s32);
 extern void func_001B2B90(void *, s32, f32);
 
+extern float func_003F3E80(float);
+float sqrtf(float) __attribute__((alias("func_003F3E80")));
+
 void func_001B5E00(void *a0, void *a1) {
     f32 s00,s04,s08,s10,s14,s18,s20,s24,s28,s30,s34,s38,s40,s44,s48;
     u8 *self = (u8*)a0;

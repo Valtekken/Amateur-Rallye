@@ -1,77 +1,44 @@
-typedef struct { f32 x, y, z; } vec3_t;
+typedef struct { f32 x, y, z; } V3;
+extern f32 func_003F3E80(f32);
 
-typedef struct {
-    u8 pad[0x48];
-    f32 unk48;
-} obj_t;
-
-extern f32 func_003F3E80(f32 x);
-
-void func_002854B0(void *arg0, vec3_t *arg1, vec3_t *arg2, vec3_t *arg3, vec3_t *arg4) {
-    f32 f20;
-    f32 f21;
-    f32 dx, dy, dz;
-    f32 d2, d2e, inv;
-    f32 scale;
-    f32 dot;
-    f32 abs_f21;
-    obj_t *obj = (obj_t *)arg0;
-
-    dx = arg3->x - arg4->x;
-    dy = arg3->y - arg4->y;
-    dz = arg3->z - arg4->z;
-    d2 = dx * dx + dy * dy + dz * dz;
-
-    if (!(f20 == f20)) {
-        f20 = func_003F3E80(d2);
-    }
-
-    d2e = dx * dx + dy * dy + 1.1920929e-7f * 1.1920929e-7f;
-
-    if (d2e <= 1.1920929e-7f) {
-        dx = 0.0f;
-        dy = 0.0f;
-        f21 = f20;
-        dot = 0.0f;
+void func_002854B0(void *arg0, V3 *arg1, V3 *arg2, V3 *arg3, V3 *arg4) {
+    V3 sp0, sp10, sp20;
+    f32 f20, f21;
+    f32 f12;
+    sp0 = *arg1;
+    sp10.x = arg4->x - arg3->x;
+    sp10.y = arg4->y - arg3->y;
+    sp10.z = arg4->z - arg3->z;
+    f12 = sp10.x*sp10.x + sp10.y*sp10.y + sp10.z*sp10.z;
+    /* sqrt */
+    if (f20 == f20) { } else f20 = func_003F3E80(f12);
+    f21 = f20;
+    if (sp10.x*sp10.x + sp10.y*sp10.y + sp10.z*sp10.z <= 1.1920929e-7f) {
+        sp10.x = 0; sp10.y = 0; sp10.z = 0;
     } else {
-        inv = 1.0f / func_003F3E80(d2e);
-        dx *= inv;
-        dy *= inv;
-        dot = dy * inv;
+        f32 inv = 1.0f / func_003F3E80(f12);
+        sp10.x *= inv; sp10.y *= inv; sp10.z *= inv;
     }
-
-    if (!(0.0f < dot)) {
-        f21 = -f20;
+    {
+        f32 d = sp10.x*0.0f + sp10.y*1.0f + sp10.z*0.0f;
+        if (!(0.0f < d)) f21 = -f20;
     }
-
-    abs_f21 = f21 >= 0.0f ? f21 : -f21;
-
-    if (obj->unk48 < abs_f21) {
-        if (arg2->x <= f21) {
-            f21 = obj->unk48 - 0.1f;
-        }
+    if (*(f32*)((char*)arg0+0x48) < ((f21>=0)?f21:-f21)) {
+        if (0.0f <= f21) f21 = f21; else f21 = -*(f32*)((char*)arg0+0x48);
     }
-
-    f32 vx = arg1->x - arg2->x;
-    f32 vy = arg1->y - arg2->y;
-    f32 vz = arg1->z - arg2->z;
-
-    d2 = vx * vx + vy * vy + vz * vz;
-
-    if (d2 <= 1.1920929e-7f) {
-        vx = 0.0f;
-        vy = 0.0f;
-        vz = 0.0f;
-    } else {
-        inv = 1.0f / func_003F3E80(d2);
-        vx *= inv;
-        vy *= inv;
-        vz *= inv;
+    sp20.x = sp0.x - arg2->x;
+    sp20.y = sp0.y - arg2->y;
+    sp20.z = sp0.z - arg2->z;
+    f12 = sp20.x*sp20.x + sp20.y*sp20.y + sp20.z*sp20.z;
+    if (f12 <= 1.1920929e-7f) { sp20.x=0; sp20.y=0; sp20.z=0; }
+    else {
+        f32 inv = 1.0f / func_003F3E80(f12);
+        sp20.x*=inv; sp20.y*=inv; sp20.z*=inv;
     }
-
-    scale = obj->unk48 - f21;
-
-    arg1->x = arg2->x + vx * scale;
-    arg1->y = arg2->y + vy * scale;
-    arg1->z = arg2->z + vz * scale;
+    {
+        f32 s = *(f32*)((char*)arg0+0x48) - f21;
+        arg1->x = arg2->x + sp20.x*s;
+        arg1->y = arg2->y + sp20.y*s;
+        arg1->z = arg2->z + sp20.z*s;
+    }
 }

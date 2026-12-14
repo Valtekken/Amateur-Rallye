@@ -1,63 +1,82 @@
-extern f32 func_003F2BD0(s32, s32, f32, f32, f32, f32);
-extern f32 func_003F3038(s32, s32, f32, f32, f32, f32);
+extern f32 func_003F2BD0(f32);
+extern f32 func_003F3038(f32);
 extern f32 D_0048B7A4;
 
-f32 func_003F4A70(f32 fparg0, f32 fparg1) {
-    s32 i0 = *(s32 *)&fparg0;
-    s32 i1 = *(s32 *)&fparg1;
-    s32 temp_4 = i0 & 0x7FFFFFFF;
-    s32 temp_5 = i1 & 0x7FFFFFFF;
-    s32 temp_16 = ((u32)i0 >> 0x1F) | ((i1 >> 0x1E) & 2);
-    f32 var_f0 = fparg0;
-    f32 var_3;
-    s32 temp_2;
+f32 func_003F4A70(f32 y, f32 x) {
+    s32 ix = *(s32 *)&x;
+    s32 iy = *(s32 *)&y;
+    s32 ay = ix & 0x7FFFFFFF;
+    s32 ax = iy & 0x7FFFFFFF;
+    s32 m;
+    f32 fy = y;
+    f32 r;
+    s32 t;
 
-    if (temp_5 > 0x7F800000 || temp_4 > 0x7F800000) {
-        return var_f0 + fparg1;
+    if (ay > 0x7F800000 || ax > 0x7F800000) {
+        return x + y;
     }
-    if (i1 == 0x3F800000) {
-        return func_003F2BD0(temp_4, temp_5, fparg0, fparg1, fparg1, var_f0);
+    if (ix == 0x3F800000) {
+        return func_003F2BD0(y);
     }
-    if (temp_4 == 0) {
-        if (temp_16 == 2) return 3.1415925f;
-        if (temp_16 == 3) return -3.1415925f;
-        return var_f0;
-    }
-    if (temp_5 == 0) {
-        return (i0 < 0) ? -1.5707964f : 1.5707964f;
-    }
-    if (temp_5 == 0x7F800000) {
-        if (temp_4 == temp_5) {
-            switch (temp_16) {
-            case 0: return 0.7853982f;
-            case 1: return -0.7853982f;
-            case 2: return 2.3561945f;
-            case 3: return -2.3561945f;
-            }
+    m = ((u32)iy >> 31) | ((ix >> 30) & 2);
+    if (ax == 0) {
+        if (m == 2) return 3.1415927410125732f;
+        if (m < 3) {
+            if (m >= 0) return fy;
         } else {
-            switch (temp_16) {
-            case 0: return 0.0f;
-            case 1: return D_0048B7A4;
-            case 2: return 3.1415925f;
-            case 3: return -3.1415925f;
+            if (m == 3) return -3.1415927410125732f;
+        }
+    } else {
+        if (ay == 0) {
+            if (iy >= 0) {
+                return 1.5707963705062866f;
+            }
+            return -1.5707963705062866f;
+        }
+        if (ay == 0x7F800000) {
+            if (ax == ay) {
+                switch (m) {
+                case 0: return 0.7853981852531433f;
+                case 1: return -0.7853981852531433f;
+                case 2: return 2.356194496154785f;
+                case 3: return -2.356194496154785f;
+                }
+            } else {
+                switch (m) {
+                case 0: return 0.0f;
+                case 1: return D_0048B7A4;
+                case 2: return 3.1415927410125732f;
+                case 3: return -3.1415927410125732f;
+                }
             }
         }
+        if (ax == 0x7F800000) {
+            if (iy >= 0) {
+                return 1.5707963705062866f;
+            }
+            return -1.5707963705062866f;
+        }
+
+        t = (ax - ay) >> 23;
+        if (t >= 0x3D) {
+            r = 1.5707963705062866f;
+        } else if (ix < 0 && t < -0x3C) {
+            r = 0.0f;
+        } else {
+            r = func_003F2BD0(func_003F3038(fy / x));
+        }
+
+        switch (m) {
+        case 1:
+            *(s32 *)&r ^= 0x80000000;
+            /* fallthrough */
+        case 0:
+            return r;
+        case 2:
+            return 3.1415927410125732f - (r - 1.5099579961139355e-7f);
+        default:
+            return (r - 1.5099579961139355e-7f) - 3.1415927410125732f;
+        }
     }
-    if (temp_4 == 0x7F800000) {
-        return (i0 < 0) ? -1.5707964f : 1.5707964f;
-    }
-    temp_2 = (s32)(temp_4 - temp_5) >> 0x17;
-    if (temp_2 >= 0x3D) {
-        var_3 = 1.5707965f;
-    } else if (i1 < 0 || temp_2 >= -0x3C) {
-        var_3 = func_003F2BD0(0, 0, fparg0, fparg1, fparg1, var_f0 / fparg1);
-    } else {
-        var_3 = 0.0f;
-    }
-    switch (temp_16) {
-    case 1: *(s32 *)&var_3 = *(s32 *)&var_3 ^ 0x80000000; /* fallthrough */
-    case 0: return var_3;
-    case 2: return 3.1415925f - (var_3 - 0.00000015099579f);
-    default: return (var_3 - 0.00000015099579f) - 3.1415925f;
-    }
+    return fy;
 }

@@ -37,10 +37,11 @@ void *func_0026B818(Obj *arg0, s32 arg1, void *arg2) {
     f32 *d2 = arg0->unk70;
     f32 *s3 = src + 12;
     f32 *d3 = arg0->unk80;
+    s32 one = 1;
 
     func_0026B6B8(arg0, (void *)arg1, 0);
-    arg0->unk4C = 1;
     arg0->unk18 = D_0047A0C0;
+    arg0->unk4C = one;
     arg0->unk1C = 0;
     arg0->unk20 = 0;
     arg0->unk24 = 0;

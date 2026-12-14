@@ -1,42 +1,95 @@
-extern void func_002B2028(u32);
-extern void func_001B22F8(u32, u32);
-extern u32 D_0040E618[];
-extern u32 D_00473168[];
-inline static void dispose(u32 begin, s32 n, u32 elem) {
-  if (n != 0) {
-    if (n * elem) func_002B2028(begin);
-    else { *(u32 *)begin = D_0040E618[-1]; D_0040E618[-1] = begin; }
-  }
+extern void func_002B2028(void *);
+extern void func_001B22F8(void *, s32);
+extern char D_0040E618[];
+extern char D_00473168[];
+
+typedef struct { char *begin; char *end; char *cap; } Vec;
+
+static inline void free_2c(Vec *v) {
+    char *p = v->begin;
+    char *e = v->end;
+    char *b;
+    char *c;
+    s32 n;
+    if (p < e) {
+        do { p += 0x2C; } while (p < e);
+    }
+    b = v->begin;
+    c = v->cap;
+    n = (s32)((u32)(c - b) * 0xBA2E8BA3) >> 2;
+    if (n != 0) {
+        if (n * 0x2C) {
+            func_002B2028(b);
+        } else {
+            char *q = D_0040E618;
+            *(void **)b = *(void **)(q - 4);
+            *(void **)(q - 4) = b;
+        }
+    }
 }
-inline static void free44(u32 vec) {
-  u32 begin = *(u32 *)vec, end = *(u32 *)(vec + 4), cap;
-  s32 n; u32 p;
-  if (begin < end) { p = begin; do { p += 0x2C; } while (p < end); }
-  cap = *(u32 *)(vec + 8);
-  n = (s32)((u32)(cap - begin) * 0xBA2E8BA3) >> 2;
-  dispose(begin, n, 0x2C);
+
+static inline void free_38(Vec *v) {
+    char *p = v->begin;
+    char *e = v->end;
+    char *b;
+    char *c;
+    s32 n;
+    if (p < e) {
+        do { p += 0x38; } while (p < e);
+    }
+    b = v->begin;
+    c = v->cap;
+    n = (s32)((u32)(c - b) * 0xB6DB6DB7) >> 3;
+    if (n != 0) {
+        if (n * 0x38) {
+            func_002B2028(b);
+        } else {
+            char *q = D_0040E618;
+            *(void **)b = *(void **)(q - 4);
+            *(void **)(q - 4) = b;
+        }
+    }
 }
-inline static void free56(u32 vec) {
-  u32 begin = *(u32 *)vec, end = *(u32 *)(vec + 4), cap;
-  s32 n; u32 p;
-  if (begin < end) { p = begin; do { p += 0x38; } while (p < end); }
-  cap = *(u32 *)(vec + 8);
-  n = (s32)((u32)(cap - begin) * 0xB6DB6DB7) >> 3;
-  dispose(begin, n, 0x38);
+
+static inline void free_4(Vec *v) {
+    char *p = v->begin;
+    char *e = v->end;
+    char *b;
+    char *c;
+    s32 n;
+    if (p < e) {
+        do { p += 4; } while (p < e);
+    }
+    b = v->begin;
+    c = v->cap;
+    n = (s32)(c - b) >> 2;
+    if (n != 0) {
+        if (n << 2) {
+            func_002B2028(b);
+        } else {
+            char *q = D_0040E618;
+            *(void **)b = *(void **)(q - 4);
+            *(void **)(q - 4) = b;
+        }
+    }
 }
-inline static void free4(u32 vec) {
-  u32 begin = *(u32 *)vec, end = *(u32 *)(vec + 4), cap;
-  s32 n; u32 p;
-  if (begin < end) { p = begin; do { p += 4; } while (p < end); }
-  cap = *(u32 *)(vec + 8);
-  n = (s32)(cap - begin) >> 2;
-  dispose(begin, n, 4);
-}
-void func_001B30C8(u32 A, u32 arg1) {
-  *(u32 *)(A + 0xDC) = (u32)D_00473168;
-  free44(A + 0x108);
-  free56(A + 0xF8);
-  free56(A + 0xEC);
-  free4(A + 0xE0);
-  func_001B22F8(A, arg1);
+
+void func_001B30C8(void *obj, s32 arg1) {
+    char *o = (char *)obj;
+    Vec *v108 = (Vec *)(o + 0x108);
+    Vec *vf8;
+    Vec *vec;
+    Vec *ve0;
+
+    *(void **)(o + 0xDC) = D_00473168;
+    free_2c(v108);
+
+    vf8 = (Vec *)(o + 0xF8);
+    vec = (Vec *)(o + 0xEC);
+    ve0 = (Vec *)(o + 0xE0);
+    free_38(vf8);
+    free_38(vec);
+    free_4(ve0);
+
+    func_001B22F8(obj, arg1);
 }

@@ -12,8 +12,8 @@ judge accepted them as matches.
 - **Compiler:** ee-gcc-2.95.2
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 8603 matching function(s), 3729 best attempt(s)
-- **Completion:** 8,603 / 12,145 functions (70.8%). 460 set aside, excluded from completion.
+- **Progress:** 8757 matching function(s), 3575 best attempt(s)
+- **Completion:** 8,757 / 12,139 functions (72.1%). 466 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder

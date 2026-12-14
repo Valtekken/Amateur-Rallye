@@ -1,55 +1,47 @@
-typedef struct {
-  u32 *data;
-  void *ptr4;
-  s32 cap;
-  s32 count;
-  s32 val10;
-} Inner;
-typedef struct { char pad[0x14]; Inner *in; } Outer;
-extern volatile s32 D_0043C000;
-extern u8 D_1678[];
+typedef struct { u32 *data; void *allocation; int capacity, count, tag; } Buf;
+extern int D_0043C000;
+extern void *D_002AD5A8(int);
 extern void D_002AD530(void *);
-extern void *D_002AD5A8(s32, u32);
-extern void *func_003F931C(void *, void *, s32, void *);
-static inline void append(Inner *s, u32 val) { s->data[s->count++] = val; }
+extern void func_003F931C(void *, void *, int);
+extern char D_1678[];
 
-void func_00317770(Outer *arg0, void *arg1, void *arg2) {
-  Inner *s = arg0->in;
-  s32 i = s->count;
-  u32 need, size, shift, alloc, cap, one;
-  s32 aligned;
-  u32 *last;
-  if ((s32)(s->cap - i) < 0x28) {
-    need = i + 0x48;
-    D_0043C000 = s->val10;
-    shift = 0;
-    one = 1;
-    if (one < need) {
-      do { shift++; } while ((u32)(1 << shift) < need);
+typedef struct Obj {
+    u8 pad[0x14];
+    Buf *buf;
+} Obj;
+
+void func_00317770(Obj *arg0, void *arg1, void *arg2) {
+    Buf *p = arg0->buf;
+
+    if (p->capacity - p->count < 0x28) {
+        unsigned want = p->count + 0x48;
+        int shift = 0, size, capacity;
+        void *raw;
+        u32 *aligned;
+        D_0043C000 = p->tag;
+        while ((unsigned)(1 << shift) < want) shift++;
+        size = 1 << shift;
+        capacity = size - 32;
+        raw = D_002AD5A8(size * 4);
+        aligned = (u32 *)(((u32)raw + 127) & ~127);
+        if (p->count > 0) func_003F931C(aligned, p->data, p->count * 4);
+        if (p->allocation) D_002AD530(p->allocation);
+        p->allocation = raw;
+        p->data = aligned;
+        p->capacity = capacity;
+        D_0043C000 = 0;
     }
-    size = 1 << shift;
-    cap = size - 0x20;
-    alloc = (u32)D_002AD5A8(size * 4, need);
-    aligned = (alloc + 0x7F) & 0xFFFFFF80;
-    if (s->count > 0) func_003F931C((void *)aligned, s->data, s->count << 2, 0);
-    if (!s->ptr4) s->ptr4 = (void *)alloc;
-    else { D_002AD530(s->ptr4); s->ptr4 = (void *)alloc; }
-    s->data = (u32 *)aligned;
-    s->cap = cap;
-    D_0043C000 = 0;
-  }
-  append(s, 0x10000009);
-  append(s, 0);
-  append(s, 0x01000404);
-  last = s->data + s->count;
-  append(s, 0x6C088000);
-  func_003F931C(s->data + s->count, arg1, 0x40, last);
-  s->count += 0x10;
-  func_003F931C(s->data + s->count, arg2, 0x40, s->data + s->count);
-  i = s->count;
-  s->count = i + 0x10;
-  append(s, ((u32)&D_1678 >> 3) | 0x14000000);
-  append(s, 0);
-  append(s, 0);
-  append(s, 0);
+
+    p->data[p->count++] = 0x10000009;
+    p->data[p->count++] = 0;
+    p->data[p->count++] = 0x01000404;
+    p->data[p->count++] = 0x6C088000;
+    func_003F931C((u32 *)((p->count << 2) + (u32)p->data), arg1, 0x40);
+    p->count += 0x10;
+    func_003F931C((u32 *)((p->count << 2) + (u32)p->data), arg2, 0x40);
+    p->count += 0x10;
+    p->data[p->count++] = ((u32)D_1678 >> 3) | 0x14000000;
+    p->data[p->count++] = 0;
+    p->data[p->count++] = 0;
+    p->data[p->count++] = 0;
 }

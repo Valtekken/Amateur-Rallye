@@ -4,7 +4,7 @@ extern void func_00205CE0(void *, int);
 extern void func_002062A8(void *, void *, void *, void *, void *, void *, void *, void *);
 extern void func_0021E540(void *, void *);
 
-int func_0028EDB0(void *arg0, void *arg1, float f12, float f13)
+int func_0028EDB0(void *arg0, void *arg1, void *arg2, float f12, float f13)
 {
     float m0[4];
     float m1[4];
@@ -15,14 +15,15 @@ int func_0028EDB0(void *arg0, void *arg1, float f12, float f13)
     void *a2, *v1, *a3, *v0, *t0, *t1, *t2, *t3;
     float one, f0, f1, f2;
 
-    if (arg0 != 0) {
-        obj = *(void **)((char *)arg0 + 0x4C);
+    (void)arg0;
+    if (arg1 != 0) {
+        obj = *(void **)((char *)arg1 + 0x4C);
         if (obj != 0) {
             t[1] = 0.0f;
             goto L;
         }
         obj = func_00205BF8(D_002AD408(0x90));
-        func_0021E540(arg0, obj);
+        func_0021E540(arg1, obj);
         t[1] = 0.0f;
     L:
         a2 = t;
@@ -100,7 +101,7 @@ int func_0028EDB0(void *arg0, void *arg1, float f12, float f13)
         *(float *)((char *)t3 + 4) = ((float *)v0)[1];
         *(float *)((char *)t3 + 8) = ((float *)v0)[2];
         *(float *)((char *)t3 + 12) = ((float *)v0)[3];
-        func_002062A8(obj, arg1, a2, a3, t0, t1, t2, t3);
+        func_002062A8(obj, arg2, a2, a3, t0, t1, t2, t3);
         func_00205CE0(obj, 0);
         return 1;
     }

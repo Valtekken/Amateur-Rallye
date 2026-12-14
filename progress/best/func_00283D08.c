@@ -15,29 +15,31 @@ void func_00283D08(S0 *arg0, S1 *arg1, f32 f20) {
 
     q = arg1->q;
     r = *(Sq **)((char *)arg0->p + 0x50);
-    if (f20 != f20) {
-        f20 = func_003F3E80(r, (char *)q + 0x50,
-              (q->b0 - r->b0) * (q->b0 - r->b0) +
-              (q->b4 - r->b4) * (q->b4 - r->b4) +
-              (q->b8 - r->b8) * (q->b8 - r->b8));
-    }
-    q = arg1->q;
-    r = *(Sq **)((char *)arg0->p + 0x50);
-    sp[1] = 0.0f;
-    sp[0] = q->b0 - r->b0;
-    v = q->b8 - r->b8;
-    sp[2] = v;
-    if (sp[0] * sp[0] + sp[1] + v * v <= 1.1920929e-7f) {
-        sp[0] = sp[1];
-        sp[2] = sp[1];
-    } else {
-        if (v != v) {
-            v = func_003F3E80(r, (char *)q + 0x50, sp[0] * sp[0] + sp[1] + v * v);
+    {
+        f32 len2 = (q->b0 - r->b0) * (q->b0 - r->b0) +
+                   (q->b4 - r->b4) * (q->b4 - r->b4) +
+                   (q->b8 - r->b8) * (q->b8 - r->b8);
+        if (f20 != f20) {
+            f20 = func_003F3E80(r, (char *)q + 0x50, len2);
         }
-        inv = 1.0f / v;
-        sp[0] = sp[0] * inv;
-        sp[1] = sp[1] * inv;
-        sp[2] = sp[2] * inv;
+        q = arg1->q;
+        r = *(Sq **)((char *)arg0->p + 0x50);
+        sp[1] = 0.0f;
+        sp[0] = q->b0 - r->b0;
+        v = q->b8 - r->b8;
+        sp[2] = v;
+        if (sp[0] * sp[0] + sp[1] + v * v <= 1.1920929e-7f) {
+            sp[0] = sp[1];
+            sp[2] = sp[1];
+        } else {
+            if (v != v) {
+                v = func_003F3E80(r, (char *)q + 0x50, sp[0] * sp[0] + sp[1] + v * v);
+            }
+            inv = 1.0f / v;
+            sp[0] = sp[0] * inv;
+            sp[1] = sp[1] * inv;
+            sp[2] = sp[2] * inv;
+        }
     }
     q = arg1->q;
     q->a0 = sp[0];

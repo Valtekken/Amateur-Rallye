@@ -8,7 +8,7 @@ extern void *D_0040E618[];
 void func_00220248(s32 arg0) {
     s32 i, n, cnt, k, j, t;
     u8 *base, *node, *sp0, *sp4, *item, *p, *q;
-    s32 sp8;
+    s32 sp8, pad_0x20[8]; /* stack padding */
     sp0 = NULL; sp4 = NULL; sp8 = 0;
     n = I(func_00201350(), 0x10);
     for (i = 0; i < n; i++) {

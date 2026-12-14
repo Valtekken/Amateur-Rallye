@@ -1,17 +1,35 @@
-typedef struct { u8 pad[0x30]; s32 f30; } A18;
-typedef struct { u8 pad[0x18]; A18 *f18; A18 *f1C; } A;
-typedef struct { u8 pad[0xC]; A **fieldC; A **field10; } B;
-
-s32 func_00254558(void *arg0, B *arg1) {
-    A **start = arg1->fieldC;
-    A **end = arg1->field10;
-    s32 cnt = (s32)(end - start);
-    s32 i;
-    if (cnt <= 0) return 1;
-    for (i = 0; i < cnt; i++) {
-        A *a = start[i];
-        if (a->f18->f30 != 0) return 0;
-        if (a->f1C->f30 != 0) return 0;
+s32 func_00254558(void *arg0, void *arg1)
+{
+    s32 **start = *(s32 ***)((char *)arg1 + 0xC);
+    s32 **end = *(s32 ***)((char *)arg1 + 0x10);
+    s32 i = 0;
+    s32 n = (s32)(end - start);
+    int new_var;
+    s32 **p;
+    s32 *elem;
+    s32 *qa;
+    s32 *qb;
+    new_var = 0;
+    if (n > new_var)
+    {
+        p = start;
+        do
+        {
+            elem = *p;
+            qa = *(s32 **)((char *)elem + 0x18);
+            if (*(s32 *)((char *)qa + 0x30) != 0)
+            {
+                return 0;
+            }
+            qb = *(s32 **)((char *)elem + 0x1C);
+            if (*(s32 *)((char *)qb + 0x30) != 0)
+            {
+                return 0;
+            }
+            i++;
+            p++;
+        }
+        while (i < n);
     }
     return 1;
 }

@@ -1,50 +1,40 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0 -fno-schedule-insns, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad0[0x60];
+    s32 f60;
+    u8 pad1[0x80 - 0x64];
+    s32 f80;
+    s32 arr[64];
+} SFE20;
 
-M2C_UNK func_0016FCF8(void *, s32, M2C_UNK, s32, void *); /* extern */
+extern void func_0016FCF8(void *, s32, s32);
 
 void func_0016FE20(void *arg0) {
-    s32 *var_3;
-    s32 temp_3;
-    s32 temp_4;
-    s32 temp_6;
-    s32 temp_7;
-    s32 var_5;
-    s32 var_6;
+    SFE20 *base = (SFE20 *)arg0;
+    s32 two = 2;
+    s32 b = base->f80;
+    s32 a = base->f60;
+    s32 v7 = a - 1;
+    s32 t3 = b + 1;
+    s32 var6 = v7;
+    s32 flag;
+    s32 *p;
 
-    temp_7 = M2C_FIELD(arg0, s32 *, 0x60) - 1;
-    temp_3 = M2C_FIELD(arg0, s32 *, 0x80) + 1;
-    temp_6 = (temp_7 >= temp_3) ? temp_3 : temp_7;
-    var_6 = ((temp_6 ^ 1) == 0) ? 2 : temp_6;
-    temp_4 = var_6 * 4;
-    if (M2C_FIELD((arg0 + temp_4), s32 *, 0x84) != 0) {
-        func_0016FCF8(arg0, (temp_7 >= var_6) ? var_6 : temp_7, 0, temp_7, arg0);
+    if (v7 < t3) var6 = t3;
+    if (var6 == 1) var6 = two;
+    if (base->arr[var6] != 0) {
+        s32 m = var6;
+        if (var6 < v7) m = v7;
+        func_0016FCF8(arg0, m, 0);
         return;
     }
-    var_5 = 1;
-    var_3 = temp_4 + 0x84 + arg0;
-loop_4:
-    var_6 += 1;
-    var_3 += 4;
-    if (temp_7 >= var_6) {
-        if (*var_3 == 0) {
-            goto loop_4;
-        }
-    } else {
-        var_5 = 0;
+    flag = 1;
+    p = &base->arr[var6];
+    var6++;
+    while (1) {
+        if (v7 < var6) { flag = 0; break; }
+        p++;
+        if (*p != 0) break;
+        var6++;
     }
-    if (var_5 != 0) {
-        func_0016FCF8(arg0, var_6, 0, temp_7, arg0);
-    }
+    if (flag) func_0016FCF8(arg0, var6, 0);
 }

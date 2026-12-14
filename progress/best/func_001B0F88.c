@@ -1,11 +1,35 @@
-typedef struct { float x,y,z; } Vec3;
-void *func_001B0F88(void *o, void *a1){
-    Vec3 *a=(Vec3*)((char*)a1+0xC);
-    Vec3 *b=(Vec3*)((char*)a1+0x18);
-    float s=*(float*)((char*)a1+0x2C);
-    Vec3 *out=(Vec3*)o;
-    out->x=a->x+b->x*s;
-    out->y=a->y+b->y*s;
-    out->z=a->z+b->z*s;
-    return o;
+void *func_001B0F88(void *outp, void *obj, float arg2) {
+    float *out = (float *)outp;
+    volatile float *a = (volatile float *)((char *)obj + 0xC);
+    volatile float *b = (volatile float *)((char *)obj + 0x18);
+    volatile float va0, va1, va2, gapC, vb0, vb1, vb2, gap1C;
+    float vp0;
+    volatile float vp1, vp2;
+    float ax, bx, ay, s, px, az, rx, by, bz, pz, py, ry, rz;
+    ax = a[0];
+    bx = b[0];
+    va0 = ax;
+    ay = a[1];
+    s = *(volatile float *)((char *)obj + 0x2C);
+    va1 = ay;
+    px = bx * s;
+    az = a[2];
+    vb0 = bx;
+    va2 = az;
+    by = b[1];
+    vb1 = by;
+    bz = b[2];
+    vb2 = bz;
+    pz = b[2] * s;
+    vp0 = px;
+    rx = ax + px;
+    py = b[1] * s;
+    vp2 = pz;
+    rz = az + pz;
+    vp1 = py;
+    ry = ay + py;
+    out[0] = rx;
+    out[2] = rz;
+    out[1] = ry;
+    return outp;
 }

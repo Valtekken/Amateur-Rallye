@@ -1,7 +1,7 @@
 extern void *D_002AD408(s32);
 extern void *func_0021E290(void *);
 extern void *func_00205BF8(void *);
-extern void func_0021E540(void *, void *, s32, s32);
+extern s32 func_0021E540(void *, void *, s32, s32);
 extern void func_0021E740(void *, s32);
 
 void *func_0014ED90(void)

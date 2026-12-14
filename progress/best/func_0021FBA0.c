@@ -1,6 +1,6 @@
 extern s32 func_001D4010(void *);
 extern s64 func_002AD350(f32);
-extern void func_003F9698(const char *, ...);
+extern s32 func_003F9698(char *, ...);
 
 extern char D_00478EE8[];
 extern char D_00478F38[];
@@ -13,69 +13,75 @@ extern char D_00478F70[];
 extern char D_00478F78[];
 extern char D_00478F80[];
 
-typedef struct
-{
-    s32 flag;        /* +0x0 */
-    s32 pad0[1];     /* +0x4 area handled as array below */
-} Head;
+void func_0021FBA0(void *arg0, void *arg1) {
+    s32 *obj;
+    s32 *base;
+    s32 *p17;
+    s32 v23;
+    s32 v21;
+    s32 v22;
+    s32 px;
+    s32 py;
+    s32 pz;
+    s64 v3;
+    char *name;
+    s32 i;
+    s32 *ptr;
 
-void func_0021FBA0(void *arg0, void *arg1)
-{
-    char *obj = (char *)arg1;
-    f32 *unk50;
-    s32 *temp_17;
-    s32 temp_23, temp_21, temp_22;
-    int px, py, pz;
-    char *var_2;
-    s64 var_3;
-    int i;
+    obj = (s32 *)arg1;
+    base = (s32 *)obj[0x50 / 4];
+    p17 = (s32 *)base[0];
+    v23 = func_001D4010((char *)obj + 0x5C);
+    v21 = func_001D4010((char *)base + 0xC);
 
-    unk50 = *(f32 **)(obj + 0x50);
-    temp_17 = *(s32 **)unk50;                 /* unk50->unk0 */
+    pz = (s32)((f32 *)base)[0x58 / 4];
+    px = (s32)((f32 *)base)[0x50 / 4];
+    py = (s32)((f32 *)base)[0x54 / 4];
 
-    temp_23 = func_001D4010(obj + 0x5C);
-    temp_21 = func_001D4010(unk50 + 3);       /* unk50 + 0xC */
+    v22 = obj[0x74 / 4];
 
-    px = (int)unk50[0x50 / 4];                /* +0x50 */
-    py = (int)unk50[0x54 / 4];                /* +0x54 */
-    pz = (int)unk50[0x58 / 4];                /* +0x58 */
+    if (p17 != 0) {
+        v3 = func_002AD350(*(f32 *)p17);
+    } else {
+        v3 = 0;
+    }
 
-    temp_22 = *(s32 *)(obj + 0x74);
+    if (p17 != 0) {
+        name = D_00478F38;
+    } else {
+        name = D_00478F40;
+    }
 
-    if (temp_17 != NULL)
-        var_3 = func_002AD350(*(f32 *)temp_17);
-    else
-        var_3 = 0;
-
-    if (temp_17 != NULL)
-        var_2 = D_00478F38;
-    else
-        var_2 = D_00478F40;
-
-    func_003F9698(D_00478EE8, obj, temp_23, temp_21, temp_22, px, py, pz, var_2, var_3);
-
+    func_003F9698(D_00478EE8, obj, v23, v21, v22, px, py, pz, name, v3);
     func_003F9698(D_00478F48);
 
-    if (*(s32 *)(obj + 0x58) != 0)
+    if (obj[0x58 / 4] != 0) {
         func_003F9698(D_00478F58);
-
-    if (((*(u32 *)obj) >> 1) & 1)
+    }
+    if (((u32)obj[0] >> 1) & 1) {
         func_003F9698(D_00478F60);
-
-    if (((*(u32 *)obj) >> 2) & 1)
+    }
+    if (((u32)obj[0] >> 2) & 1) {
         func_003F9698(D_00478F68);
-
-    if (*(s32 *)(unk50 + 0x74 / 4) & 1)
+    }
+    if (((u32)base[0x74 / 4]) & 1) {
         func_003F9698(D_00478F70);
+    }
 
     func_003F9698(D_00478F78);
 
-    for (i = 0; i < 4; i++)
-    {
-        s32 p = 0;
-        if (i < 4)
-            p = *(s32 *)(obj + 4 + i * 4);
-        if (p != 0)
+    ptr = obj + 1;
+    i = 0;
+    do {
+        s32 p;
+        p = 0;
+        if ((u32)i < 4) {
+            p = *ptr;
+        }
+        ptr++;
+        if (p != 0) {
             func_003F9698(D_00478F80, i, func_001D4010((char *)p + 4));
-    }
+        }
+        i++;
+    } while (i < 4);
 }

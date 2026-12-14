@@ -1,3 +1,4 @@
+/* Prototypes */
 extern s32 func_00126828(void *, s32);
 extern void func_001D1AD8(void *);
 extern void func_001D4040(void *, void *);
@@ -13,6 +14,7 @@ extern s32 func_002B29D8(s32, s32, s32, s32 *, s32);
 extern s32 func_002B4740(void);
 extern void func_003F9698(void *, ...);
 
+/* Strings */
 extern u8 D_00447808[];
 extern u8 D_004488B0[];
 extern u8 D_004488C0[];
@@ -23,15 +25,16 @@ extern u8 D_00448990[];
 extern u8 D_004489D8[];
 extern u8 D_00448A18[];
 
+/* Structs */
 typedef struct {
     u8 pad0[0x14];
-    s32 unk14;   /* 0x14 */
+    s32 unk14;
     u8 pad18[0x8];
-    s32 unk20;   /* 0x20 */
+    s32 unk20;
     u8 pad24[0x78 - 0x24];
-    s32 unk78[13]; /* 0x78 */
-    u8 padAC0;     /* placeholder */
-    s32 unkAC[13]; /* 0xAC */
+    s32 unk78[13];
+    u8 padAC0;
+    s32 unkAC[13];
 } S_func_00126DA0_arg0;
 
 typedef struct {
@@ -40,10 +43,11 @@ typedef struct {
     void *unk10;
 } Obj;
 
-void func_00126DA0(S_func_00126DA0_arg0 *arg0) {
+void func_00126DA0(S_func_00126DA0_arg0 *arg0)
+{
     s32 sp80;
+    s32 sp[16];  /* 64 bytes */
     char sp64[0x10];
-    char sp[0x40];
     char sp90[0x10];
     char spA0[0x10];
     s32 i;
@@ -51,7 +55,7 @@ void func_00126DA0(S_func_00126DA0_arg0 *arg0) {
     s32 *arrAC = arg0->unkAC;
     s32 j;
 
-    /* unk78 array at +0x78, unkAC at +0xAC: 13 entries each */
+    /* zero arg0+0xAC[13] and arg0+0x78[13] */
     for (i = 12; i >= 0; i--) {
         arr78[i] = 0;
         arrAC[i] = 0;

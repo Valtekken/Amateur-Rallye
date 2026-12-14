@@ -7,8 +7,8 @@ void func_00205628(f32 *out, f32 (*m)[3]) {
     f32 trace = (m[0][0] + p1[1]) + p2[2];
     if (trace > 0.0f) {
         s = __builtin_sqrtf(trace + 1.0f);
-        f32 t = 0.5f / s;
         out[0] = s * 0.5f;
+        f32 t = 0.5f / s;
         out[1] = (p2[1] - p1[2]) * t;
         out[2] = (m[0][2] - p2[0]) * t;
         out[3] = (m[1][0] - m[0][1]) * t;
@@ -24,8 +24,7 @@ void func_00205628(f32 *out, f32 (*m)[3]) {
     f32 off = pi[i] - pj[j] - pk[k];
     s = __builtin_sqrtf(off + 1.0f);
     f32 t = 0.5f / s;
-    f32 *q[3];
-    q[0] = &out[1]; q[1] = &out[2]; q[2] = &out[3];
+    f32 *q[3] = {&out[1], &out[2], &out[3]};
     *q[i] = s * 0.5f;
     out[0] = (pk[j] - pj[k]) * t;
     *q[j] = (pj[i] + pi[j]) * t;

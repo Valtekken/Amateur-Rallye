@@ -1,95 +1,51 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Node { struct Node *next; struct Node *prev; float *value; } Node;
+typedef struct { float x, y, z; } Vec;
+typedef struct { Node *head; Vec axis; } T;
 
-M2C_UNK func_001CF448(f32 *, s32, s32, f32, f32, f32); /* extern */
-extern f32 D_004264A0;
+extern void func_001CF448(Vec *);
+extern float D_004264A0;
 
-s32 func_0022A3A8(void *arg0, s32 arg1, s32 arg2) {
-    f32 sp20;
-    f32 sp24;
-    f32 sp28;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f1;
-    f32 temp_f2;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f5;
-    s32 var_5;
-    s32 var_6;
-    void *temp_17;
-    void *temp_20;
-    void *temp_2;
-    void *temp_2_2;
-    void *temp_3;
-    void *var_16;
-    void *var_18;
-    void *var_2;
+int func_0022A3A8(T *arg0) {
+    Node *cur;
+    float *prev;
+    float *next;
+    Vec v, d, n;
+    Vec *axis;
+    float off;
+    int neg, pos;
+    Node *it;
+    float *p;
+    float dist;
 
-    var_5 = arg1;
-    var_6 = arg2;
-    temp_2 = M2C_FIELD(arg0, void **, 0);
-    var_18 = M2C_FIELD(temp_2, void **, 0);
-    var_16 = M2C_FIELD(M2C_FIELD(temp_2, void **, 4), void **, 8);
-    if (var_18 != temp_2) {
-        temp_20 = arg0 + 8;
-loop_2:
-        temp_17 = M2C_FIELD(var_18, void **, 8);
-        temp_f2 = M2C_FIELD(var_16, f32 *, 0) - M2C_FIELD(temp_17, f32 *, 0);
-        temp_f1 = M2C_FIELD(var_16, f32 *, 4) - M2C_FIELD(temp_17, f32 *, 4);
-        temp_f0 = M2C_FIELD(var_16, f32 *, 8) - M2C_FIELD(temp_17, f32 *, 8);
-        temp_f3 = M2C_FIELD(arg0, f32 *, 8);
-        temp_f4 = M2C_FIELD(temp_20, f32 *, 8);
-        temp_f5 = M2C_FIELD(temp_20, f32 *, 4);
-        sp24 = (temp_f0 * temp_f3) - (temp_f2 * temp_f4);
-        sp28 = (temp_f2 * temp_f5) - (temp_f1 * temp_f3);
-        sp20 = (temp_f1 * temp_f4) - (temp_f0 * temp_f5);
-        func_001CF448(&sp20, var_5, var_6, temp_f2, temp_f1, temp_f0);
-        var_6 = 0;
-        var_5 = 0;
-        temp_2_2 = M2C_FIELD(arg0, void **, 0);
-        var_2 = M2C_FIELD(temp_2_2, void **, 0);
-        if (var_2 != temp_2_2) {
-loop_4:
-            temp_3 = M2C_FIELD(var_2, void **, 8);
-            if ((temp_3 != var_16) && (temp_3 != temp_17)) {
-                temp_f0_2 = (sp20 * M2C_FIELD(temp_3, f32 *, 0)) + (sp24 * M2C_FIELD(temp_3, f32 *, 4)) + (sp28 * M2C_FIELD(temp_3, f32 *, 8)) + -((sp20 * M2C_FIELD(var_16, f32 *, 0)) + (sp24 * M2C_FIELD(var_16, f32 *, 4)) + (sp28 * M2C_FIELD(var_16, f32 *, 8)));
-                if (temp_f0_2 < -D_004264A0) {
-                    var_5 += 1;
-                } else if (D_004264A0 < temp_f0_2) {
-                    var_6 += 1;
-                }
-                if ((var_6 != 0) && (var_5 != 0)) {
-                    return 0;
-                }
-                goto block_13;
+    axis = &arg0->axis;
+    cur = arg0->head->next;
+    prev = arg0->head->prev->value;
+    while (cur != arg0->head) {
+        next = cur->value;
+        d.x = prev[0] - next[0];
+        d.y = prev[1] - next[1];
+        d.z = prev[2] - next[2];
+        n.x = d.y * axis->z - d.z * axis->y;
+        n.y = d.z * axis->x - d.x * axis->z;
+        n.z = d.x * axis->y - d.y * axis->x;
+        func_001CF448(&n);
+        v = n;
+        off = -(n.x * prev[0] + n.y * prev[1] + n.z * prev[2]);
+        neg = 0;
+        pos = 0;
+        for (it = arg0->head->next; it != arg0->head; it = it->next) {
+            p = it->value;
+            if (p == prev || p == next) continue;
+            dist = n.x * p[0] + n.y * p[1] + n.z * p[2] + off;
+            if (dist < -D_004264A0) {
+                neg++;
+            } else if (D_004264A0 < dist) {
+                pos++;
             }
-block_13:
-            var_2 = M2C_FIELD(var_2, void **, 0);
-            if (var_2 == temp_2_2) {
-                goto block_14;
-            }
-            goto loop_4;
+            if (pos != 0 && neg != 0) return 0;
         }
-block_14:
-        var_18 = M2C_FIELD(var_18, void **, 0);
-        var_16 = temp_17;
-        if (var_18 == M2C_FIELD(arg0, void **, 0)) {
-            goto block_15;
-        }
-        goto loop_2;
+        prev = next;
+        cur = cur->next;
     }
-block_15:
     return 1;
 }

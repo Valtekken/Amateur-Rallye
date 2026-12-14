@@ -1,4 +1,4 @@
-extern s32 func_002C6528(void *, u32, s32, void *);
+extern s32 func_002C6528(void *, u8 *, s32, void *);
 extern void *func_002DDA20(void);
 extern s32 func_00303038(void *, void *);
 extern void func_00362B50(void *);
@@ -34,11 +34,10 @@ typedef struct Elem {
 } Elem;
 
 void func_00362FD0(ObjA *arg0, s32 *arg1) {
-    char sp10[0x30];
     s32 sp0[2];
+    char sp10[0x30];
     void *obj;
     Inner *inner;
-    s32 idx;
 
     func_003631E0((u8 *)arg0 + 8);
     if (*arg1 == 0) {
@@ -47,26 +46,25 @@ void func_00362FD0(ObjA *arg0, s32 *arg1) {
 
     inner = *(Inner **)func_002DDA20();
     obj = 0;
-    idx = *arg1;
-    if (idx != 0) {
-        Vec *v = &inner->v14;
-        s32 count = (s32)(v->end - v->begin) >> 3;
-        if (idx >= count) {
-            u32 newcap = (idx + 0x20) & ~0x1F;
-            s32 cur = (s32)(v->end - v->begin) >> 3;
+    if (*arg1 != 0) {
+        s32 idx = *arg1;
+        if (idx >= ((s32)(inner->v14.end - inner->v14.begin) >> 3)) {
+            u32 newcap;
+            s32 cur;
+            sp0[0] = 0;
+            sp0[1] = 0;
+            newcap = (idx + 0x20) & ~0x1F;
+            cur = (s32)(inner->v14.end - inner->v14.begin) >> 3;
             if (newcap < (u32)cur) {
-                u8 *newend = v->begin + newcap * 8;
-                if (newend < v->end) {
-                    u8 *it = newend + 8;
-                    while (it < v->end) {
-                        it += 8;
-                    }
+                u8 *end = inner->v14.end;
+                u8 *newend = inner->v14.begin + newcap * 8;
+                s32 sz = end - newend;
+                u8 *it;
+                for (it = newend + 8; it < end; it += 8) {
                 }
-                v->end = newend;
+                inner->v14.end = end - sz;
             } else {
-                sp0[0] = 0;
-                sp0[1] = 0;
-                func_002C6528(v, newcap, newcap - cur, sp0);
+                func_002C6528(&inner->v14, inner->v14.end, newcap - cur, sp0);
             }
         }
         {

@@ -3,20 +3,19 @@ extern void func_0040AF58(void);
 extern void func_0040AFA0(void);
 void func_003E1760(unsigned int p, unsigned int src, int size) {
     unsigned int base = ((p + 0x88f) >> 4) << 4;
-    char *out = (char *)base;
+    volatile u64 *out = (volatile u64 *)base;
     while (size > 0) {
         int n;
         int q;
-        s64 tag;
+        s32 tag;
         n = (size > 0xfff40) ? 0xfff40 : size;
         size -= n;
         tag = 0;
         if (size != 0) tag = 3;
         q = (n + 15) / 16;
-        *(volatile u64 *)out = ((u64)(src & 0x0fffffff) << 32) | (tag << 28) | (unsigned int)q;
-        /* sync */
+        *out = ((u64)(src & 0x0fffffff) << 32) | ((u64)(u32)tag << 28) | (u64)(u32)q;
         src += n;
-        out += 16;
+        out += 2;
     }
     FlushCache_2(0);
     func_0040AF58();

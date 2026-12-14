@@ -40,8 +40,10 @@ void func_00184F98(S *arg0) {
     u8 *temp_22;
     u8 *temp_16;
     u8 *temp_16_2;
+    s32 neg1;
 
     var_16 = 0;
+    neg1 = -1;
     if (arg0->unk14 > 0) {
         do {
             temp_5 = var_16 * 4;
@@ -80,7 +82,7 @@ void func_00184F98(S *arg0) {
                 *t2_3 += (f32)arg0->unk20 * 0.033333335f;
                 temp_2_4 = arg0->unk20;
                 if (temp_2_4 != 1) {
-                    if (temp_2_4 == -1) {
+                    if (temp_2_4 == neg1) {
                         if (*(f32 *)(temp_5 + arg0->unk18) > 0.5f) {
                             goto block_17;
                         }
@@ -93,9 +95,13 @@ block_17:
                     t5_2 = (s32 *)(temp_5 + arg0->unk1C);
                     temp_2_5 = *t5_2;
                     temp_4_2 = temp_2_5 + 1;
-                    *t5_2 = temp_4_2 - (((temp_4_2 > -1) ? temp_4_2 : (temp_2_5 + 8)) >> 3) * 8;
+                    {
+                        s32 adj = temp_2_5 + 8;
+                        if (neg1 < temp_4_2) adj = temp_4_2;
+                        *t5_2 = temp_4_2 - ((adj >> 3) << 3);
+                    }
 block_18:
-                    if (arg0->unk20 == -1) {
+                    if (arg0->unk20 == neg1) {
                         t2_6 = (f32 *)(temp_5 + arg0->unk18);
                         if (*t2_6 < 0.0f) {
                             *t2_6 = 0.0f;

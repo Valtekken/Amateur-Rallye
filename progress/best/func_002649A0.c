@@ -1,49 +1,75 @@
-extern void func_00264CD8(f32 *, void *, s32, s32, s32, s32, s32);
-extern f32 func_003F3E80(f32);
+typedef struct Block { int unk0; int *start; int *end; int unkC; } Block;
+typedef struct Arg0 { unsigned char pad[0x10]; Block *start; Block *end; } Arg0;
+typedef struct Arg1 { char (*ptr)[32]; } Arg1;
 
-void func_002649A0(void *arg0, s32 *arg1) {
-    struct { f32 sp0; f32 sp4; f32 sp8; f32 sp10; f32 sp14; f32 sp18; } L;
-    s32 i;
-    s32 j;
-    f32 f20;
-    f32 f21;
-    f32 f22;
-    void *u10;
-    void *u14;
-    s32 cnt;
-    s32 inner;
-    s32 tmp;
-    s32 t10;
-    void *blk;
-    s32 off;
+extern void func_00264CD8(float *out, void *a0, char *a2, char *a3, int i);
+extern float func_003F3E80(float x);
 
-    f21 = 0.0f;
-    tmp = 0x34000000;
-    f22 = *(f32 *)&tmp;
+static inline float my_sqrt(float x) {
+    if (x == x) return x;
+    return func_003F3E80(x);
+}
 
-    u10 = *(void **)((u8 *)arg0 + 0x10);
-    u14 = *(void **)((u8 *)arg0 + 0x14);
-    cnt = ((s32)u14 - (s32)u10) >> 4;
-
-    i = 0;
-    if (cnt != 0) {
-        do {
-            L.sp0 = 0.0f;
-            L.sp4 = 0.0f;
-            L.sp8 = 0.0f;
-            f20 = f21;
-            j = 0;
-            blk = (u8 *)u10 + i * 16;
-            inner = (((s32 *)blk)[2] - ((s32 *)blk)[1]) >> 2;
-            if (inner != 0) {
-                do {
-                    t10 = *arg1;
-                    off = ((s32 *)blk)[1];
-                    func_00264CD8(&L.sp10, arg0, t10 + (i << 5), t10 + (off << 0), i, 0, t10);
-                    j++;
-                } while (j < (u32)inner);
-            }
-            i++;
-        } while (i < (u32)cnt);
+void func_002649A0(void *arg0v, Arg1 *arg1) {
+    Arg0 *arg0 = (Arg0*)arg0v;
+    float acc[3];
+    float out[3];
+    int i = 0;
+    int count = arg0->end - arg0->start;
+    if (count != 0) {
+        float f21 = 0.0f;
+        union { unsigned int u; float f; } c; c.u = 0x34000000;
+        {
+            float f22 = c.f;
+            do {
+                Block *b = &arg0->start[i];
+                int j = 0;
+                int inner = b->end - b->start;
+                float f20 = f21;
+                acc[0] = 0.0f; acc[1] = 0.0f; acc[2] = 0.0f;
+                if (inner != 0) {
+                    do {
+                        int idx = b->start[j];
+                        func_00264CD8(out, arg0, arg1->ptr[i], arg1->ptr[idx], i);
+                        {
+                            float len2 = out[0]*out[0] + out[1]*out[1] + out[2]*out[2];
+                            float len;
+                            if (len2 == len2) len = len2; else len = func_003F3E80(len2);
+                            if (f20 < len) {
+                                float len3 = out[0]*out[0] + out[1]*out[1] + out[2]*out[2];
+                                if (!(len3 <= f22)) {
+                                    /* normalize acc by sqrt(len3) */
+                                    float mag;
+                                    if (len3 == len3) mag = len3; else mag = func_003F3E80(len3);
+                                    {
+                                        float inv = 1.0f / mag;
+                                        acc[0] *= inv; acc[1] *= inv; acc[2] *= inv;
+                                    }
+                                } else {
+                                    acc[0] = acc[1] = acc[2] = 0.0f;
+                                }
+                                f20 = len;
+                            }
+                        }
+                        acc[0] += out[0];
+                        acc[1] += out[1];
+                        acc[2] += out[2];
+                        j++;
+                    } while (j < inner);
+                }
+                {
+                    float mag2 = acc[0]*acc[0] + acc[1]*acc[1] + acc[2]*acc[2];
+                    float mag = mag2;
+                    if (!(mag2 == mag2)) mag = func_003F3E80(mag2);
+                    if (f21 < mag) {
+                        /* keep */
+                    }
+                }
+                ((float*)arg1->ptr[i])[1] = acc[0];
+                ((float*)arg1->ptr[i])[2] = acc[1];
+                ((float*)arg1->ptr[i])[3] = acc[2];
+                i++;
+            } while (i < count);
+        }
     }
 }

@@ -1,39 +1,90 @@
-typedef s32 S32;
-
-extern void func_002B2028(u32, void *);
+extern u32 D_0040E618[];
+extern char D_00473368[];
+extern char D_0044DCD8[];
 extern void D_002AD390(void *);
+extern void D_002AD530(void *);
+extern void func_002B2028(void *);
 
-void func_001A1760(void *arg0, s32 arg1) {
-    S32 *ptr = (S32 *)arg0;
-    S32 val = ptr[6];  // offset 0x24 = 6 * 4, lw $6, 0x24($16) where $16 = arg0
+typedef struct {
+    void **begin;
+    void **end;
+    void **cap;
+} Vec;
 
-    if (val != 0) {
-        // lw $3, -0x10($6) where $6 = ptr + 6, so address = (ptr + 6) - 4 = ptr + 5
-        S32 v3 = ptr[5];  
+typedef struct {
+    char pad[8];
+    void *vt;
+    char pad2[0x18];
+    void *arr24;
+    Vec v28;
+    Vec v34;
+    Vec v40;
+    Vec v4c;
+    Vec v58;
+} Obj;
 
-        S32 v2 = 0xC;  // 12
-        S32 v4 = (s32)ptr + 0x24;  // $4 = arg0 + 0x24
-
-        // mult $5, $3, $2 - multiply v3 by 12
-        S32 mul_result = v3 * v2;
-
-        // addu $2, $5, $6 - $5 is from mult, $6 = ptr + 6 (as address + 0)
-        // But in C, we just add mul_result + v4
-        S32 add_result = mul_result + v4;
-
-        // beq $4, $2, .L001A17E4
-        if (v4 == add_result) {
-            // fall through to jal D_002AD530
+static __inline__ void free_vec(Vec *v) {
+    void **cap = v->cap;
+    void **begin = v->begin;
+    s32 n = cap - begin;
+    if (n != 0) {
+        s32 size = n << 2;
+        if (size != 0) {
+            func_002B2028(begin);
+        } else {
+            *(void **)begin = (void *)D_0040E618[-1];
+            D_0040E618[-1] = (u32)begin;
         }
+    }
+}
 
-        // jal D_002B2028
-        func_002B2028(0xC, arg0);
+static __inline__ void destroy(Vec *v) {
+    void **p;
+    void **end;
+    end = v->end;
+    for (p = v->begin; p < end; p++) {
+    }
+    free_vec(v);
+}
 
-        // Loop operations - simplified
-        S32 i = v4 + 0x10;
-        (void)i;
+void func_001A1760(Obj *a, s32 flags) {
+    s32 f;
+    Vec *v4c;
+    Vec *v40;
+    Vec *v34;
+    Vec *v28;
+    void *base;
+
+    base = D_0044DCD8;
+    a->vt = D_00473368;
+
+    if (a->arr24 != 0) {
+        s32 count = ((s32 *)a->arr24)[-4];
+        char *start = (char *)a->arr24;
+        char *end = start + count * 12;
+        if (start != end) {
+            end = end - 12;
+            while (start != end) {
+                end = end - 12;
+            }
+        }
+        D_002AD530(start - 0x10);
     }
 
-    // func_002AD390 call
-    D_002AD390(arg0);
+    f = flags & 1;
+    v4c = &a->v4c;
+    v40 = &a->v40;
+    v34 = &a->v34;
+    v28 = &a->v28;
+
+    destroy(&a->v58);
+    destroy(v4c);
+    destroy(v40);
+    destroy(v34);
+    destroy(v28);
+
+    a->vt = base;
+    if (f) {
+        D_002AD390(a);
+    }
 }

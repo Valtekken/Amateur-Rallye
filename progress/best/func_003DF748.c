@@ -1,5 +1,5 @@
 extern void func_003DF208(void *, int);
-extern void D_002AD530(void);
+extern void D_002AD530(int);
 extern void D_002AD390(void *);
 
 typedef struct {
@@ -29,9 +29,8 @@ void func_003DF748(void *arg0, int arg1)
 
     b1->v28 = &D_004898A8;
     if (arg1 == 0) {
-        D16 *p = &D_004898A8;
-        tmp1 = *p;
-        ((unsigned short *)&tmp1)[4] = (unsigned short)(((unsigned short *)p)[4] + ((int)obj - ((int)b1 - 0x68)));
+        tmp1 = D_004898A8;
+        ((unsigned short *)&tmp1)[4] = (unsigned short)(((unsigned short *)&D_004898A8)[4] + ((int)obj - ((int)b1 - 0x68)));
         b1->v28 = &tmp1;
     }
 
@@ -47,7 +46,7 @@ void func_003DF748(void *arg0, int arg1)
         if (arg1 & 2) {
             b2->v28 = &D_00489120;
             if (b2->f20 != 0)
-                D_002AD530();
+                D_002AD530(b2->f20);
         }
     }
     if (arg1 & 1)

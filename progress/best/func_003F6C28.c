@@ -1,82 +1,54 @@
-/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef union { f32 value; u32 word; } ieee_float_shape_type;
+#define GET_FLOAT_WORD(i,d) do { ieee_float_shape_type gf_u; gf_u.value = (d); (i) = gf_u.word; } while (0)
+#define SET_FLOAT_WORD(d,i) do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
+#define AS_FLOAT(i) (*(f32 *)&(i))
 
-f32 func_003F3038(s32, f32);                        /* extern */
-extern M2C_UNK D_0048BCD0;
+extern f32 D_0048BCD0[13];
+extern f32 func_003F3038(f32);
 
-f32 func_003F6C28(s32 arg0, f32 fparg0, f32 fparg1) {
-    f32 temp_6;
-    f32 temp_f0;
-    f32 temp_f11;
-    f32 temp_f11_2;
-    f32 temp_f11_3;
-    f32 temp_f14;
-    f32 temp_f15;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 var_f0;
-    f32 var_f12;
-    f32 var_f13;
-    s32 temp_3;
-    s32 temp_3_2;
-    s32 temp_5;
+f32 func_003F6C28(s32 iy, f32 x, f32 y)
+{
+    s32 hx, ix, i, j;
+    f32 z, w, r, v, s, a, t;
 
-    var_f12 = fparg0;
-    var_f13 = fparg1;
-    temp_6 = var_f12;
-    temp_5 = M2C_BITWISE(s32, temp_6) & 0x7FFFFFFF;
-    if (temp_5 <= 0x317FFFFF) {
-        if (M2C_ERROR(/* Read from unset register $f0 */) == 0) {
-            if ((temp_5 | (arg0 + 1)) == 0) {
-                var_f0 = 1.0f / func_003F3038(temp_5, temp_6);
-                goto block_17;
-            }
-            if (arg0 != 1) {
-                return -1.0f / var_f12;
-            }
-            var_f0 = var_f12;
-            goto block_17;
-        }
-        goto block_9;
-    }
-block_9:
-    if (temp_5 > 0x3F2CA13F) {
-        if (M2C_BITWISE(s32, temp_6) < 0) {
-            var_f12 = -var_f12;
-            var_f13 = -var_f13;
-        }
-        temp_f11 = 3.7748947e-8f - var_f13;
-        var_f13 = 0.0f;
-        var_f12 = (0.7853981f - var_f12) + temp_f11;
-    }
-    temp_f14 = var_f12 * var_f12;
-    temp_f11_2 = temp_f14 * temp_f14;
-    temp_f15 = temp_f14 * var_f12;
-    temp_f3 = var_f13 + (temp_f14 * ((temp_f15 * (M2C_FIELD(&D_0048BCD0, f32 *, 4) + (temp_f11_2 * (M2C_FIELD(&D_0048BCD0, f32 *, 0xC) + (temp_f11_2 * (M2C_FIELD(&D_0048BCD0, f32 *, 0x14) + (temp_f11_2 * (M2C_FIELD(&D_0048BCD0, f32 *, 0x1C) + (temp_f11_2 * (M2C_FIELD(&D_0048BCD0, f32 *, 0x24) + (temp_f11_2 * M2C_FIELD(&D_0048BCD0, f32 *, 0x2C)))))))))) + (temp_f14 * (M2C_FIELD(&D_0048BCD0, f32 *, 8) + (temp_f11_2 * (M2C_FIELD(&D_0048BCD0, f32 *, 0x10) + (temp_f11_2 * (M2C_FIELD(&D_0048BCD0, f32 *, 0x18) + (temp_f11_2 * (M2C_FIELD(&D_0048BCD0, f32 *, 0x20) + (temp_f11_2 * (M2C_FIELD(&D_0048BCD0, f32 *, 0x28) + (temp_f11_2 * M2C_FIELD(&D_0048BCD0, f32 *, 0x30)))))))))))))) + var_f13)) + (M2C_FIELD(&D_0048BCD0, f32 *, 0) * temp_f15);
-    temp_f11_3 = var_f12 + temp_f3;
-    if (temp_5 > 0x3F2CA13F) {
-        temp_f4 = (f32) arg0;
-        var_f0 = (f32) (1 - ((M2C_BITWISE(s32, temp_6) >> 0x1E) & 2)) * (temp_f4 - (2.0f * (var_f12 - (((temp_f11_3 * temp_f11_3) / (temp_f11_3 + temp_f4)) - temp_f3))));
-    } else {
-        var_f0 = temp_f11_3;
-        if (arg0 != 1) {
-            temp_3 = M2C_BITWISE(s32, temp_f11_3) & 0xFFFFF000;
-            temp_f0 = -1.0f / temp_f11_3;
-            temp_3_2 = M2C_BITWISE(s32, temp_f0) & 0xFFFFF000;
-            var_f0 = M2C_BITWISE(f32, temp_3_2) + (temp_f0 * ((M2C_BITWISE(f32, temp_3_2) * M2C_BITWISE(f32, temp_3)) + 1.0f + (M2C_BITWISE(f32, temp_3_2) * (temp_f3 - (M2C_BITWISE(f32, temp_3) - var_f12)))));
+    GET_FLOAT_WORD(hx, x);
+    ix = hx & 0x7fffffff;
+    if (ix <= 0x317FFFFF) {
+        if ((s32)x == 0) {
+            if ((ix | (iy + 1)) == 0)
+                return 1.0f / func_003F3038(x);
+            if (iy == 1)
+                return x;
+            return -1.0f / x;
         }
     }
-block_17:
-    return var_f0;
+    if (ix > 0x3F2CA13F) {
+        if (hx < 0) {
+            x = -x;
+            y = -y;
+        }
+        x = (0.7853981f - x) + (3.7748947e-8f - y);
+        y = 0.0f;
+    }
+    z = x * x;
+    w = z * z;
+    s = z * x;
+    r = D_0048BCD0[1] + w * (D_0048BCD0[3] + w * (D_0048BCD0[5] + w * (D_0048BCD0[7] + w * (D_0048BCD0[9] + w * D_0048BCD0[11]))));
+    v = D_0048BCD0[2] + w * (D_0048BCD0[4] + w * (D_0048BCD0[6] + w * (D_0048BCD0[8] + w * (D_0048BCD0[10] + w * D_0048BCD0[12]))));
+    r = y + z * (s * (r + z * v) + y);
+    r = r + D_0048BCD0[0] * s;
+    w = x + r;
+    if (ix > 0x3F2CA13F) {
+        v = (f32)iy;
+        return (f32)(1 - ((hx >> 30) & 2)) * (v - 2.0f * (x - (w * w / (w + v) - r)));
+    }
+    if (iy == 1)
+        return w;
+    a = w;
+    GET_FLOAT_WORD(i, a);
+    SET_FLOAT_WORD(a, i & 0xfffff000);
+    t = -1.0f / w;
+    GET_FLOAT_WORD(i, t);
+    j = i & 0xfffff000;
+    return AS_FLOAT(j) + AS_FLOAT(i) * (AS_FLOAT(j) * a + 1.0f + AS_FLOAT(j) * (r - (a - x)));
 }

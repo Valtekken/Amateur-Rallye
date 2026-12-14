@@ -21,13 +21,18 @@ extern f32 D_00479B6C;
 
 void func_00243B48(Ctx *s)
 {
-    s32 n = (s32)(s->unk24 - s->unk20);
-    s32 i, j, changed, iNext;
+    s32 n;
+    s32 i;
+    s32 j;
+    s32 changed;
+    s32 iNext;
     s32 bestIdx;
-    f32 best, thr;
-    S *p, *q;
+    f32 best;
+    f32 thr;
+    S *p;
+    S *q;
 
-    /* phase 1 */
+    n = s->unk24 - s->unk20;
     i = 0;
     do {
         changed = 0;
@@ -56,10 +61,12 @@ void func_00243B48(Ctx *s)
         i = 0;
     } while (changed);
 
-    thr = D_004264A0 * 10.0f;
-    thr = thr * thr;
+    {
+        f32 t;
+        t = D_004264A0 * 10.0f;
+        thr = t * t;
+    }
 
-    /* phase 2 */
     do {
         changed = 0;
         if (n > 0) {
@@ -67,14 +74,15 @@ void func_00243B48(Ctx *s)
                 p = s->unk20[i];
                 iNext = i + 1;
                 if (p != 0) {
-                    bestIdx = -1;
                     best = D_00479B6C;
+                    bestIdx = -1;
                     if (iNext < n) {
                         j = iNext;
                         do {
                             q = s->unk20[j];
                             if (q != 0) {
-                                f32 d = func_00243D68(s, p, q);
+                                f32 d;
+                                d = func_00243D68(s, p, q);
                                 if (d < best) {
                                     best = d;
                                     bestIdx = j;

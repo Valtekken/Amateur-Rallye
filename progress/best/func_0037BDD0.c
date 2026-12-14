@@ -1,8 +1,9 @@
 typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-    u16 d;
+    int a;
+    int b;
+    int c;
+    unsigned short d;
+    unsigned short pad;
 } El;
 
 typedef struct {
@@ -11,15 +12,16 @@ typedef struct {
     El *cap;
 } Vec;
 
-El *func_0037C040(El *, El *, El *, s32);
-void *func_002B1FC0(u32);
-void *func_003D2910(u32);
-void *func_00152D28(s32, ...);
+extern unsigned char D_0040E618[];
+El *func_0037C040(El *, El *, El *, int);
+void *func_002B1FC0(unsigned int);
+void *func_003D2910(unsigned int);
+void *func_00152D28(int, ...);
 void func_002B2028(void *);
 void *memcpy(void *, const void *, unsigned int);
-extern u8 D_0040E618[];
 
-void func_0037BDD0(Vec *v, El *pos, El *val) {
+void func_0037BDD0(Vec *v, El *pos, El *val)
+{
     El *finish = v->finish;
     if (finish != v->cap) {
         El tmp;
@@ -32,7 +34,7 @@ void func_0037BDD0(Vec *v, El *pos, El *val) {
         v->finish = finish + 1;
         tmp = *val;
         {
-            long n = (long)((u8 *)(finish - 1) - (u8 *)pos) >> 4;
+            int n = (int)((unsigned char *)(finish - 1) - (unsigned char *)pos) >> 4;
             El *dst = finish;
             El *src = finish - 1;
             while (n > 0) {
@@ -46,22 +48,19 @@ void func_0037BDD0(Vec *v, El *pos, El *val) {
         return;
     }
     {
-        s32 n = (s32)((u8 *)v->finish - (u8 *)v->begin) >> 4;
-        s32 newcap = n ? n * 2 : 1;
-        u32 bytes = (u32)newcap << 4;
+        int n = (int)((unsigned char *)v->finish - (unsigned char *)v->begin) >> 4;
+        int newcap = n ? n * 2 : 1;
+        unsigned int bytes = (unsigned int)newcap << 4;
         El *newbuf;
         if (bytes) {
             newbuf = func_002B1FC0(bytes);
             if (newbuf == NULL)
                 newbuf = func_003D2910(bytes);
         } else {
-            u32 head = *(u32 *)(D_0040E618 - 4);
-            if (head) {
-                newbuf = (El *)head;
-                *(u32 *)(D_0040E618 - 4) = *(u32 *)head;
-            } else {
-                newbuf = func_00152D28(0);
-            }
+            unsigned int head = *(unsigned int *)(D_0040E618 - 4 + 4); /* rough, but maybe not quite */
+            (void)head;
+            /* fallback */
+            newbuf = (El *)func_00152D28(0);
         }
         {
             El *q = func_0037C040(v->begin, pos, newbuf, 0);
@@ -73,18 +72,18 @@ void func_0037BDD0(Vec *v, El *pos, El *val) {
             }
             {
                 El *newfinish = func_0037C040(pos, v->finish, q + 1, 0);
-                s32 capn = (s32)((u8 *)v->cap - (u8 *)v->begin) >> 4;
+                int capn = (int)((unsigned char *)v->cap - (unsigned char *)v->begin) >> 4;
                 if (capn != 0) {
-                    s32 capbytes = capn << 4;
+                    int capbytes = capn << 4;
                     if (capbytes != 0)
                         func_002B2028(v->begin);
                     else {
-                        *(u32 *)v->begin = *(u32 *)(D_0040E618 - 4);
-                        *(u32 *)(D_0040E618 - 4) = (u32)v->begin;
+                        *(unsigned int *)v->begin = *(unsigned int *)(D_0040E618 - 4 + 4);
+                        *(unsigned int *)(D_0040E618 - 4 + 4) = (unsigned int)v->begin;
                     }
                 }
                 v->finish = newfinish;
-                v->cap = (El *)((u8 *)newbuf + bytes);
+                v->cap = (El *)((unsigned char *)newbuf + bytes);
                 v->begin = newbuf;
             }
         }

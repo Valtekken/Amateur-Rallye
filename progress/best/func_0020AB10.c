@@ -1,46 +1,42 @@
-extern f32 sqrtf(f32);
-typedef struct { f32 x, y, z; } V;
-
-f32 func_0020AB10(V *a, V *b, V *c, f32 *out) {
-    f32 r2;
-    f32 sp0, sp4, sp8, sp10, sp14, sp18;
-    f32 sp20, sp24, sp28, sp30, sp34, sp38;
-    f32 sp40, sp44, sp48, sp50, sp54, sp58;
-    f32 f0, f1;
-    f32 len;
-    f32 dx, dy, dz;
-    f32 dd2, dot;
-    sp0 = b->x - a->x;
-    sp4 = b->y - a->y;
-    sp8 = b->z - a->z;
-    len = sp0 * sp0 + sp4 * sp4 + sp8 * sp8;
-    if (r2 != r2) r2 = sqrtf(len);
-    if (len <= 1.1920929e-7f) {
-        sp10 = 0.0f; sp14 = 0.0f; sp18 = 0.0f;
+typedef struct { float x, y, z; } V;
+extern float sqrtf(float) __attribute__((alias("func_003F3E80")));
+static __inline__ float length(V *v) { return __builtin_sqrtf(v->x*v->x + v->y*v->y + v->z*v->z); }
+static __inline__ float length2(V *v) { return v->x*v->x + v->y*v->y + v->z*v->z; }
+static __inline__ void scale(V *v, float s) { v->x *= s; v->y *= s; v->z *= s; }
+static __inline__ void zero(V *v) { v->x = 0.0f; v->y = 0.0f; v->z = 0.0f; }
+static __inline__ float dot(V *a, V *b) { return a->x*b->x + a->y*b->y + a->z*b->z; }
+float func_0020AB10(V *a, V *b, V *c, float *out) {
+    V d, n, v, w, t, p;
+    float len, dotv, dotw, d2;
+    d.x = b->x - a->x;
+    d.y = b->y - a->y;
+    d.z = b->z - a->z;
+    len = length(&d);
+    n.x = d.x; n.y = d.y; n.z = d.z;
+    if (length2(&d) <= 1.1920929e-7f) {
+        zero(&n);
     } else {
-        f0 = len;
-        if (f0 != f0) f0 = sqrtf(len);
-        f1 = 1.0f / f0;
-        sp10 = sp0 * f1; sp14 = sp4 * f1; sp18 = sp8 * f1;
+        scale(&n, 1.0f / length(&d));
     }
-    dx = c->x - a->x; dy = c->y - a->y; dz = c->z - a->z;
-    sp20 = dx; sp24 = dy; sp28 = dz;
-    dot = sp10 * dx + sp14 * dy + sp18 * dz;
-    *out = dot / r2;
-    if (dot <= 0.0f) {
-        dd2 = dx * dx + dy * dy + dz * dz;
-        goto done;
-    }
-    dd2 = 0.0f;
-    sp30 = c->x - b->x; sp34 = c->y - b->y; sp38 = c->z - b->z;
-    if (sp10 * sp30 + sp14 * sp34 + sp18 * sp38 >= 0.0f) {
-        dd2 = sp30 * sp30 + sp34 * sp34 + sp38 * sp38;
+    v.x = c->x - a->x;
+    v.y = c->y - a->y;
+    v.z = c->z - a->z;
+    dotv = dot(&n, &v);
+    *out = dotv / len;
+    if (dotv <= 0.0f) {
+        d2 = length2(&v);
     } else {
-        sp40 = sp10 * dot; sp44 = sp14 * dot; sp48 = sp18 * dot;
-        sp50 = dx - sp40; sp54 = dy - sp44; sp58 = dz - sp48;
-        dd2 = sp50 * sp50 + sp54 * sp54 + sp58 * sp58;
+        w.x = c->x - b->x;
+        w.y = c->y - b->y;
+        w.z = c->z - b->z;
+        dotw = dot(&n, &w);
+        if (dotw >= 0.0f) {
+            d2 = length2(&w);
+        } else {
+            t.x = n.x*dotv; t.y = n.y*dotv; t.z = n.z*dotv;
+            p.x = v.x - t.x; p.y = v.y - t.y; p.z = v.z - t.z;
+            d2 = length2(&p);
+        }
     }
-done:
-    if (dd2 != dd2) sqrtf(dd2);
-    return dd2;
+    return __builtin_sqrtf(d2);
 }

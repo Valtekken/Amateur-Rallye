@@ -1,65 +1,70 @@
-extern s32 func_002DDA20(void);
+typedef struct Arg1 {
+    u8 pad[0xC];
+    s32 n;
+} Arg1;
+
+typedef struct Obj {
+    u8 pad0[0x14];
+    u8 *begin;
+    u8 *end;
+    u8 pad1[4];
+    u32 stamp;
+} Obj;
+
+typedef struct El8 {
+    void *p;
+    s32 stamp;
+} El8;
+
+extern void **func_002DDA20(void);
 extern void func_002C6528(void *, void *, s32, void *);
-extern s32 func_00303038(void *, void *);
+extern void *func_00303038(void *, void *);
 extern s32 func_00371148(s32);
 
-typedef struct {
-    s32 _0;
-    s32 _4;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    s32 f1C;
-    s32 f20;
-} S1;
-
-s32 func_00330088(void *arg0, S1 *arg1)
+s32 func_00330088(void *arg0, Arg1 *arg1)
 {
+    Obj *o;
+    void *res;
     s32 n;
-    void *obj;
-    void *begin, *end, *a;
-    s32 cap, aligned, tmp;
-    void *slot;
-    s32 r;
-    s32 sp;
+    u8 *key;
 
-    n = arg1->fC;
-    if (n == 0)
+    if (arg1->n == 0)
         return 0;
-    obj = *(void **)func_002DDA20();
-    n = arg1->fC;
-    if (n == 0)
-        goto done;
-    a = (char *)obj + 0x14;
-    begin = *(void **)((char *)obj + 0x14);
-    end = *(void **)((char *)obj + 0x18);
-    cap = ((s32)end - (s32)begin) >> 3;
-    if ((u32)n < (u32)cap)
-        goto L164;
-    aligned = (n + 0x20) & ~0x1F;
-    if ((u32)aligned >= (u32)cap) {
-        func_002C6528(a, end, aligned - cap, &sp);
-    } else {
-        tmp = (s32)aligned * 8 + (s32)begin;
-        if ((u32)tmp < (u32)end) {
-            s32 v = tmp + 8;
-            while ((u32)v < (u32)end)
-                v += 8;
-            tmp = v;
+    key = (u8 *)arg1 + 0xC;
+    o = *(Obj **)func_002DDA20();
+    n = arg1->n;
+    res = NULL;
+    if (n != 0) {
+        u8 **p = &o->begin;
+        if (n >= (s32)((p[1] - p[0]) >> 3)) {
+            El8 x;
+            u32 newcap;
+            u32 cap;
+            x.p = NULL;
+            x.stamp = 0;
+            newcap = (n + 0x20) & ~0x1F;
+            cap = (p[1] - p[0]) >> 3;
+            if (newcap < cap) {
+                u8 *i = p[0] + newcap * 8;
+                u8 *last = p[1];
+                s32 diff = p[1] - i;
+                while (i < p[1])
+                    i += 8;
+                p[1] = last - diff;
+            } else {
+                func_002C6528(p, p[1], newcap - cap, &x);
+            }
         }
-        *(s32 *)((char *)a + 4) = tmp;
+        {
+            u8 *e = o->begin + n * 8;
+            if (*(s32 *)(e + 4) != o->stamp) {
+                *(s32 *)e = func_00303038(o, key);
+                *(s32 *)(e + 4) = o->stamp;
+            }
+            res = *(void **)e;
+        }
     }
-L164:
-    slot = (char *)begin + n * 8;
-    if (*(s32 *)((char *)slot + 4) != *(s32 *)((char *)obj + 0x20)) {
-        *(void **)slot = func_00303038(obj, (char *)arg1 + 0xC);
-        *(s32 *)((char *)slot + 4) = *(s32 *)((char *)obj + 0x20);
-    }
-    r = *(s32 *)slot;
-done:
-    if (r != 0)
-        return func_00371148(r);
+    if (res != NULL)
+        return func_00371148((s32)res);
     return 0;
 }

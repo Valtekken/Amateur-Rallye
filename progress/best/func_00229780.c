@@ -1,102 +1,89 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Node {
+    struct Node *next;
+    struct Node *prev;
+    void *data;
+} Node;
 
-void *D_002AD408(M2C_UNK);                          /* extern */
-M2C_UNK *func_002B1FC0(M2C_UNK);                    /* extern */
-M2C_UNK *func_003D2910(M2C_UNK);                    /* extern */
+typedef struct S00229780 {
+    struct Node *list0;
+    struct Node *list1;
+    f32 f8;
+    f32 fC;
+    f32 f10;
+    f32 f14;
+    s32 f18;
+} S00229780;
 
-void *func_00229780(void *arg0, void *arg1) {
-    M2C_UNK *sp10;
-    M2C_UNK **temp_2;
-    M2C_UNK **temp_2_3;
-    M2C_UNK *var_18;
-    M2C_UNK *var_18_2;
-    M2C_UNK *var_2;
-    M2C_UNK *var_2_2;
-    M2C_UNK *var_4;
-    M2C_UNK *var_4_2;
-    void *temp_21;
-    void *temp_22;
-    void *temp_2_2;
-    void *temp_2_4;
-    void *var_16;
-    void *var_16_2;
+extern void *D_002AD408(s32);
+extern struct Node *func_002B1FC0(s32);
+extern struct Node *func_003D2910(s32);
 
-    temp_2 = M2C_FIELD(arg1, M2C_UNK ***, 0);
-    var_18 = *temp_2;
-    if (var_18 != temp_2) {
-        var_16 = M2C_FIELD(var_18, void **, 8);
-loop_2:
-        temp_2_2 = D_002AD408(0xC);
-        M2C_FIELD(temp_2_2, f32 *, 0) = (f32) M2C_FIELD(var_16, f32 *, 0);
-        M2C_FIELD(temp_2_2, f32 *, 4) = (f32) M2C_FIELD(var_16, f32 *, 4);
-        sp10 = M2C_FIELD(arg0, M2C_UNK **, 0);
-        M2C_FIELD(temp_2_2, f32 *, 8) = (f32) M2C_FIELD(var_16, f32 *, 8);
-        var_4 = func_002B1FC0(0xC);
-        var_2 = var_4 + 8;
-        if (var_4 == NULL) {
-            var_4 = func_003D2910(0xC);
-            var_2 = var_4 + 8;
-        }
-        if (var_2 != NULL) {
-            M2C_FIELD(var_4, void **, 8) = temp_2_2;
-        }
-        M2C_FIELD(var_4, M2C_UNK **, 0) = sp10;
-        M2C_FIELD(var_4, M2C_UNK **, 4) = (M2C_UNK *) M2C_FIELD(sp10, M2C_UNK **, 4);
-        *M2C_FIELD(sp10, M2C_UNK **, 4) = var_4;
-        M2C_FIELD(sp10, M2C_UNK **, 4) = var_4;
-        var_18 = *var_18;
-        if (var_18 != M2C_FIELD(arg1, M2C_UNK ***, 0)) {
-            var_16 = M2C_FIELD(var_18, void **, 8);
-            goto loop_2;
-        }
+void *func_00229780(S00229780 *arg0, S00229780 *arg1) {
+    Node *node;
+    Node *newNode;
+    void *p;
+    void *dst;
+    void *src;
+    S00229780 *a0;
+    S00229780 *a1;
+
+    a0 = arg0;
+    a1 = arg1;
+
+    node = a1->list0->next;
+    if (node != a1->list0) {
+        do {
+            src = node->data;
+            dst = D_002AD408(0xC);
+            ((f32 *)dst)[0] = ((f32 *)src)[0];
+            ((f32 *)dst)[1] = ((f32 *)src)[1];
+            ((f32 *)dst)[2] = ((f32 *)src)[2];
+            newNode = func_002B1FC0(0xC);
+            p = (void *)((char *)newNode + 8);
+            if (newNode == NULL) {
+                newNode = func_003D2910(0xC);
+                p = (void *)((char *)newNode + 8);
+            }
+            if (p != NULL) {
+                newNode->data = dst;
+            }
+            newNode->next = a0->list0;
+            newNode->prev = a0->list0->prev;
+            a0->list0->prev->next = newNode;
+            a0->list0->prev = newNode;
+            node = node->next;
+        } while (node != a1->list0);
     }
-    temp_2_3 = M2C_FIELD(arg1, M2C_UNK ***, 4);
-    temp_22 = arg0 + 8;
-    var_18_2 = *temp_2_3;
-    temp_21 = arg1 + 8;
-    if (var_18_2 != temp_2_3) {
-        var_16_2 = M2C_FIELD(var_18_2, void **, 8);
-loop_11:
-        temp_2_4 = D_002AD408(0xC);
-        M2C_FIELD(temp_2_4, f32 *, 0) = (f32) M2C_FIELD(var_16_2, f32 *, 0);
-        M2C_FIELD(temp_2_4, f32 *, 4) = (f32) M2C_FIELD(var_16_2, f32 *, 4);
-        sp10 = M2C_FIELD(arg0, M2C_UNK **, 4);
-        M2C_FIELD(temp_2_4, f32 *, 8) = (f32) M2C_FIELD(var_16_2, f32 *, 8);
-        var_4_2 = func_002B1FC0(0xC);
-        var_2_2 = var_4_2 + 8;
-        if (var_4_2 == NULL) {
-            var_4_2 = func_003D2910(0xC);
-            var_2_2 = var_4_2 + 8;
-        }
-        if (var_2_2 != NULL) {
-            M2C_FIELD(var_4_2, void **, 8) = temp_2_4;
-        }
-        M2C_FIELD(var_4_2, M2C_UNK **, 0) = sp10;
-        M2C_FIELD(var_4_2, M2C_UNK **, 4) = (M2C_UNK *) M2C_FIELD(sp10, M2C_UNK **, 4);
-        *M2C_FIELD(sp10, M2C_UNK **, 4) = var_4_2;
-        M2C_FIELD(sp10, M2C_UNK **, 4) = var_4_2;
-        var_18_2 = *var_18_2;
-        if (var_18_2 != M2C_FIELD(arg1, M2C_UNK ***, 4)) {
-            var_16_2 = M2C_FIELD(var_18_2, void **, 8);
-            goto loop_11;
-        }
+
+    node = a1->list1->next;
+    if (node != a1->list1) {
+        do {
+            src = node->data;
+            dst = D_002AD408(0xC);
+            ((f32 *)dst)[0] = ((f32 *)src)[0];
+            ((f32 *)dst)[1] = ((f32 *)src)[1];
+            ((f32 *)dst)[2] = ((f32 *)src)[2];
+            newNode = func_002B1FC0(0xC);
+            p = (void *)((char *)newNode + 8);
+            if (newNode == NULL) {
+                newNode = func_003D2910(0xC);
+                p = (void *)((char *)newNode + 8);
+            }
+            if (p != NULL) {
+                newNode->data = dst;
+            }
+            newNode->next = a0->list1;
+            newNode->prev = a0->list1->prev;
+            a0->list1->prev->next = newNode;
+            a0->list1->prev = newNode;
+            node = node->next;
+        } while (node != a1->list1);
     }
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(temp_22, f32 *, 4) = (f32) M2C_FIELD(temp_21, f32 *, 4);
-    M2C_FIELD(temp_22, f32 *, 8) = (f32) M2C_FIELD(temp_21, f32 *, 8);
-    M2C_FIELD(temp_22, f32 *, 0xC) = (f32) M2C_FIELD(temp_21, f32 *, 0xC);
-    M2C_FIELD(temp_22, s32 *, 0x10) = (s32) M2C_FIELD(temp_21, s32 *, 0x10);
-    return arg0;
+
+    a0->f8 = a1->f8;
+    a0->fC = a1->fC;
+    a0->f10 = a1->f10;
+    a0->f14 = a1->f14;
+    a0->f18 = a1->f18;
+    return a0;
 }

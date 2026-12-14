@@ -1,55 +1,41 @@
-extern u32 func_00152D28(void *, void *, u32);
-extern void func_00175AD0(u32, s32);
-extern void func_001C7D18(s32, s32, u32, u32, s32, s32);
-extern u32 func_002B1FC0(s32, u32);
-extern void func_002B2028(u32);
-extern u32 func_003D2910(s32);
-extern void *D_0040E618[];
+typedef struct { u8 data[48]; } E;
+typedef struct { E *b, *e, *c; } Vec;
+extern E *func_001C7D18(E *, E *, E *, int);
+extern void *func_002B1FC0(unsigned);
+extern void *func_003D2910(unsigned);
+extern void *func_00152D28(unsigned);
+extern void func_002B2028(void *);
+extern void func_00175AD0(void *, int);
+extern u32 D_0040E618[];
 
-typedef struct { s64 a, b, c, d, e, f; } __attribute__((packed)) Blk;
-typedef struct { u32 unk0, unk4, unk8; } Vec;
-#define DIV48(x) ((s32)((u32)(x) * 0xAAAAAAABu) >> 4)
+static inline void *raw(unsigned size) { void *r = func_002B1FC0(size); if (r == 0) return func_003D2910(size); return r; }
+static inline E *zeroalloc(void) { E *p = (E *)D_0040E618[-1]; if (p == 0) return func_00152D28(0); D_0040E618[-1] = *(u32 *)p; return p; }
+static inline E *alloc(unsigned n) { unsigned size; E *p; if (n) { size = n * 48; if (size) { p = (E *)raw(size); } else { p = zeroalloc(); } } else p = 0; return p; }
+static inline void destroy(E *p, E *end) { while (p < end) { func_00175AD0(p, 2); ++p; } }
+static inline void freev(E *p, unsigned n) { if (n) { unsigned size = n * 48; if (size) func_002B2028(p); else { *(u32 *)p = D_0040E618[-1]; D_0040E618[-1] = (u32)p; } } }
+static inline E *copy(const E *first, const E *last, E *result) { const E *a = first; int n = last - a; E *d = result; while (n > 0) { *d = *a; ++a; ++d; --n; } return d; }
 
-void *func_001C6E68(Vec *arg0, Vec *arg1, s32 arg5) {
-    u32 t21, t17, t8, t20, t7, n, p, v16, v19, v4;
-    s32 t3;
-    if (arg1 == arg0) return arg0;
-    t21 = arg1->unk4;
-    t17 = arg1->unk0;
-    t8 = arg0->unk0;
-    t20 = DIV48(t21 - t17);
-    if ((u32)DIV48(arg0->unk8 - t8) >= t20) {
-        t7 = DIV48(arg0->unk4 - t8);
-        if ((u32)t7 >= t20) {
-            v4 = t8;
-            n = t20;
-            while (n > 0) { *(Blk *)v4 = *(Blk *)(t8 + (t20 - n) * 0x30); v4 += 0x30; n--; }
-            v16 = v4;
-            while (v16 < arg0->unk4) { func_00175AD0(v16, 2); v16 += 0x30; }
-            func_001C7D18(DIV48(arg0->unk4 - t8) * 0x30 + t17, t21, arg0->unk4, 0, t17, arg5);
+Vec *func_001C6E68(Vec *a, Vec *b) {
+    if (b != a) {
+        E *be = b->e, *bb = b->b;
+        unsigned n = be - bb;
+        E *base = a->b;
+        unsigned capacity = a->c - base;
+        if (capacity < n) {
+            E *p = alloc(n);
+            func_001C7D18(bb, be, p, 0);
+            destroy(a->b, a->e);
+            freev(a->b, a->c - a->b);
+            a->b = p;
+            a->c = p + n;
+        } else if ((unsigned)(a->e - a->b) >= n) {
+            E *p = copy(bb, be, a->b);
+            destroy(p, a->e);
         } else {
-            n = DIV48((t7 * 0x30 + t17) - t17);
-            while (n > 0) { *(Blk *)(t17 + (t7 * 0x30)) = *(Blk *)(t17 + (t7 * 0x30) - n * 0x30); n--; }
-            func_001C7D18(DIV48(arg0->unk4 - t8) * 0x30 + t17, t21, arg0->unk4, 0, t17, arg5);
+            copy(bb, bb + (a->e - a->b), a->b);
+            func_001C7D18((E *)((a->e - a->b) * sizeof(E) + (u32)b->b), b->e, a->e, 0);
         }
-    } else {
-        if (t20 != 0) {
-            u32 sz = t20 * 0x30;
-            if (sz != 0) { v19 = func_002B1FC0(sz, t8); if (v19 == 0) v19 = func_003D2910(sz); }
-            else if (D_0040E618[0] != 0) { v19 = (u32)D_0040E618[0]; D_0040E618[0] = *(void **)D_0040E618[0]; }
-            else v19 = func_00152D28(0, D_0040E618, t8);
-        } else v19 = 0;
-        func_001C7D18(t17, t21, v19, 0, 0, 0);
-        v16 = arg0->unk0;
-        while (v16 < arg0->unk4) { func_00175AD0(v16, 2); v16 += 0x30; }
-        t3 = DIV48(arg0->unk8 - arg0->unk0);
-        if (t3 != 0) {
-            if (t3 * 0x30 != 0) func_002B2028(arg0->unk0);
-            else { *(void **)arg0->unk0 = D_0040E618[0]; D_0040E618[0] = (void *)arg0->unk0; }
-        }
-        arg0->unk0 = v19;
-        arg0->unk8 = t20 * 0x30 + v19;
+        a->e = a->b + n;
     }
-    arg0->unk4 = arg0->unk0 + t20 * 0x30;
-    return arg0;
+    return a;
 }

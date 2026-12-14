@@ -1,65 +1,20 @@
 extern f32 D_00479C98;
 extern f32 D_00479C9C;
 
-typedef struct {
-    s32 f00;
-    s32 f04;
-    s32 f08;
-    s32 f0C;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    s32 f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    f32 f50;
-    f32 f54;
-    s32 f58;
-    s32 f5C;
-} S;
+typedef struct { int a,b,c; } V;
+typedef struct { int a,b; V v1,v2,v3,v4,v5,v6; float f,g; int q,r; } T;
 
-S *func_0016DBF0(S *p) {
-    s32 *p8 = (s32 *)((u8 *)p + 8);
-    s32 *p14 = (s32 *)((u8 *)p + 0x14);
-    s32 *p20 = (s32 *)((u8 *)p + 0x20);
-    s32 *p2C = (s32 *)((u8 *)p + 0x2C);
-    s32 *p38 = (s32 *)((u8 *)p + 0x38);
-    s32 *p44 = (s32 *)((u8 *)p + 0x44);
+static inline void init(V *v){ v->a=0; v->c=(v->b=0); }
 
-    p->f00 = 0;
-    p->f04 = 0;
-    p->f08 = 0;
-    p8[2] = 0;
-    p8[1] = 0;
-    p->f14 = 0;
-    p14[2] = 0;
-    p14[1] = 0;
-    p->f20 = 0;
-    p20[2] = 0;
-    p20[1] = 0;
-    p->f2C = 0;
-    p2C[2] = 0;
-    p2C[1] = 0;
-    p->f38 = 0;
-    p38[2] = 0;
-    p38[1] = 0;
-    p->f44 = 0;
-    p44[2] = 0;
-    p44[1] = 0;
-    p->f50 = D_00479C98 * D_00479C9C;
-    p->f54 = 0.00001f;
-    p->f58 = -1;
-    p->f5C = -1;
-    p->f00 = 0;
+T *func_0016DBF0(T *p) {
+    volatile int stack[24];
+    p->a=0; p->b=0;
+    init(&p->v1); init(&p->v2); init(&p->v3);
+    p->q = -1;
+    init(&p->v4); init(&p->v5); init(&p->v6);
+    p->f = D_00479C98 * D_00479C9C;
+    p->g = 0.00001f;
+    p->r = -1;
+    p->a = 0;
     return p;
 }

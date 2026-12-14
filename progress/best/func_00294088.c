@@ -1,96 +1,36 @@
-typedef struct Obj {
-    s32 f0, f4, f8, fC, f10, f14;
-    s32 sub4, sub8;
-    s32 f20;
-} Obj;
-typedef struct P { s32 f0, f4; } P;
+extern void *D_002AD408(int); extern void D_002AD390(void*);
+extern void func_001D4040(void*,void*),func_001D2CD8(void*,void*),func_001D2488(void*,void*),func_001EAE78(void*,void*,void*),func_001E00E8(void*),func_001DF2B0(void*,void*,int);
+extern void *func_001D4010(void*),*func_001E1C10(void*,void*,void*),*func_001DF4C8(int),*func_001FC500(void*,void*);
+extern int func_001FC760(void);
+extern void func_003FA310(char*,char*,...);
+extern char D_0044DD18[],D_0047B988[],D_0047B990[],D_0047B998[],D_0047B9A0[];
+typedef struct {int x; void *str; char pad[24];} Pair;
+typedef struct {Pair *start,*end,*cap;} Vec;
+typedef struct {int a,b,c,d; char *vt; Vec v; int name;} Obj;
 
-extern void func_003FA310(void *, void *);
-extern void *D_002AD408(s32);
-extern void func_001D4040(void *, void *);
-extern void func_001D2CD8(void *, void *);
-extern void func_001D2488(s32 *, void *);
-extern void func_001EAE78(void *, void *, void *);
-extern void func_001E00E8(void *);
-extern void *func_001E1C10(void *, void *, void *);
-extern void func_001DF2B0(void *, void *, s32);
-extern void *func_001DF4C8(s32);
-extern void *func_001FC760(s32);
-extern void *func_001D4010(void *);
-extern void *func_001FC500(void *, void *);
-extern void D_002AD390(void *);
-extern void *D_0044DD18;
-extern char D_0047B988[], D_0047B990[], D_0047B998[], D_0047B9A0[];
-
-void *func_00294088(s32 unused, s32 arg1, s32 arg2) {
-    u8 L[0x110];
-    Obj *obj;
-    void *sub, *res, *res2, *vt, *vt2, *x, *y;
-    P *p;
-    void (*fn)(void *, s32);
-    void *(*fn2)(void *, void *);
-    s32 off;
-
-#define SP10 (*(s32 *)(L + 0x10))
-#define SP14 (*(s32 *)(L + 0x14))
-#define SP30 (*(s32 *)(L + 0x30))
-#define SP40 (L + 0x40)
-    func_003FA310(L, D_0047B988);
-    obj = D_002AD408(0x24);
-    func_001D4040(&SP10, D_0047B990);
-    sub = (char *)obj + 0x14;
-    obj->f8 = 0; obj->f10 = (s32)&D_0044DD18; obj->fC = 0;
-    obj->f4 = 0; obj->f0 = 0; obj->f14 = 0;
-    ((Obj *)sub)->sub4 = 0; ((Obj *)sub)->sub8 = 0;
-    obj->f20 = SP10;
-    SP10 = 0; SP14 = 0;
-    func_001D4040(&SP30, D_0047B998);
-    SP10 = SP30;
-    func_001D2CD8(&SP14, L);
-    if (((Obj *)sub)->sub4 != ((Obj *)sub)->sub8) {
-        s32 *b = (s32 *)((Obj *)sub)->sub4;
-        if (b != 0) {
-            *b = SP10;
-            func_001D2488(b + 1, &SP14);
-        }
-        ((Obj *)sub)->sub4 = (s32)((char *)((Obj *)sub)->sub4 + 8);
-    } else {
-        func_001EAE78(sub, (void *)((Obj *)sub)->sub4, &SP10);
-    }
-    off = arg2 * 8;
-    func_001E00E8(SP40);
-    func_001D4040(&SP30, D_0047B9A0);
-    res = func_001E1C10(SP40, &SP30, (void *)(arg1 + off));
-    if (res == 0) {
-        if (obj != 0) {
-            vt = *(void **)((char *)obj + 0x10);
-            fn = *(void (**)(void *, s32))((char *)vt + 0xC);
-            fn((char *)obj + *(s16 *)((char *)vt + 8), 3);
-        }
-        D_002AD390((void *)SP14);
-        return 0;
-    }
-    res2 = 0;
-    func_001DF2B0(obj, res, 0);
-    p = (P *)(arg1 + off);
-    if (p->f4 != 0) {
-        res2 = func_001DF4C8(p->f4);
-    } else {
-        x = func_001FC760(p->f4);
-        if (p->f0 != 0) {
-            func_001D4040(&SP30, func_001D4010(p));
-            y = func_001FC500((void *)p->f0, &SP30);
-            if (y != 0) {
-                vt2 = *(void **)((char *)y + 8);
-                fn2 = *(void *(**)(void *, void *))((char *)vt2 + 0x1C);
-                res2 = fn2((char *)y + *(s16 *)((char *)vt2 + 0x18), y);
-            }
-        }
-    }
-    if (res2 != 0) {
-        *(s32 *)((char *)res2 + 0x20) = p->f0;
-        func_001DF2B0(obj, res2, 0);
-    }
-    D_002AD390((void *)SP14);
-    return obj;
+void *func_00294088(int a, int arg1, int arg2) {
+ char L[16]; Pair p; int tmp[4]; char buf[208];
+ Obj *o; Vec *v; int off; void *item; void *res; void *res2; void *x;
+ func_003FA310(L,D_0047B988,arg2);
+ o=D_002AD408(36);
+ func_001D4040(&p,D_0047B990);
+ {int n=p.x; v=&o->v; o->c=0; o->vt=D_0044DD18; o->d=0; o->b=0; o->a=0; v->start=0; v->end=0; v->cap=0; o->name=n;}
+ p.x=0; p.str=0; func_001D4040(tmp,D_0047B998); p.x=tmp[0]; func_001D2CD8(&p.str,L);
+ { Pair *e=v->end; if(e!=v->cap) { if(e) {e->x=p.x; func_001D2488(&e->str,&p.str);} v->end=(Pair*)((char*)v->end+8); } else func_001EAE78(v,e,&p); }
+ off=arg2*8;
+ item=(void*)(arg1+off);
+ func_001E00E8(buf);
+ func_001D4040(tmp,D_0047B9A0);
+ res=func_001E1C10(buf,tmp,item);
+ if(!res) { if(o) {char *vt=o->vt; ((void (*)(void*,int))*(void**)(vt+12))((char*)o+*(s16*)(vt+8),3);} D_002AD390(p.str); return 0; }
+ func_001DF2B0(o,res,0);
+ res2=0;
+ if(*(int*)(arg1+off+4)) res2=func_001DF4C8(*(int*)(arg1+off+4));
+ else { x=*(void**)func_001FC760();
+   if(x) { func_001D4040(tmp,func_001D4010(item));
+     { void *y=func_001FC500(x,tmp);
+       if(y) { char *vt2=*(char**)((char*)y+8); res2=((void*(*)(void*))*(void**)(vt2+0x1C))((char*)y+*(s16*)(vt2+0x18)); } } } }
+ if(res2) { *(int*)((char*)res2+0x20)=*(int*)(arg1+off); func_001DF2B0(o,res2,0); }
+ D_002AD390(p.str);
+ return o;
 }

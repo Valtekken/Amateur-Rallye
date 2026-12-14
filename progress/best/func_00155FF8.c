@@ -1,28 +1,20 @@
 typedef struct {float x,y,z,w;} S16;
-typedef struct {S16 *begin,*end,*cap;} Vec;
+typedef struct {s64 a,b;} __attribute__((packed)) P16;
+typedef struct {S16 *b,*e,*c;} V;
 extern u32 D_0040E618[];
-S16 *func_00155FB0(S16 *,S16 *,S16 *,int);
-void *func_002B1FC0(int);
-void *func_003D2910(int);
-void *func_00152D28(int);
-void func_002B2028(void *);
-void func_00155FF8(Vec *v,S16 *pos,S16 *val) {
-S16 *e,*b,*p,*nb; u32 cap,bytes;
-if(v->end!=v->cap){
- e=v->end; if(e) *e=e[-1];
- e=v->end; v->end=e+1; b=e-1;
- {S16 tmp=*val; int n=b-pos;
- for(;n>0;--n){--b;--e;e->x=b->x;e->y=b->y;e->z=b->z;e->w=b->w;}
- {float x=tmp.x,y=tmp.y,z=tmp.z,w=tmp.w;pos->w=w;pos->x=x;pos->z=z;pos->y=y;}}
-}else{
- cap=v->end-v->begin;cap=cap?cap*2:1;bytes=0;
- if(cap){bytes=cap*16;if(bytes){nb=func_002B1FC0(bytes);if(!nb)nb=func_003D2910(bytes);}
- else {S16 *q=(S16 *)D_0040E618[-1];if(!q)nb=func_00152D28(0);else{nb=q;D_0040E618[-1]=*(u32*)q;}}}
- else{nb=0;bytes=0;}
- p=func_00155FB0(v->begin,pos,nb,0);if(p)*p=*val;
- pos=func_00155FB0(pos,v->end,p+1,0);
- {S16 *first=v->begin,*last=v->end;while(first<last){++first;}}
- {S16 *old=v->begin;cap=v->cap-old;if(cap){int n=cap*16;if(n)func_002B2028(old);else{*(u32*)old=D_0040E618[-1];D_0040E618[-1]=(u32)old;}}}
- v->begin=nb;v->end=pos;v->cap=(S16*)((char*)nb+bytes);
-}
+extern void *func_002B1FC0(int),*func_003D2910(int),*func_00152D28(int);
+extern void func_002B2028(void*);
+extern void *func_00155FB0(S16*,S16*,S16*,int);
+static inline S16* range(S16*a,S16*b,S16*c){return (S16*)func_00155FB0(a,b,c,0);}
+static inline void copy16(S16*d,S16*s){*(P16*)d = *(P16*)s;}
+static inline void copyf(S16*d,S16*s){d->x=s->x;d->y=s->y;d->z=s->z;d->w=s->w;}
+static inline void construct(void*ptr,S16*s){if(ptr){S16*d=(S16*)ptr;copy16(d,s);}}
+static inline void append(S16**p,S16*val){construct(*p,val);++*p;}
+static inline S16 *backcopy(S16*first,S16*last,S16*result){int n=last-first;while(n>0){--result;--last;copyf(result,last);--n;}return result;}
+static inline void* memalloc(int n){void*p=func_002B1FC0(n);if(!p)p=func_003D2910(n);return p;}
+static inline S16* allocate(u32 n,int *bytes){S16*p;*bytes=n*16;if(n){if(*bytes){p=memalloc(*bytes);}else{u32*q=(u32*)D_0040E618[-1];if(!q)p=func_00152D28(0);else{u32 next=*q;p=(S16*)q;D_0040E618[-1]=next;}}}else{p=0;*bytes=0;}return p;}
+static inline void dispose(S16*p,int n){if(n){if(n*16)func_002B2028(p);else{*(u32*)p=D_0040E618[-1];D_0040E618[-1]=(u32)p;}}}
+void func_00155FF8(V*v,S16*pos,S16*val){
+if(v->e!=v->c){S16 tmp;S16 *last=v->e;int n;if(last)copy16(last,last-1);v->e++;*(P16*)&tmp=*(P16*)val;backcopy(pos,v->e-2,v->e-1);copyf(pos,&tmp);}
+else{u32 n=v->e-v->b;int bytes;S16 *p,*cur,*end,*q;n=n?n*2:1;p=allocate(n,&bytes);{S16* first=v->b;cur=range(first,pos,p);}append(&cur,val);end=range(pos,v->e,cur);for(q=v->b;q<v->e;q++){}dispose(v->b,v->c-v->b);v->b=p;v->e=end;v->c=(S16*)((char*)p+bytes);}
 }

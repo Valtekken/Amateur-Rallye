@@ -2,7 +2,7 @@ extern void func_00154E78(void **, s32, s32, s32, s32, s32);
 extern s32 func_00206588(void *);
 extern void func_002068C0(s32, void *, s32 *, s32 *);
 extern s32 func_00299D90(void *, void **, s32 *, s32 *, s32 *, s32 *, s32);
-extern void func_002B2028(void *, void *);
+extern void func_002B2028(void *);
 extern s32 func_00151930(void *);
 extern s32 D_0040E618[];
 extern void *D_0047B700;
@@ -19,7 +19,7 @@ s32 func_002999E0(void *arg0, void *arg1, void **arg2, s32 *arg3, s32 *arg4) {
     s32 res, icon;
     *arg3 = 0; *arg4 = 0;
     p = *arg2;
-    if (((Node *)p)[-1].next != 0) p = func_00151930((char *)p - 0x10);
+    if (((Node *)p)[-1].next != 0) p = (void *)func_00151930((char *)p - 0x10);
     else ((s32 *)((char *)p - 0x10))[2]++;
     sp0 = p;
     if (((Node *)sp0)[-1].next != 0) {
@@ -27,7 +27,7 @@ s32 func_002999E0(void *arg0, void *arg1, void **arg2, s32 *arg3, s32 *arg4) {
             p = sp0;
             {
                 Node *q = (Node *)((char *)p - 0x10);
-                if (q->next != 0) p = func_00151930(q);
+                if (q->next != 0) p = (void *)func_00151930(q);
                 else ((s32 *)q)[2]++;
             }
             sp10 = p;
@@ -55,21 +55,7 @@ s32 func_002999E0(void *arg0, void *arg1, void **arg2, s32 *arg3, s32 *arg4) {
                         var_21 = 1;
                         func_00154E78(arg2, 0, *arg3 - var_20 * 2, 0, 0, 0);
                         func_00154E78(arg2, t1 - *(s32 *)((char *)sp0 - 0x10), t1, 0, 0, 0);
-                    } else {
-                        if (res == 2) {
-                            var_21 = 1;
-                            func_00154E78(arg2, 0, *arg3, 0, 0, 0);
-                            func_00154E78(arg2, var_20 * 2 + (t1 - *(s32 *)((char *)sp0 - 0x10)), t1, 0, 0, 0);
-                        } else if (res == 3) {
-                            var_21 = 1;
-                            func_00154E78(arg2, 0, *arg3 - var_20 * 2, 0, 0, 0);
-                            sp3C = 1;
-                        } else {
-                            func_00154E78((void **)((char *)&sp20 - 0x10), 0, sp20 + sp24 + sp28 - sp2C * 2, 0, 0, 0);
-                        }
-                    }
-                } else {
-                    if (res == 2) {
+                    } else if (res == 2) {
                         var_21 = 1;
                         func_00154E78(arg2, 0, *arg3, 0, 0, 0);
                         func_00154E78(arg2, var_20 * 2 + (t1 - *(s32 *)((char *)sp0 - 0x10)), t1, 0, 0, 0);
@@ -80,6 +66,16 @@ s32 func_002999E0(void *arg0, void *arg1, void **arg2, s32 *arg3, s32 *arg4) {
                     } else {
                         func_00154E78((void **)((char *)&sp20 - 0x10), 0, sp20 + sp24 + sp28 - sp2C * 2, 0, 0, 0);
                     }
+                } else if (res == 2) {
+                    var_21 = 1;
+                    func_00154E78(arg2, 0, *arg3, 0, 0, 0);
+                    func_00154E78(arg2, var_20 * 2 + (t1 - *(s32 *)((char *)sp0 - 0x10)), t1, 0, 0, 0);
+                } else if (res == 3) {
+                    var_21 = 1;
+                    func_00154E78(arg2, 0, *arg3 - var_20 * 2, 0, 0, 0);
+                    sp3C = 1;
+                } else {
+                    func_00154E78((void **)((char *)&sp20 - 0x10), 0, sp20 + sp24 + sp28 - sp2C * 2, 0, 0, 0);
                 }
             }
             {
@@ -87,7 +83,7 @@ s32 func_002999E0(void *arg0, void *arg1, void **arg2, s32 *arg3, s32 *arg4) {
                 s32 c = ((s32 *)q)[2] - 1;
                 ((s32 *)q)[2] = c;
                 if (c == 0) {
-                    if ((s32)((char *)q + 4) != 0) func_002B2028(q, D_0040E618);
+                    if (*(s32 *)((char *)q + 4) + 0x10 != 0) func_002B2028(q);
                     else { *(void **)sp10 = (void *)D_0040E618[3]; D_0040E618[3] = (s32)q; }
                 }
             }
@@ -98,7 +94,7 @@ s32 func_002999E0(void *arg0, void *arg1, void **arg2, s32 *arg3, s32 *arg4) {
         s32 c = ((s32 *)q)[2] - 1;
         ((s32 *)q)[2] = c;
         if (c == 0) {
-            if ((s32)((char *)q + 4) != 0) func_002B2028(q, sp0);
+            if (*(s32 *)((char *)q + 4) + 0x10 != 0) func_002B2028(q);
             else { *(void **)sp0 = (void *)D_0040E618[3]; D_0040E618[3] = (s32)q; }
         }
     }

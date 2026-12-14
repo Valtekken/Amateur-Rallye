@@ -1,10 +1,9 @@
 extern u32 D_00472EE0[];
-
 void *func_001BB4E8(s32 *p){
     volatile char pad[0x30];
-    s32 m1;
     s32 *a1,*a0,*v1,*d;
     s32 i;
+    s32 m1;
     (void)pad;
     p[1]=0;
     p[0]=(s32)D_00472EE0;
@@ -29,10 +28,10 @@ void *func_001BB4E8(s32 *p){
     p[25]=0;
     p[26]=-2;
     p[27]=-2;
-    p[0x1D]=-2;
     p[28]=-2;
+    p[29]=-2;
     p[30]=0;
-    m1 = -1;
+    m1=-1;
     d=p+0x13;
     i=1;
     do{

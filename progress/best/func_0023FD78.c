@@ -1,8 +1,8 @@
-extern s32 func_002518D8(void *, void *, f32, f32, f32, f32, f32, f32, f32);
+extern s32 func_002518D8(void *, void *, f32, f32, f32, f32, f32, f32);
 extern f32 D_00479B54;
 
 typedef struct {
-    f32 x,y,z;
+    f32 x, y, z;
 } Vec3;
 
 typedef struct {
@@ -23,7 +23,7 @@ void *func_0023FD78(Vec3 *p0, Vec3 *p1, UnkArg2 *p2) {
         f32 n0 = n[0], n1 = n[1], n2 = n[2], n3 = n[3];
         f32 d = -(n3 + n0*p0->x + n1*p0->y + n2*p0->z);
         d = d / (n0*p1->x + n1*p1->y + n2*p1->z);
-        if (func_002518D8(cur, &f20, p0->x + p1->x*d, p0->x + p1->x*d, p0->y + p1->y*d, p0->z + p1->z*d, p1->x*d, p1->y*d, p1->z*d) != 0) {
+        if (func_002518D8(cur, &f20, p0->x + p1->x*d, p0->y + p1->y*d, p0->z + p1->z*d, p1->x*d, p1->y*d, p1->z*d) != 0) {
             i = i + 1;
             continue;
         }

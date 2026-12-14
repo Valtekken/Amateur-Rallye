@@ -10,6 +10,8 @@ void func_0022D8E0(void *arg0) {
     float sx, sy, sz;
     float dx, dy, dz;
     int i, j, k;
+    float tmp[4];
+    int v1;
 
     func_0024F6E0(sp, *(void **)((char *)arg0 + 0x24));
     obj = sp[0];
@@ -54,20 +56,20 @@ void func_0022D8E0(void *arg0) {
     sy = *(float *)((char *)arg0 + 0x5C);
     sz = *(float *)((char *)arg0 + 0x60);
 
-    if (count > 1) {
+    v1 = 1;
+    if (v1 < count) {
         char *p = p17 + 0xC;
         int n = count - 1;
         do {
             float v = *(float *)(p + 0);
-            float t;
-            t = minx; if (v < minx) t = v; minx = t;
-            t = maxx; if (v < maxx) t = v; maxx = t;
+            minx = (v < minx) ? v : minx;
+            maxx = (v > maxx) ? v : maxx;
             v = *(float *)(p + 4);
-            t = miny; if (v < miny) t = v; miny = t;
-            t = maxy; if (v < maxy) t = v; maxy = t;
+            miny = (v < miny) ? v : miny;
+            maxy = (v > maxy) ? v : maxy;
             v = *(float *)(p + 8);
-            t = minz; if (v < minz) t = v; minz = t;
-            t = maxz; if (v < maxz) t = v; maxz = t;
+            minz = (v < minz) ? v : minz;
+            maxz = (v > maxz) ? v : maxz;
             p += 0xC;
             n--;
         } while (n != 0);
@@ -88,9 +90,12 @@ void func_0022D8E0(void *arg0) {
                 int kk = 0;
                 do {
                     float z = (kk != 0) ? (maxz + dz) : (minz - dz);
-                    *(float *)(out + 0) = x;
-                    *(float *)(out + 4) = y;
-                    *(float *)(out + 8) = z;
+                    tmp[0] = x;
+                    tmp[1] = y;
+                    tmp[2] = z;
+                    *(float *)(out + 0) = tmp[0];
+                    *(float *)(out + 4) = tmp[1];
+                    *(float *)(out + 8) = tmp[2];
                     out += 0xC;
                     kk++;
                 } while (kk < 2);

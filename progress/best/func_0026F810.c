@@ -16,7 +16,7 @@ static inline void dispose(P*p,int n){if(n){if(n*12)func_002B2028(p);else{*(u32*
 void func_0026F810(V*v,P*pos,P*val){
   if(v->e!=v->c){
     P tmp; P *last=v->e; int n;
-    construct(last,last-1);
+    if(last){*(P8*)last=*(P8*)(last-1);last->x[2]=last[-1].x[2];}
     v->e++;
     copy(&tmp,val);
     backcopy(pos,v->e-2,v->e-1);

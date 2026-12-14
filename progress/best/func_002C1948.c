@@ -1,25 +1,22 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern char D_00481078[];
+void func_00404EA8(void *);
 
-f32 func_00404EA8(M2C_UNK *);                       /* extern */
-extern M2C_UNK D_00481078;
+typedef struct {
+    s32 flag;
+    f32 regs[32];
+    s32 word84;
+    s32 fcr31;
+} PsFloatCtx;
 
-f32 func_002C1948(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
-        M2C_FIELD(arg0, s32 *, 0) = 0;
-        M2C_ERROR(/* unknown instruction: adda.s $f1, $f0 */);
-        return M2C_FIELD(arg0, f32 *, 4);
+void func_002C1948(PsFloatCtx *ctx) {
+    f32 tmp;
+    if (ctx->flag != 0) {
+        ctx->flag = 0;
+        tmp = ctx->word84;
+        tmp = tmp + 0.0f;
+        ctx->regs[0] = ctx->regs[0];
+        (void)tmp;
+    } else {
+        func_00404EA8(&D_00481078[0]);
     }
-    return func_00404EA8(&D_00481078);
 }

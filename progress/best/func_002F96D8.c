@@ -1,36 +1,35 @@
-extern void func_002F97A8(void *, s32);
+extern void *func_003F93CC(void *, void *, s32);
+extern void func_002F97A8(void *, void *);
 extern void func_00377378(void *, void *, void *);
-extern void func_003F93CC(void *, void *, s32);
 
-void func_002F96D8(void *arg0, s32 arg1) {
-    typedef struct {
-        u8 pad[0x3C];
-        void *unk3C;
-        void *unk40;
-        void *array_begin;
-        void *array_end;
-        s32 count;
-    } ArgStruct;
-    
-    ArgStruct *p = (ArgStruct *)arg0;
-    void *array_begin = p->array_begin;
-    void *array_end = p->array_end;
-    s32 count = p->count;
-    void **loop_ptr;
+typedef struct Vec96D8 { void **begin; void **cur; void **end; } Vec96D8;
+typedef struct S96D8 {
+    u8 pad0[0x3C];
+    void *f3C;
+    u8 *f40;
+    u8 pad1[8];
+    Vec96D8 vec;
+} S96D8;
+typedef struct Elem96D8 { u8 pad[8]; s32 f8; s32 fC; } Elem96D8;
 
-    func_003F93CC(array_begin, array_end, 0);
-    count = count - ((u8 *)array_end - (u8 *)array_begin);
+void func_002F96D8(S96D8 *arg0, void *arg1) {
+    Vec96D8 *v = &arg0->vec;
+    void **begin = v->begin;
+    void **cur = v->cur;
+    func_003F93CC(begin, cur, 0);
+    v->cur = (void **)((s32)v->cur - ((s32)cur - (s32)begin));
     func_002F97A8(arg0, arg1);
-    p->count = count;
-
-    if (array_begin != p->count) {
-        loop_ptr = (void **)array_begin;
-        do {
-            void *elem = *loop_ptr;
-            void *addr = (void *)((u8 *)p->unk40 + (*(s32 *)((u8 *)elem + 8) << 4) + (*(s32 *)((u8 *)elem + 0xC) << 2));
-            *(u32 *)addr = 0;
-            func_00377378(p->unk3C, elem, addr);
-            loop_ptr++;
-        } while (loop_ptr != (void **)p->array_end);
+    {
+        Vec96D8 *v2 = v;
+        void **p = v->begin;
+        if (p != v->cur) {
+            do {
+                Elem96D8 *elem = (Elem96D8 *)*p;
+                u8 *addr = arg0->f40 + (elem->f8 << 4) + (elem->fC << 2);
+                *(s32 *)addr = 0;
+                func_00377378(arg0->f3C, elem, addr);
+                p++;
+            } while (p != v2->cur);
+        }
     }
 }

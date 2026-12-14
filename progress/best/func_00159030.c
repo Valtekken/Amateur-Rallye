@@ -1,22 +1,10 @@
-typedef struct E
-{
-  s32 a;
-  s32 b;
-} E;
-typedef struct V
-{
-  E *begin;
-  E *end;
-  E *cap;
-} V;
+typedef struct E { s32 a; s32 b; } E;
+typedef struct V { E *begin; E *end; E *cap; } V;
 extern void D_002AD390(s32);
 extern s32 func_001DF180(void *, s32);
 extern s32 func_002B2028(void *);
 extern u32 D_0040E618[];
-inline u32 inline_fn(u32 arg0)
-{
-  return arg0;
-}
+inline u32 inline_fn(u32 arg0) { return arg0; }
 
 void func_00159030(void *obj, s32 flag)
 {
@@ -29,16 +17,12 @@ void func_00159030(void *obj, s32 flag)
   {
     D_002AD390(p->b);
     ++p;
-    do
-    {
-    }
-    while (0);
+    do { } while (0);
   }
-
-  end = v->cap;
   {
+    E *cap = v->cap;
     E *b = v->begin;
-    s32 n = end - b;
+    s32 n = cap - b;
     if (n)
     {
       if (n * 8)
@@ -53,7 +37,7 @@ void func_00159030(void *obj, s32 flag)
         D_0040E618[new_var2] = inline_fn(new_var);
       }
     }
- do { } while (0);
+    do { } while (0);
   }
   func_001DF180(obj, flag);
 }

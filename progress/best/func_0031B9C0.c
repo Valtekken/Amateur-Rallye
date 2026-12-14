@@ -10,7 +10,7 @@ typedef struct Obj {
     Buf *buf;
 } Obj;
 
-void func_0031B9C0(Obj *arg0, u64 arg1, s32 arg2) {
+void func_0031B9C0(Obj *arg0, u32 arg1, u32 arg2) {
     Buf *p = arg0->buf;
     int n = p->count;
 
@@ -42,7 +42,7 @@ void func_0031B9C0(Obj *arg0, u64 arg1, s32 arg2) {
     p->count += 2;
     *(u64 *)(p->data + p->count) = 0xE;
     p->count += 2;
-    *(u64 *)(p->data + p->count) = (arg1 << 19) | ((u64)(arg2 & 0xFFF) << 32);
+    *(u64 *)(p->data + p->count) = ((u64)arg1 << 19) | ((u64)(arg2 & 0xFFF) << 32);
     p->count += 2;
     *(u64 *)(p->data + p->count) = 0x14;
     p->count += 2;

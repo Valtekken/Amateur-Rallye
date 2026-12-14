@@ -6,11 +6,10 @@ void *func_001FE778(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2, Vec3 *arg3)
 {
     f32 dx, dy, dz;
     f32 len2;
-    f32 inv;
     f32 t;
     f32 px, py, pz;
-    f32 ax, ay, az;   /* arg2 - proj */
-    f32 bx, by, bz;   /* arg3 - proj */
+    f32 ax, ay, az;
+    f32 bx, by, bz;
     f32 rx, ry, rz;
 
     dx = arg3->x - arg2->x;
@@ -23,7 +22,7 @@ void *func_001FE778(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2, Vec3 *arg3)
         dy = 0.0f;
         dz = 0.0f;
     } else {
-        inv = 1.0f / func_003F3E80(len2);
+        f32 inv = 1.0f / func_003F3E80(len2);
         dx = dx * inv;
         dy = dy * inv;
         dz = dz * inv;
@@ -35,10 +34,16 @@ void *func_001FE778(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2, Vec3 *arg3)
     py = arg2->y + dy * t;
     pz = arg2->z + dz * t;
 
-    rx = px; ry = py; rz = pz;
+    ax = arg2->x - px;
+    ay = arg2->y - py;
+    az = arg2->z - pz;
+    bx = arg3->x - px;
+    by = arg3->y - py;
+    bz = arg3->z - pz;
 
-    ax = arg2->x - px; ay = arg2->y - py; az = arg2->z - pz;
-    bx = arg3->x - px; by = arg3->y - py; bz = arg3->z - pz;
+    rx = px;
+    ry = py;
+    rz = pz;
 
     if ((ax * bx + ay * by + az * bz) > 0.0f) {
         f32 lenA = func_003F3E80(ax * ax + ay * ay + az * az);

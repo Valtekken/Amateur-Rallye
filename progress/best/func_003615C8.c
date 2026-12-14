@@ -31,12 +31,13 @@ void func_003615C8(void) {
     s32 dormant = 0;
     s32 totalTag = 0;
     s32 totalVert = 0;
+    s32 pad_0x30[12]; /* force stack frame to 0xc0 */
     Node *node;
     s32 i;
     s32 v3;
     s32 v4;
 
-    func_003F9698(D_00486370);
+    func_00486370();
 
     node = D_0042E8E8->unk0;
     if (node != D_0042E8E8) {

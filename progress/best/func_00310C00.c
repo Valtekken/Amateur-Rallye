@@ -19,10 +19,10 @@ void func_00310C00(S310 *arg0) {
     old = arg0->f10;
     arg0->f14 = t;
     t->f10 = arg0->f38;
-    t->f0 = 0;
     t->f4 = 0;
     t->f8 = 0;
     t->fC = 0;
+    t->f0 = 0;
     if (old) {
         func_002B2028(*(void **)((char *)old + 4));
         D_002AD390(old);
@@ -32,10 +32,10 @@ void func_00310C00(S310 *arg0) {
     arg0->f10 = t2;
     old2 = arg0->f14;
     t2->f10 = arg0->f38;
-    t2->f0 = 0;
     t2->f4 = 0;
     t2->f8 = 0;
     t2->fC = 0;
+    t2->f0 = 0;
     ((T310 *)old2)->fC = 0;
     ((T310 *)arg0->f10)->fC = 0;
     arg0->f34 = -1;

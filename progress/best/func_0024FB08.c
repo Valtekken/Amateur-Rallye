@@ -16,7 +16,7 @@ int func_0024FB08(void *arg0, void *arg1, void *arg2, void *arg3) {
     int i;
 
     *(void **)(sp + 0xA0) = arg2;
-    func_0023F7D8(arg0);
+    func_0023F7D8(s0);
     *(int *)(sp + 0xA4) = 0;
     func_00251B28(sp);
     func_0023EDD0(sp + 0x10);
@@ -37,9 +37,9 @@ int func_0024FB08(void *arg0, void *arg1, void *arg2, void *arg3) {
                     if (inner != node) {
                         do {
                             float *pt = *(float **)((char *)*(void **)((char *)inner + 8) + 0xC);
-                            float f2 = pt[0];
                             float f0 = pt[2];
                             float f1 = pt[1];
+                            float f2 = pt[0];
                             void *dst = *(void **)((char *)s2 + 4);
                             void *endp = *(void **)((char *)s2 + 8);
                             *(float *)(sp + 0x98) = f0;

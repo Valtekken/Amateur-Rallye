@@ -21,7 +21,7 @@ typedef struct ObjB {
 } ObjB;
 
 void func_0028AE90(ObjA *arg0, ObjB *arg1) {
-    f32 S[40];
+    f32 S[36];
     void *obj;
     Inner *p;
 

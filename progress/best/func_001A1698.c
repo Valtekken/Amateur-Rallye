@@ -42,13 +42,13 @@ void *func_001A1698(void *arg0)
   a0_ptr[2] = 0;
   a0_ptr[1] = 0;
   s0[16] = 0;
-  v1_ptr[1] = 0;
   v1_ptr[2] = 0;
+  v1_ptr[1] = 0;
   s0[19] = 0;
-  v0_ptr2[1] = 0;
   v0_ptr2[2] = 0;
+  v0_ptr2[1] = 0;
   s0[22] = 0;
-  (s0 + 22)[2] = 0;
+  a2_ptr[2] = 0;
   a2_ptr[1] = 0;
   s0[3] = func_001918C0(func_00193B60(a0_ptr, a1_ptr, a2_ptr));
   s0[6] = 0;
@@ -57,4 +57,3 @@ void *func_001A1698(void *arg0)
   s0[9] = 0;
   return (void *) s0;
 }
-

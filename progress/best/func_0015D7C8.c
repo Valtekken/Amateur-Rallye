@@ -1,41 +1,38 @@
 typedef struct {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-    /* 0x08 */ f32 z;
-    /* 0x0C */ f32 w;
+    f32 x, y, z, w;
 } Vec4f0015D7C8;
 
 typedef struct {
-    /* 0x00 */ u8 pad0[0x30];
-    /* 0x30 */ Vec4f0015D7C8 unk30;
-    /* 0x40 */ u8 pad40[0x10];
-    /* 0x50 */ Vec4f0015D7C8 unk50;
-    /* 0x60 */ u8 pad60[0x10];
-    /* 0x70 */ u64 flags70;
+    u8 pad0[0x30];
+    Vec4f0015D7C8 unk30;
+    u8 pad40[0x10];
+    Vec4f0015D7C8 unk50;
+    u8 pad60[0x10];
+    u64 flags70;
 } SubObjA0015D7C8;
 
 typedef struct {
-    /* 0x00 */ u8 pad0[0x50];
-    /* 0x50 */ SubObjA0015D7C8 *unk50;
+    u8 pad0[0x50];
+    SubObjA0015D7C8 *unk50;
 } ObjA0015D7C8;
 
 typedef struct {
-    /* 0x00 */ u8 pad0[0x10];
-    /* 0x10 */ s16 offset10;
-    /* 0x12 */ u8 pad12[0x02];
-    /* 0x14 */ void (*fn14)(void *target, void *arg0);
+    u8 pad0[0x10];
+    s16 offset10;
+    u8 pad12[0x02];
+    void (*fn14)(void *target, void *arg0);
 } VtB0015D7C8;
 
 typedef struct {
-    /* 0x00 */ VtB0015D7C8 *vt;
-    /* 0x04 */ u8 pad4[0x0C];
-    /* 0x10 */ Vec4f0015D7C8 unk10;
-    /* 0x20 */ u8 unk20[0x30];
-    /* 0x50 */ Vec4f0015D7C8 unk50;
-    /* 0x60 */ u8 pad60[0x04];
-    /* 0x64 */ s32 unk64;
-    /* 0x68 */ u8 pad68[0x20];
-    /* 0x88 */ s32 unk88;
+    VtB0015D7C8 *vt;
+    u8 pad4[0x0C];
+    Vec4f0015D7C8 unk10;
+    u8 unk20[0x30];
+    Vec4f0015D7C8 unk50;
+    u8 pad60[0x04];
+    s32 unk64;
+    u8 pad68[0x20];
+    s32 unk88;
 } ObjB0015D7C8;
 
 extern u8 D_0044E8E8[];
@@ -59,6 +56,8 @@ void func_0015D7C8(void *arg0, f32 arg1, f32 arg2) {
     ObjA0015D7C8 *objA;
     ObjB0015D7C8 *objB;
     SubObjA0015D7C8 *subA;
+    Vec4f0015D7C8 *p50;
+    Vec4f0015D7C8 *p10;
     Vec4f0015D7C8 stack_vec0;
     Vec4f0015D7C8 stack_vec1;
     f32 f_one = 1.0f;
@@ -81,20 +80,22 @@ void func_0015D7C8(void *arg0, f32 arg1, f32 arg2) {
     stack_vec1.z = 0.0f;
     f_zero = stack_vec1.x;
 
-    objB->unk50.x = f_zero;
-    objB->unk50.y = stack_vec1.y;
-    objB->unk50.w = f_one;
-    objB->unk50.z = stack_vec1.z;
+    p50 = &objB->unk50;
+    p50->x = f_zero;
+    p50->w = f_one;
+    p50->y = stack_vec1.y;
+    p50->z = stack_vec1.z;
 
     stack_vec0.y = f_one;
     stack_vec0.z = f_one;
     stack_vec0.w = f_one;
     stack_vec0.x = f_one;
 
-    objB->unk10.x = f_one;
-    objB->unk10.y = stack_vec0.y;
-    objB->unk10.z = stack_vec0.z;
-    objB->unk10.w = stack_vec0.w;
+    p10 = &objB->unk10;
+    p10->x = f_one;
+    p10->y = stack_vec0.y;
+    p10->z = stack_vec0.z;
+    p10->w = stack_vec0.w;
 
     objB->unk64 = 1;
     objB->unk88 += 2;
@@ -119,13 +120,14 @@ void func_0015D7C8(void *arg0, f32 arg1, f32 arg2) {
     stack_vec0.y = f_one;
     stack_vec0.z = f_zero;
     stack_vec0.x = f_zero;
-    subA->unk30.x = f_zero;
-    subA->unk30.y = stack_vec0.y;
-    subA->unk30.w = f_zero;
-    subA->unk30.z = stack_vec0.z;
+    p50 = &subA->unk30;
+    p50->x = f_zero;
+    p50->y = stack_vec0.y;
+    p50->w = f_zero;
+    p50->z = stack_vec0.z;
 
     subA = objA->unk50;
-    subA->flags70 = (subA->flags70 & ~0x0000000080000000ULL) | 0x0000000100000000ULL;
+    subA->flags70 = (subA->flags70 & ~0x100000000ULL) | 0x100000000ULL;
 
     func_001D4040(&stack_vec0, D_0044E900);
     func_0021E748(objA, &stack_vec0);
@@ -134,10 +136,11 @@ void func_0015D7C8(void *arg0, f32 arg1, f32 arg2) {
     stack_vec0.y = f_zero;
     stack_vec0.z = f_zero;
     stack_vec0.x = f_zero;
-    subA->unk50.x = f_zero;
-    subA->unk50.y = stack_vec0.y;
-    subA->unk50.w = f_one;
-    subA->unk50.z = stack_vec0.z;
+    p50 = &subA->unk50;
+    p50->x = f_zero;
+    p50->y = stack_vec0.y;
+    p50->w = f_one;
+    p50->z = stack_vec0.z;
 
     func_0021E740(objA, 1);
 }

@@ -1,40 +1,25 @@
-typedef struct {
-    s32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-    f32 unk_0C;
-    s32 unk_10;
-    s32 unk_14;
-    f32 unk_18;
-} CameraFixedEntry;
-
+typedef struct Entry { s32 f00; f32 f04, f08, f0C; s32 f10, f14; f32 f18; } Entry;
+typedef struct Dst { u8 pad[0x28]; s32 f28; } Dst;
 extern const char D_00471FC8[];
-extern void func_003F9698(const char *, void *, void *, s32);
+extern void func_003F9698(const char *, void *, u32, f32 *);
 
 void func_0019C9E8(void *arg0, void *arg1, u32 arg2, f32 *arg3) {
-    s32 *base = *(s32 **)((u8 *)arg0 + 0x34);
-    s32 *end = *(s32 **)((u8 *)arg0 + 0x38);
-    s32 diff = end - base;
-    
-    s32 magic = (s32)0xB6DB6DB7;
-    s32 product = diff * magic;
-    s32 count = product >> 2;
-    
+    Dst *dst = arg1;
+    void *src = arg0;
+    Entry *begin = *(Entry **)((u8 *)src + 0x34);
+    Entry *end = *(Entry **)((u8 *)src + 0x38);
+    s32 count = end - begin;
     if (arg2 < (u32)count) {
-        u32 offset = arg2 * 0x1C;
-        void *arg1_ptr = arg1;
-        s32 val00 = ((CameraFixedEntry *)((u8 *)*(s32 **)((u8 *)arg0 + 0x34) + offset))->unk_00;
-        
-        *(s32 *)((u8 *)arg1_ptr + 0x28) = 1;
-        *(s32 *)((u8 *)arg1_ptr + 0x0C) = val00;
-        *(f32 *)((u8 *)arg1_ptr + 0x14) = ((CameraFixedEntry *)((u8 *)*(s32 **)((u8 *)arg0 + 0x34) + offset))->unk_04;
-        *(f32 *)((u8 *)arg1_ptr + 0x18) = ((CameraFixedEntry *)((u8 *)*(s32 **)((u8 *)arg0 + 0x34) + offset))->unk_08;
-        *(f32 *)((u8 *)arg1_ptr + 0x1C) = ((CameraFixedEntry *)((u8 *)*(s32 **)((u8 *)arg0 + 0x34) + offset))->unk_0C;
-        *(s32 *)((u8 *)arg1_ptr + 0x20) = ((CameraFixedEntry *)((u8 *)*(s32 **)((u8 *)arg0 + 0x34) + offset))->unk_10;
-        *(s32 *)((u8 *)arg1_ptr + 0x24) = ((CameraFixedEntry *)((u8 *)*(s32 **)((u8 *)arg0 + 0x34) + offset))->unk_14;
-        *arg3 = ((CameraFixedEntry *)((u8 *)*(s32 **)((u8 *)arg0 + 0x34) + offset))->unk_18;
+        s32 off = arg2 * 0x1C;
+        dst->f28 = 1;
+        *(s32 *)((u8 *)dst + 0x0C) = ((Entry *)((u8 *)begin + off))->f00;
+        *(f32 *)((u8 *)dst + 0x14) = ((Entry *)((u8 *)(*(Entry **)((u8 *)src + 0x34)) + off))->f04;
+        *(f32 *)((u8 *)dst + 0x18) = ((Entry *)((u8 *)(*(Entry **)((u8 *)src + 0x34)) + off))->f08;
+        *(f32 *)((u8 *)dst + 0x1C) = ((Entry *)((u8 *)(*(Entry **)((u8 *)src + 0x34)) + off))->f0C;
+        *(s32 *)((u8 *)dst + 0x20) = ((Entry *)((u8 *)(*(Entry **)((u8 *)src + 0x34)) + off))->f10;
+        *(s32 *)((u8 *)dst + 0x24) = ((Entry *)((u8 *)(*(Entry **)((u8 *)src + 0x34)) + off))->f14;
+        *arg3 = ((Entry *)((u8 *)(*(Entry **)((u8 *)src + 0x34)) + off))->f18;
         return;
     }
-    
-    func_003F9698(D_00471FC8, arg1, arg0, *base);
+    func_003F9698(D_00471FC8, arg1, arg2, arg3);
 }

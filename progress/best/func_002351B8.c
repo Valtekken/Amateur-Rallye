@@ -1,97 +1,84 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -Os -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Vec3f { f32 x, y, z; } Vec3f;
+typedef struct Plane { f32 x, y, z, w; } Plane;
+typedef struct ObjS { void *p0; void *p1; Vec3f _8; f32 _14; void *pA; void *pB; s32 fOwner; } ObjS;
+typedef struct Obj2 { u8 _0[0x18]; void *pA; void *pB; } Obj2;
 
-f32 func_001CF4C0(f32 *);                           /* extern */
-M2C_UNK func_00234A60(void *, void *, void *, s32); /* extern */
+f32 func_001CF4C0(Vec3f *);
+void func_00234A60(void *, void *, void *, s32);
 extern f32 D_004264A0;
 extern f32 D_00478468;
 
-void func_002351B8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    f32 sp10;
-    f32 sp14;
-    f32 sp18;
-    f32 sp20;
-    f32 sp24;
-    f32 sp28;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f3;
-    f32 temp_f5;
-    f32 temp_f6;
-    f32 temp_f6_2;
-    f32 temp_f7;
-    f32 temp_f7_2;
-    f32 temp_f8;
-    s32 var_3;
-    s32 var_3_2;
-    void *temp_18;
-    void *temp_2;
-    void *temp_2_2;
+void func_002351B8(ObjS *argObj, Plane *planeObj, Obj2 *sideOther, Obj2 *objSide, Vec3f *hit) {
+    Vec3f hc;
+    Vec3f dir;
+    Vec3f off;
+    Vec3f *d = &dir;
+    Vec3f *p0 = (Vec3f *)argObj->p0;
+    Vec3f *p1 = (Vec3f *)argObj->p1;
+    f32 len;
+    f32 t;
+    f32 denom;
+    f32 dval;
+    f32 dx, dy, dz;
+    f32 nx, ny, nz;
+    f32 ax, ay, az;
+    s32 side;
+    void *vp;
 
-    temp_18 = M2C_FIELD(arg0, void **, 0);
-    temp_2 = M2C_FIELD(arg0, void **, 4);
-    sp10 = M2C_FIELD(temp_2, f32 *, 0) - M2C_FIELD(temp_18, f32 *, 0);
-    sp14 = M2C_FIELD(temp_2, f32 *, 4) - M2C_FIELD(temp_18, f32 *, 4);
-    sp18 = M2C_FIELD(temp_2, f32 *, 8) - M2C_FIELD(temp_18, f32 *, 8);
-    temp_f0 = func_001CF4C0(&sp10);
-    if (temp_f0 < D_00478468) {
-        sp10 = 0.0f;
-        sp14 = 0.0f;
-        sp18 = 0.0f;
+    dx = p1->x - p0->x;
+    dy = p1->y - p0->y;
+    dz = p1->z - p0->z;
+    dir.x = dx;
+    dir.y = dy;
+    dir.z = dz;
+    len = func_001CF4C0(d);
+    if (len < D_00478468) {
+        dir.x = 0.0f;
+        dir.y = 0.0f;
+        dir.z = 0.0f;
     } else {
-        sp10 /= temp_f0;
-        M2C_FIELD(&sp10, f32 *, 4) = (f32) (M2C_FIELD(&sp10, f32 *, 4) / temp_f0);
-        M2C_FIELD(&sp10, f32 *, 8) = (f32) (M2C_FIELD(&sp10, f32 *, 8) / temp_f0);
+        nx = dir.x / len;
+        ny = d->y / len;
+        nz = d->z / len;
+        dir.x = nx;
+        d->y = ny;
+        d->z = nz;
     }
-    temp_f1 = M2C_FIELD(arg1, f32 *, 0);
-    temp_f5 = M2C_FIELD(arg1, f32 *, 4);
-    temp_f3 = M2C_FIELD(arg1, f32 *, 8);
-    temp_f7 = M2C_FIELD(&sp10, f32 *, 4);
-    temp_f6 = M2C_FIELD(&sp10, f32 *, 8);
-    temp_f0_2 = -(M2C_FIELD(arg1, f32 *, 0xC) + ((temp_f1 * M2C_FIELD(temp_18, f32 *, 0)) + (temp_f5 * M2C_FIELD(temp_18, f32 *, 4)) + (temp_f3 * M2C_FIELD(temp_18, f32 *, 8)))) / ((temp_f1 * sp10) + (temp_f5 * temp_f7) + (temp_f3 * temp_f6));
-    temp_f6_2 = temp_f6 * temp_f0_2;
-    temp_f8 = sp10 * temp_f0_2;
-    temp_f7_2 = temp_f7 * temp_f0_2;
-    sp28 = temp_f6_2;
-    sp20 = temp_f8;
-    sp24 = temp_f7_2;
-    M2C_FIELD(arg4, f32 *, 8) = (f32) (M2C_FIELD(temp_18, f32 *, 8) + temp_f6_2);
-    M2C_FIELD(arg4, f32 *, 0) = (f32) (M2C_FIELD(temp_18, f32 *, 0) + temp_f8);
-    M2C_FIELD(arg4, f32 *, 4) = (f32) (M2C_FIELD(temp_18, f32 *, 4) + temp_f7_2);
-    temp_2_2 = M2C_FIELD(arg0, void **, 0);
-    temp_f1_2 = (M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(temp_2_2, f32 *, 0)) + (M2C_FIELD(arg1, f32 *, 4) * M2C_FIELD(temp_2_2, f32 *, 4)) + (M2C_FIELD(arg1, f32 *, 8) * M2C_FIELD(temp_2_2, f32 *, 8)) + M2C_FIELD(arg1, f32 *, 0xC);
-    var_3 = 0;
-    if (D_004264A0 <= temp_f1_2) {
-        var_3 = 1;
-    } else if (temp_f1_2 <= -D_004264A0) {
-        var_3 = -1;
+    ax = dir.x;
+    ay = d->y;
+    az = d->z;
+    denom = planeObj->x * p0->x + planeObj->y * p0->y + planeObj->z * p0->z;
+    t = -(planeObj->w + denom) / (planeObj->x * ax + planeObj->y * ay + planeObj->z * az);
+    off.x = ax * t;
+    off.y = ay * t;
+    off.z = az * t;
+    hit->x = p0->x + off.x;
+    hit->y = p0->y + off.y;
+    hit->z = p0->z + off.z;
+    hc.x = hit->x;
+    hc.y = hit->y;
+    hc.z = hit->z;
+    dval = planeObj->x * ((Vec3f *)argObj->p0)->x + planeObj->y * ((Vec3f *)argObj->p0)->y + planeObj->z * ((Vec3f *)argObj->p0)->z + planeObj->w;
+    side = 0;
+    if (D_004264A0 <= dval) {
+        side = 1;
+    } else if (dval <= -D_004264A0) {
+        side = -1;
     }
-    if (var_3 != -1) {
-        func_00234A60(arg2, M2C_FIELD(arg0, void **, 4), arg4, M2C_FIELD(arg0, s32 *, 0x20));
-        func_00234A60(arg3, M2C_FIELD(arg0, void **, 0), arg4, M2C_FIELD(arg0, s32 *, 0x20));
-        M2C_FIELD(arg2, void **, 0x1C) = arg1;
-        M2C_FIELD(arg2, s32 *, 0x18) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
-        var_3_2 = M2C_FIELD(arg0, s32 *, 0x18);
+    if (side == -1) {
+        func_00234A60(sideOther, argObj->p0, hit, argObj->fOwner);
+        func_00234A60(objSide, argObj->p1, hit, argObj->fOwner);
+        sideOther->pB = planeObj;
+        sideOther->pA = *(void **)((char *)argObj + 0x18);
+        vp = *(void **)((char *)argObj + 0x1C);
     } else {
-        func_00234A60(arg2, M2C_FIELD(arg0, void **, 0), arg4, M2C_FIELD(arg0, s32 *, 0x20));
-        func_00234A60(arg3, M2C_FIELD(arg0, void **, 4), arg4, M2C_FIELD(arg0, s32 *, 0x20));
-        M2C_FIELD(arg2, void **, 0x1C) = arg1;
-        M2C_FIELD(arg2, s32 *, 0x18) = (s32) M2C_FIELD(arg0, s32 *, 0x18);
-        var_3_2 = M2C_FIELD(arg0, s32 *, 0x1C);
+        func_00234A60(sideOther, argObj->p1, hit, argObj->fOwner);
+        func_00234A60(objSide, argObj->p0, hit, argObj->fOwner);
+        sideOther->pB = planeObj;
+        sideOther->pA = *(void **)((char *)argObj + 0x1C);
+        vp = *(void **)((char *)argObj + 0x18);
     }
-    M2C_FIELD(arg3, void **, 0x1C) = arg1;
-    M2C_FIELD(arg3, s32 *, 0x18) = var_3_2;
+    objSide->pB = planeObj;
+    objSide->pA = vp;
+    if (hc.x != 0.0f) { objSide->pB = planeObj; }
 }

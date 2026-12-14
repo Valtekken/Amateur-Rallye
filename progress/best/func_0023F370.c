@@ -5,105 +5,120 @@ extern void func_00259298(void *, int);
 extern void func_002B2028(void *);
 extern void *D_0040E618[];
 
-void func_0023F370(void *arg0, int arg1) {
-    int i, n;
-    void **p;
-    void *obj;
+typedef struct {
+    void **array0_start;
+    void **array0_end;
+    s32 field_08;
+    void **array1_start;
+    void **array1_end;
+    s32 field_14;
+    void **array2_start;
+    void **array2_end;
+    s32 field_20;
+    void *refobj_24;
+    void *refobj_28;
+} Struct_0023F370;
 
-    n = (*(int *)((char *)arg0 + 4) - *(int *)((char *)arg0 + 0)) >> 2;
+void func_0023F370(Struct_0023F370 *arg0, s32 arg1) {
+    s32 i, n;
+    void *obj;
+    void *vt;
+    s16 vt_off;
+    
+    n = ((char *)arg0->array0_end - (char *)arg0->array0_start) >> 2;
     for (i = 0; i < n; i++) {
-        obj = *(void **)(*(int *)((char *)arg0 + 0) + i * 4);
+        obj = arg0->array0_start[i];
         if (obj != 0) func_00259298(obj, 3);
     }
 
-    n = (*(int *)((char *)arg0 + 0x10) - *(int *)((char *)arg0 + 0xC)) >> 2;
+    n = ((char *)arg0->array1_end - (char *)arg0->array1_start) >> 2;
     for (i = 0; i < n; i++) {
-        obj = *(void **)(*(int *)((char *)arg0 + 0xC) + i * 4);
+        obj = arg0->array1_start[i];
         if (obj != 0) func_0024C220(obj, 3);
     }
 
-    n = (*(int *)((char *)arg0 + 0x1C) - *(int *)((char *)arg0 + 0x18)) >> 2;
+    n = ((char *)arg0->array2_end - (char *)arg0->array2_start) >> 2;
     for (i = 0; i < n; i++) {
-        obj = *(void **)(*(int *)((char *)arg0 + 0x18) + i * 4);
+        obj = arg0->array2_start[i];
         if (obj != 0) func_00250040(obj, 3);
     }
 
-    obj = *(void **)((char *)arg0 + 0x24);
+    obj = arg0->refobj_24;
     if (obj != 0) {
-        int ref = *(int *)obj - 1;
-        *(int *)obj = ref;
-        if (ref == 0) {
-            void *vt = *(void **)((char *)obj + 4);
-            ((void (*)(void *, int))*(void **)((char *)vt + 0xC))((char *)obj + *(s16 *)((char *)vt + 8), 3);
-        }
-        *(void **)((char *)arg0 + 0x24) = 0;
-    }
-
-    obj = *(void **)((char *)arg0 + 0x28);
-    if (obj != 0) {
-        int ref = *(int *)obj - 1;
-        *(int *)obj = ref;
-        if (ref == 0) {
-            void *vt = *(void **)((char *)obj + 4);
-            ((void (*)(void *, int))*(void **)((char *)vt + 0xC))((char *)obj + *(s16 *)((char *)vt + 8), 3);
-        }
-        *(void **)((char *)arg0 + 0x28) = 0;
-    }
-
-    obj = *(void **)((char *)arg0 + 0x28);
-    if (obj != 0) {
-        int ref = *(int *)obj - 1;
-        *(int *)obj = ref;
-        if (ref == 0) {
-            void *vt = *(void **)((char *)obj + 4);
-            ((void (*)(void *, int))*(void **)((char *)vt + 0xC))((char *)obj + *(s16 *)((char *)vt + 8), 3);
-        }
-    }
-
-    obj = *(void **)((char *)arg0 + 0x24);
-    if (obj != 0) {
-        int ref = *(int *)obj - 1;
-        *(int *)obj = ref;
-        if (ref == 0) {
-            void *vt = *(void **)((char *)obj + 4);
-            ((void (*)(void *, int))*(void **)((char *)vt + 0xC))((char *)obj + *(s16 *)((char *)vt + 8), 3);
-        }
-    }
-
-    {
-        void *b = *(void **)((char *)arg0 + 0x18);
-        int capCount = (*(int *)((char *)arg0 + 0x20) - (int)b) >> 2;
-        if (capCount != 0) {
-            if ((capCount * 4) != 0) {
-                func_002B2028(b);
-            } else {
-                *(void **)b = D_0040E618[-1];
-                D_0040E618[-1] = b;
+        obj = arg0->refobj_28;
+        if (obj != 0) {
+            s32 ref = *(s32 *)obj - 1;
+            *(s32 *)obj = ref;
+            if (ref == 0) {
+                vt = *(void **)((char *)obj + 4);
+                vt_off = *(s16 *)((char *)vt + 8);
+                ((void (*)(void *, s32))*(void **)((char *)vt + 0xC))((char *)obj + vt_off, 3);
             }
         }
+        arg0->refobj_28 = 0;
     }
-    {
-        void *b = *(void **)((char *)arg0 + 0xC);
-        int capCount = (*(int *)((char *)arg0 + 0x14) - (int)b) >> 2;
-        if (capCount != 0) {
-            if ((capCount * 4) != 0) {
-                func_002B2028(b);
-            } else {
-                *(void **)b = D_0040E618[-1];
-                D_0040E618[-1] = b;
-            }
+
+    obj = arg0->refobj_28;
+    if (obj != 0) {
+        s32 ref = *(s32 *)obj - 1;
+        *(s32 *)obj = ref;
+        if (ref == 0) {
+            vt = *(void **)((char *)obj + 4);
+            vt_off = *(s16 *)((char *)vt + 8);
+            ((void (*)(void *, s32))*(void **)((char *)vt + 0xC))((char *)obj + vt_off, 3);
+        }
+        arg0->refobj_28 = 0;
+    }
+
+    obj = arg0->refobj_24;
+    if (obj != 0) {
+        s32 ref = *(s32 *)obj - 1;
+        *(s32 *)obj = ref;
+        if (ref == 0) {
+            vt = *(void **)((char *)obj + 4);
+            vt_off = *(s16 *)((char *)vt + 8);
+            ((void (*)(void *, s32))*(void **)((char *)vt + 0xC))((char *)obj + vt_off, 3);
         }
     }
-    {
-        void *b = *(void **)((char *)arg0 + 0);
-        int capCount = (*(int *)((char *)arg0 + 8) - (int)b) >> 2;
-        if (capCount != 0) {
-            if ((capCount * 4) != 0) {
-                func_002B2028(b);
-            } else {
-                *(void **)b = D_0040E618[-1];
-                D_0040E618[-1] = b;
-            }
+
+    obj = arg0->refobj_24;
+    if (obj != 0) {
+        s32 ref = *(s32 *)obj - 1;
+        *(s32 *)obj = ref;
+        if (ref == 0) {
+            vt = *(void **)((char *)obj + 4);
+            vt_off = *(s16 *)((char *)vt + 8);
+            ((void (*)(void *, s32))*(void **)((char *)vt + 0xC))((char *)obj + vt_off, 3);
+        }
+    }
+
+    n = ((char *)arg0->field_20 - (char *)arg0->array2_start) >> 2;
+    if (n != 0) {
+        if (n * 4 != 0) {
+            func_002B2028(arg0->array2_start);
+        } else {
+            *(void **)arg0->array2_start = D_0040E618[-1];
+            D_0040E618[-1] = arg0->array2_start;
+        }
+    }
+
+    n = ((char *)arg0->field_14 - (char *)arg0->array1_start) >> 2;
+    if (n != 0) {
+        if (n * 4 != 0) {
+            func_002B2028(arg0->array1_start);
+        } else {
+            *(void **)arg0->array1_start = D_0040E618[-1];
+            D_0040E618[-1] = arg0->array1_start;
+        }
+    }
+
+    n = ((char *)arg0->field_08 - (char *)arg0->array0_start) >> 2;
+    if (n != 0) {
+        if (n * 4 != 0) {
+            func_002B2028(arg0->array0_start);
+        } else {
+            *(void **)arg0->array0_start = D_0040E618[-1];
+            D_0040E618[-1] = arg0->array0_start;
         }
     }
 

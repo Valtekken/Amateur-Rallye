@@ -1,151 +1,70 @@
-typedef struct S_func_001B2620_arg0 {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-} S_func_001B2620_arg0;
+typedef f32 V4[4] __attribute__((aligned(16)));
+typedef struct { f32 x, y, z; } V3;
 
-typedef struct S_func_001B2408_arg0 {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-    s32 unk_0C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    s32 unk_1C;
-    f32 unk_20;
-    s32 unk_24;
-    f32 unk_28;
-    s32 unk_2C;
-    f32 unk_30;
-    s32 unk_34;
-    f32 unk_38;
-    f32 unk_3C;
-    f32 unk_40;
-    u8 pad44[4];
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    f32 unk_54;
-    f32 unk_58;
-    f32 unk_5C;
-    f32 unk_60;
-    f32 unk_64;
-    u8 pad68[4];
-    f32 unk_6C;
-    f32 unk_70;
-    f32 unk_74;
-    f32 unk_78;
-    f32 unk_7C;
-    u8 pad80[4];
-    f32 unk_84;
-    f32 unk_88;
-    f32 unk_8C;
-    u8 pad90[4];
-    f32 unk_94;
-    f32 unk_98;
-    u8 pad9C[4];
-    f32 unk_A0;
-    f32 unk_A4;
-    f32 unk_A8;
-    f32 unk_AC;
-    f32 unk_B0;
-    f32 unk_B4;
-    f32 unk_B8;
-    f32 unk_BC;
-    f32 unk_C0;
-    f32 unk_C4;
-    void *unk_C8;
-    s32 unk_CC;
-    u8 padD0[4];
-    s32 unk_D4;
-    u8 unk_D8[8];
-    s32 unk_E0;
-    s32 unk_E4;
-    u8 padE8[4];
-    void *unk_EC;
-    s32 unk_F0;
-    u8 padF4[4];
-    void *unk_F8;
-    s32 unk_FC;
-    u8 pad100[4];
-    f32 unk_104;
-    void *unk_108;
-    u8 pad10C[8];
-    f32 unk_114;
-    f32 unk_118;
-    f32 unk_11C;
-    f32 unk_120;
-    f32 unk_124;
-    f32 unk_128;
-    f32 unk_12C;
-    f32 unk_130;
-    void *unk_134;
-    s32 unk_138;
-    u8 pad13C[4];
-    f32 unk_140;
-    s32 unk_144;
-    f32 unk_148;
-} S_func_001B2408_arg0;
-
-extern void func_001B1FB0(void *, void *, void *, f32, f32, f32);
+extern void func_001B1FB0(void *, f32 *, f32 *);
 extern f32 func_001D5E70(void *, f32, f32);
 
-S_func_001B2620_arg0 *func_001B2620(S_func_001B2620_arg0 *arg0, S_func_001B2408_arg0 *arg1) {
-    f32 sp0[0x50];
-    f32 *pA4 = (f32 *)(arg1 + 0xA4);
-    f32 *pB0 = (f32 *)(arg1 + 0xB0);
-    void *pD8 = arg1->unk_D8;
-    
-    sp0[0x00/4] = pA4[0];
-    sp0[0x10/4] = arg1->unk_00 - pA4[0];
-    sp0[0x04/4] = pA4[1];
-    sp0[0x14/4] = arg1->unk_04 - pA4[1];
-    sp0[0x08/4] = pA4[2];
-    sp0[0x18/4] = arg1->unk_08 - pA4[2];
-    
-    func_001B1FB0((void *)pA4, &sp0[0x20/4], &sp0[0x30/4], pA4[0], pA4[1], pA4[2]);
-    
-    sp0[0x40/4] = sp0[0x10/4] * sp0[0x20/4] + sp0[0x14/4] * sp0[0x24/4] + sp0[0x18/4] * sp0[0x28/4];
-    sp0[0x44/4] = sp0[0x10/4] * sp0[0x30/4] + sp0[0x14/4] * sp0[0x34/4] + sp0[0x18/4] * sp0[0x38/4];
-    sp0[0x48/4] = sp0[0x10/4] * pB0[0] + sp0[0x14/4] * pB0[1] + sp0[0x18/4] * pB0[2];
-    
-    sp0[0x50/4] = func_001D5E70(pD8, -1.0f, 1.0f) * arg1->unk_54;
-    sp0[0x54/4] = func_001D5E70(pD8, -1.0f, 1.0f) * arg1->unk_58;
-    sp0[0x58/4] = func_001D5E70(pD8, -1.0f, 1.0f) * arg1->unk_5C;
-    
-    sp0[0x60/4] = (sp0[0x40/4] + sp0[0x50/4]) / (arg1->unk_48 + 1.0f);
-    sp0[0x64/4] = (sp0[0x44/4] + sp0[0x54/4]) / (arg1->unk_4C + 1.0f);
-    sp0[0x68/4] = (sp0[0x48/4] + sp0[0x58/4]) / (arg1->unk_50 + 1.0f);
-    
-    sp0[0xA0/4] = sp0[0x20/4] * sp0[0x60/4];
-    sp0[0xA4/4] = sp0[0x24/4] * sp0[0x60/4];
-    sp0[0xA8/4] = sp0[0x28/4] * sp0[0x60/4];
-    sp0[0xB0/4] = sp0[0x30/4] * sp0[0x64/4];
-    sp0[0xB4/4] = sp0[0x34/4] * sp0[0x64/4];
-    sp0[0xB8/4] = sp0[0x38/4] * sp0[0x64/4];
-    
-    sp0[0x90/4] = arg1->unk_00 - sp0[0xA0/4];
-    sp0[0x94/4] = arg1->unk_04 - sp0[0xA4/4];
-    sp0[0x98/4] = arg1->unk_08 - sp0[0xA8/4];
-    sp0[0x80/4] = sp0[0x90/4] - sp0[0xB0/4];
-    sp0[0x84/4] = sp0[0x94/4] - sp0[0xB4/4];
-    sp0[0x88/4] = sp0[0x98/4] - sp0[0xB8/4];
-    sp0[0x80/4] = sp0[0x80/4] - pB0[2] * sp0[0x68/4];
-    sp0[0x84/4] = sp0[0x84/4] - pB0[1] * sp0[0x68/4];
-    sp0[0x88/4] = sp0[0x88/4] - pB0[0] * sp0[0x68/4];
-    
-    sp0[0xC0/4] = pB0[0] * sp0[0x68/4];
-    sp0[0xC4/4] = pB0[1] * sp0[0x68/4];
-    sp0[0xC8/4] = pB0[2] * sp0[0x68/4];
-    
-    arg0->unk_00 = sp0[0x80/4];
-    arg0->unk_04 = sp0[0x84/4];
-    arg0->unk_08 = sp0[0x88/4];
-    
-    sp0[0x70/4] = sp0[0x80/4];
-    sp0[0x74/4] = sp0[0x84/4];
-    sp0[0x78/4] = sp0[0x88/4];
-    
-    return arg0;
+V3 *func_001B2620(V3 *out, u8 *arg1)
+{
+    f32 *v = (f32 *)arg1;
+    V3 *pA4 = (V3 *)(arg1 + 0xA4);
+    V3 *pB0 = (V3 *)(arg1 + 0xB0);
+    V3 *pD8 = (V3 *)(arg1 + 0xD8);
+    f32 t, r0, r1, r2;
+    V4 tA4, d, a, b, dot, r, s, t70, n, q, u, w, w2;
+
+    t = pA4->x;
+    tA4[0] = t;
+    d[0] = v[0] - t;
+    t = pA4->y;
+    tA4[1] = t;
+    d[1] = v[1] - t;
+    t = pA4->z;
+    tA4[2] = t;
+    d[2] = v[2] - t;
+
+    func_001B1FB0(pA4, a, b);
+
+    dot[0] = d[0]*a[0] + d[1]*a[1] + d[2]*a[2];
+    dot[1] = d[0]*b[0] + d[1]*b[1] + d[2]*b[2];
+    dot[2] = d[0]*pB0->x + d[1]*pB0->y + d[2]*pB0->z;
+
+    r0 = func_001D5E70(pD8, -1.0f, 1.0f) * v[0x54/4];
+    r1 = func_001D5E70(pD8, -1.0f, 1.0f) * v[0x58/4];
+    r2 = func_001D5E70(pD8, -1.0f, 1.0f) * v[0x5C/4];
+
+    s[0] = (dot[0] + r0) / (v[0x48/4] + 1.0f);
+    s[1] = (dot[1] + r1) / (v[0x4C/4] + 1.0f);
+    s[2] = (dot[2] + r2) / (v[0x50/4] + 1.0f);
+    r[0] = r0;
+    r[1] = r1;
+    r[2] = r2;
+
+    u[0] = a[0]*s[0];
+    u[1] = a[1]*s[0];
+    u[2] = a[2]*s[0];
+    w[0] = b[0]*s[1];
+    w[1] = b[1]*s[1];
+    w[2] = b[2]*s[1];
+
+    q[0] = v[0] - u[0];
+    q[1] = v[1] - u[1];
+    q[2] = v[2] - u[2];
+    n[0] = q[0] - w[0];
+    n[1] = q[1] - w[1];
+    n[2] = q[2] - w[2];
+
+    w2[0] = pB0->x*s[2];
+    w2[1] = pB0->y*s[2];
+    w2[2] = pB0->z*s[2];
+
+    out->x = n[0] - w2[0];
+    out->y = n[1] - w2[1];
+    out->z = n[2] - w2[2];
+
+    t70[0] = out->x;
+    t70[1] = out->y;
+    t70[2] = out->z;
+
+    return out;
 }

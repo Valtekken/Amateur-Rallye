@@ -1,7 +1,7 @@
 extern void func_001D4040(void *, const char *);
 extern s32 func_001E3598(s32, void *);
 extern f32 func_001E3610(s32, void *);
-extern s32 func_001E3650(s32, s32);
+extern s32 func_001E3650(s32, void *);
 extern s32 func_001E38C8(s32, void *);
 extern s32 func_001E4280(void);
 extern void func_003FA310(void *, const char *, s32);
@@ -28,6 +28,7 @@ void func_0016CCC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 t2;
     s32 clamped;
     s32 r;
+    s32 max;
 
     *(s32 *)((u8 *)arg0 + 0x38) = arg3;
     *(s32 *)((u8 *)arg0 + 0x34) = arg4;
@@ -70,18 +71,25 @@ void func_0016CCC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         func_003FA310(L.sp10, D_0044FB20, arg2);
         func_001D4040(L.sp50, L.sp10);
 
+        max = 0x50;
         if (func_001E38C8(func_001E4280(), L.sp40) != 0) {
-            r = func_001E3650(func_001E4280(), (s32)L.sp40);
-            if (r < 0) clamped = 0;
-            else if (r > 0x50) clamped = 0x50;
-            else clamped = r;
+            r = func_001E3650(func_001E4280(), L.sp40);
+            clamped = (s32)(f32)r;
+            if (clamped < 0) {
+                clamped = 0;
+            } else if (max < clamped) {
+                clamped = max;
+            }
             *(f32 *)((u8 *)arg0 + 0x2C) = (f32)clamped / 100.0f;
         }
         if (func_001E38C8(func_001E4280(), L.sp50) != 0) {
-            r = func_001E3650(func_001E4280(), (s32)L.sp50);
-            if (r < 0) clamped = 0;
-            else if (r > 0x50) clamped = 0x50;
-            else clamped = r;
+            r = func_001E3650(func_001E4280(), L.sp50);
+            clamped = (s32)(f32)r;
+            if (clamped < 0) {
+                clamped = 0;
+            } else if (max < clamped) {
+                clamped = max;
+            }
             *(f32 *)((u8 *)arg0 + 0x30) = (f32)clamped / 100.0f;
         }
 

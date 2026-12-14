@@ -7,18 +7,16 @@ void func_0022ECF8(Vec3 *out, int count, Vec3 *pts) {
     float maxx = minx;
     float maxy = miny;
     float maxz = minz;
-    Vec3 v;
     int i;
+    Vec3 v;
+    int one = 1;
 
-    if (1 < count) {
+    if (one < count) {
         Vec3 *p = pts + 1;
         i = count - 1;
         do {
             float x = p->x;
-            float y;
-            float z;
-            float t;
-            float u;
+            float t, u;
             t = x;
             if (minx < x) t = minx;
             minx = t;
@@ -26,7 +24,7 @@ void func_0022ECF8(Vec3 *out, int count, Vec3 *pts) {
             if (maxx < x) u = x; else u = maxx;
             maxx = u;
 
-            y = p->y;
+            float y = p->y;
             t = y;
             if (miny < y) t = miny;
             miny = t;
@@ -34,7 +32,7 @@ void func_0022ECF8(Vec3 *out, int count, Vec3 *pts) {
             if (maxy < y) u = y; else u = maxy;
             maxy = u;
 
-            z = p->z;
+            float z = p->z;
             t = z;
             if (minz < z) t = minz;
             minz = t;

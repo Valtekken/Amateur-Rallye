@@ -1,117 +1,121 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0 -fno-schedule-insns, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct S {
+    s32 w0;
+    s32 w4;
+    s32 pad8;
+    s32 padC;
+    f32 f10;
+    f32 f14;
+    f32 f18;
+    f32 f1C;
+    f32 f20;
+    f32 f24;
+    f32 f28;
+    f32 f2C;
+    f32 f30;
+    f32 f34;
+    f32 f38;
+    f32 f3C;
+    f32 f40;
+    f32 f44;
+    f32 f48;
+    f32 f4C;
+} S;
 
-extern void **D_00426428;
+typedef struct V {
+    u8 pad0[8];
+    s16 off;
+    u16 padA;
+    s32 (*fn)(void *, S *, S *);
+} V;
 
-void func_00215E10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7) {
-    s32 temp_4;
-    s32 var_17;
-    s32 var_18;
-    u32 temp_2;
-    u32 temp_4_2;
-    void *temp_10;
-    void *temp_11;
-    void *temp_12;
-    void *temp_13;
-    void *temp_2_2;
-    void *temp_2_3;
-    void *temp_3;
-    void *temp_3_2;
-    void *temp_4_3;
-    void *temp_5;
-    void *temp_6;
-    void *temp_6_2;
-    void *temp_7;
-    void *temp_7_2;
-    void *temp_8;
-    void *temp_9;
-    void *var_10;
-    void *var_11;
-    void *var_8;
-    void *var_9;
+typedef struct Obj {
+    V *vt;
+} Obj;
 
-    var_8 = arg4;
-    var_9 = arg5;
-    var_10 = arg6;
-    var_11 = arg7;
-    var_18 = arg1;
-    temp_2 = var_18 - 1;
-    var_17 = (s32) (temp_2 + (temp_2 >> 0x1F)) >> 1;
-loop_3:
-    if (arg2 < var_18) {
-        temp_3 = *D_00426428;
-        if (M2C_FIELD(temp_3, s32 (**)(void *, s32, void *, void **, void *, void *, void *, void *), 0xC)(D_00426428 + M2C_FIELD(temp_3, s16 *, 8), (var_17 * 0x50) + arg0, arg3, D_00426428, var_8, var_9, var_10, var_11) != 0) {
-            temp_4 = var_18 * 0x50;
-            var_18 = var_17;
-            temp_2_2 = (var_17 * 0x50) + arg0;
-            temp_3_2 = temp_4 + arg0;
-            temp_6 = temp_2_2 + 0x10;
-            temp_7 = temp_3_2 + 0x10;
-            M2C_FIELD(temp_3_2, s32 *, 0) = (s32) M2C_FIELD(temp_2_2, s32 *, 0);
-            var_9 = temp_2_2 + 0x20;
-            var_8 = temp_3_2 + 0x20;
-            var_10 = temp_2_2 + 0x30;
-            var_11 = temp_3_2 + 0x30;
-            temp_12 = temp_2_2 + 0x40;
-            temp_13 = temp_3_2 + 0x40;
-            M2C_FIELD(temp_3_2, s32 *, 4) = (s32) M2C_FIELD(temp_2_2, s32 *, 4);
-            temp_4_2 = var_18 - 1;
-            var_17 = (s32) (temp_4_2 + (temp_4_2 >> 0x1F)) >> 1;
-            M2C_FIELD(temp_3_2, f32 *, 0x10) = (f32) M2C_FIELD(temp_2_2, f32 *, 0x10);
-            M2C_FIELD(temp_7, f32 *, 4) = (f32) M2C_FIELD(temp_6, f32 *, 4);
-            M2C_FIELD(temp_7, f32 *, 8) = (f32) M2C_FIELD(temp_6, f32 *, 8);
-            M2C_FIELD(temp_7, f32 *, 0xC) = (f32) M2C_FIELD(temp_6, f32 *, 0xC);
-            M2C_FIELD(temp_3_2, f32 *, 0x20) = (f32) M2C_FIELD(temp_2_2, f32 *, 0x20);
-            M2C_FIELD(var_8, f32 *, 4) = (f32) M2C_FIELD(var_9, f32 *, 4);
-            M2C_FIELD(var_8, f32 *, 8) = (f32) M2C_FIELD(var_9, f32 *, 8);
-            M2C_FIELD(var_8, f32 *, 0xC) = (f32) M2C_FIELD(var_9, f32 *, 0xC);
-            M2C_FIELD(temp_3_2, f32 *, 0x30) = (f32) M2C_FIELD(temp_2_2, f32 *, 0x30);
-            M2C_FIELD(var_11, f32 *, 4) = (f32) M2C_FIELD(var_10, f32 *, 4);
-            M2C_FIELD(var_11, f32 *, 8) = (f32) M2C_FIELD(var_10, f32 *, 8);
-            M2C_FIELD(var_11, f32 *, 0xC) = (f32) M2C_FIELD(var_10, f32 *, 0xC);
-            M2C_FIELD(temp_3_2, f32 *, 0x40) = (f32) M2C_FIELD(temp_2_2, f32 *, 0x40);
-            M2C_FIELD(temp_13, f32 *, 4) = (f32) M2C_FIELD(temp_12, f32 *, 4);
-            M2C_FIELD(temp_13, f32 *, 8) = (f32) M2C_FIELD(temp_12, f32 *, 8);
-            M2C_FIELD(temp_13, f32 *, 0xC) = (f32) M2C_FIELD(temp_12, f32 *, 0xC);
-            goto loop_3;
+extern Obj *D_00426428;
+
+void func_00215E10(S *arg0, s32 arg1, s32 arg2, S *arg3) {
+    S *dst;
+    S *cur;
+    Obj *obj;
+    V *vt;
+    s32 n;
+    s32 parent;
+    f32 *s10;
+    f32 *d10;
+    f32 *s20;
+    f32 *d20;
+    f32 *s30;
+    f32 *d30;
+    f32 *s40;
+    f32 *d40;
+
+    n = arg1;
+    parent = (n - 1) / 2;
+    while (arg2 < n) {
+        obj = D_00426428;
+        vt = obj->vt;
+        if (vt->fn((void *)((char *)obj + vt->off), &arg0[parent], arg3) == 0) {
+            break;
         }
+
+        dst = &arg0[n];
+        cur = &arg0[parent];
+        s10 = &cur->f10;
+        d10 = &dst->f10;
+        s20 = &cur->f20;
+        dst->w0 = cur->w0;
+        d20 = &dst->f20;
+        s30 = &cur->f30;
+        d30 = &dst->f30;
+        dst->w4 = cur->w4;
+        s40 = &cur->f40;
+        d40 = &dst->f40;
+        dst->f10 = cur->f10;
+        d10[1] = s10[1];
+        d10[2] = s10[2];
+        d10[3] = s10[3];
+        dst->f20 = cur->f20;
+        d20[1] = s20[1];
+        d20[2] = s20[2];
+        d20[3] = s20[3];
+        dst->f30 = cur->f30;
+        d30[1] = s30[1];
+        d30[2] = s30[2];
+        d30[3] = s30[3];
+        dst->f40 = cur->f40;
+        n = parent;
+        d40[1] = s40[1];
+        parent = (n - 1) / 2;
+        d40[2] = s40[2];
+        d40[3] = s40[3];
     }
-    temp_5 = arg3 + 0x10;
-    temp_7_2 = arg3 + 0x20;
-    temp_9 = arg3 + 0x30;
-    temp_11 = arg3 + 0x40;
-    temp_2_3 = (var_18 * 0x50) + arg0;
-    M2C_FIELD(temp_2_3, s32 *, 0) = (s32) M2C_FIELD(arg3, s32 *, 0);
-    temp_4_3 = temp_2_3 + 0x10;
-    temp_6_2 = temp_2_3 + 0x20;
-    temp_8 = temp_2_3 + 0x30;
-    temp_10 = temp_2_3 + 0x40;
-    M2C_FIELD(temp_2_3, s32 *, 4) = (s32) M2C_FIELD(arg3, s32 *, 4);
-    M2C_FIELD(temp_2_3, f32 *, 0x10) = (f32) M2C_FIELD(arg3, f32 *, 0x10);
-    M2C_FIELD(temp_4_3, f32 *, 4) = (f32) M2C_FIELD(temp_5, f32 *, 4);
-    M2C_FIELD(temp_4_3, f32 *, 8) = (f32) M2C_FIELD(temp_5, f32 *, 8);
-    M2C_FIELD(temp_4_3, f32 *, 0xC) = (f32) M2C_FIELD(temp_5, f32 *, 0xC);
-    M2C_FIELD(temp_2_3, f32 *, 0x20) = (f32) M2C_FIELD(arg3, f32 *, 0x20);
-    M2C_FIELD(temp_6_2, f32 *, 4) = (f32) M2C_FIELD(temp_7_2, f32 *, 4);
-    M2C_FIELD(temp_6_2, f32 *, 8) = (f32) M2C_FIELD(temp_7_2, f32 *, 8);
-    M2C_FIELD(temp_6_2, f32 *, 0xC) = (f32) M2C_FIELD(temp_7_2, f32 *, 0xC);
-    M2C_FIELD(temp_2_3, f32 *, 0x30) = (f32) M2C_FIELD(arg3, f32 *, 0x30);
-    M2C_FIELD(temp_8, f32 *, 4) = (f32) M2C_FIELD(temp_9, f32 *, 4);
-    M2C_FIELD(temp_8, f32 *, 8) = (f32) M2C_FIELD(temp_9, f32 *, 8);
-    M2C_FIELD(temp_8, f32 *, 0xC) = (f32) M2C_FIELD(temp_9, f32 *, 0xC);
-    M2C_FIELD(temp_2_3, f32 *, 0x40) = (f32) M2C_FIELD(arg3, f32 *, 0x40);
-    M2C_FIELD(temp_10, f32 *, 4) = (f32) M2C_FIELD(temp_11, f32 *, 4);
-    M2C_FIELD(temp_10, f32 *, 8) = (f32) M2C_FIELD(temp_11, f32 *, 8);
-    M2C_FIELD(temp_10, f32 *, 0xC) = (f32) M2C_FIELD(temp_11, f32 *, 0xC);
+
+    dst = &arg0[n];
+    s10 = &arg3->f10;
+    d10 = &dst->f10;
+    s20 = &arg3->f20;
+    dst->w0 = arg3->w0;
+    d20 = &dst->f20;
+    s30 = &arg3->f30;
+    d30 = &dst->f30;
+    dst->w4 = arg3->w4;
+    s40 = &arg3->f40;
+    d40 = &dst->f40;
+    dst->f10 = arg3->f10;
+    d10[1] = s10[1];
+    d10[2] = s10[2];
+    d10[3] = s10[3];
+    dst->f20 = arg3->f20;
+    d20[1] = s20[1];
+    d20[2] = s20[2];
+    d20[3] = s20[3];
+    dst->f30 = arg3->f30;
+    d30[1] = s30[1];
+    d30[2] = s30[2];
+    d30[3] = s30[3];
+    dst->f40 = arg3->f40;
+    d40[1] = s40[1];
+    d40[2] = s40[2];
+    d40[3] = s40[3];
 }

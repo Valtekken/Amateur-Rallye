@@ -1,142 +1,121 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern void D_002AD390(void *);
+extern void D_002AD530(void *);
+extern void func_0016D508(void *, int);
+extern void func_00171378(void *, int);
+extern void func_00178E50(void *, int);
+extern void func_002682D0(void *, int);
+extern void func_002B2028(void *, void *);
+extern char D_0040E618[];
 
-M2C_UNK D_002AD390(void *);                         /* extern */
-M2C_UNK D_002AD530(void *);                         /* extern */
-M2C_UNK func_0016D508(s32, M2C_UNK);                /* extern */
-M2C_UNK func_00171378(void *, M2C_UNK);             /* extern */
-M2C_UNK func_00178E50(s32, M2C_UNK);                /* extern */
-M2C_UNK func_002682D0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_002B2028(void *, void *);              /* extern */
-extern M2C_UNK D_0040E618;
+void func_00177B70(void *arg0, int arg1) {
+    void *a;
+    void *vptr;
+    void *p;
+    void *base;
+    char *elem;
+    char *end;
+    int flag;
+    void *tmp;
+    int *hdr;
+    int count;
+    char *p90;
+    char *fl;
+    void *obj;
 
-void func_00177B70(void *arg0, s32 arg1) {
-    s32 temp_2_2;
-    s32 temp_2_3;
-    s32 temp_2_4;
-    s32 temp_4;
-    s32 temp_4_8;
-    s32 temp_4_9;
-    void *temp_16;
-    void *temp_17;
-    void *temp_2;
-    void *temp_2_5;
-    void *temp_4_2;
-    void *temp_4_3;
-    void *temp_4_4;
-    void *temp_4_5;
-    void *temp_4_6;
-    void *temp_4_7;
-    void *temp_5;
-    void *temp_5_2;
-    void *temp_5_3;
-    void *temp_5_4;
-    void *temp_6;
-    void *var_16;
-    void *var_16_2;
+    a = ((void **)arg0)[0x14 / 4];
+    if (a != NULL) {
+        vptr = ((void **)a)[0x14 / 4];
+        ((void (*)(void *, int))((void **)vptr)[3])((char *)a + *(short *)((char *)vptr + 8), 3);
+    }
 
-    temp_6 = M2C_FIELD(arg0, void **, 0x14);
-    if (temp_6 != NULL) {
-        temp_2 = M2C_FIELD(temp_6, void **, 0x14);
-        M2C_FIELD(temp_2, M2C_UNK (**)(void *, M2C_UNK, void *), 0xC)(temp_6 + M2C_FIELD(temp_2, s16 *, 8), 3, temp_6);
+    p = ((void **)arg0)[0xC / 4];
+    if (p != NULL) {
+        func_0016D508(p, 3);
     }
-    temp_4 = M2C_FIELD(arg0, s32 *, 0xC);
-    if (temp_4 != 0) {
-        func_0016D508(temp_4, 3);
-    }
-    temp_17 = M2C_FIELD(arg0, void **, 8);
-    if (temp_17 != NULL) {
-        temp_5 = M2C_FIELD(temp_17, void **, 0x244);
-        temp_4_2 = temp_5 - 0x10;
-        temp_2_2 = M2C_FIELD(temp_4_2, s32 *, 8) - 1;
-        M2C_FIELD(temp_4_2, s32 *, 8) = temp_2_2;
-        if (temp_2_2 == 0) {
-            if ((M2C_FIELD(temp_4_2, s32 *, 4) + 0x10) != 0) {
-                func_002B2028(temp_4_2, temp_5);
+
+    obj = ((void **)arg0)[0x8 / 4];
+    if (obj != NULL) {
+        tmp = ((void **)obj)[0x244 / 4];
+        hdr = (int *)((char *)tmp - 0x10);
+        count = hdr[2] - 1;
+        hdr[2] = count;
+        if (count == 0) {
+            if (hdr[1] + 0x10 != 0) {
+                func_002B2028(hdr, tmp);
             } else {
-                M2C_FIELD(temp_5, void **, -0x10) = (void *) M2C_FIELD(&D_0040E618, void **, -4);
-                M2C_FIELD(&D_0040E618, void **, -4) = temp_4_2;
+                fl = D_0040E618;
+                *(void **)((char *)tmp - 0x10) = *(void **)(fl - 4);
+                *(void **)(fl - 4) = hdr;
             }
         }
-        temp_5_2 = M2C_FIELD(temp_17, void **, 0x194);
-        temp_4_3 = temp_5_2 - 0x10;
-        temp_2_3 = M2C_FIELD(temp_4_3, s32 *, 8) - 1;
-        M2C_FIELD(temp_4_3, s32 *, 8) = temp_2_3;
-        if (temp_2_3 == 0) {
-            if ((M2C_FIELD(temp_4_3, s32 *, 4) + 0x10) != 0) {
-                func_002B2028(temp_4_3, temp_5_2);
+
+        tmp = ((void **)obj)[0x194 / 4];
+        hdr = (int *)((char *)tmp - 0x10);
+        count = hdr[2] - 1;
+        hdr[2] = count;
+        if (count == 0) {
+            if (hdr[1] + 0x10 != 0) {
+                func_002B2028(hdr, tmp);
             } else {
-                M2C_FIELD(temp_5_2, void **, -0x10) = (void *) M2C_FIELD(&D_0040E618, void **, -4);
-                M2C_FIELD(&D_0040E618, void **, -4) = temp_4_3;
+                fl = D_0040E618;
+                *(void **)((char *)tmp - 0x10) = *(void **)(fl - 4);
+                *(void **)(fl - 4) = hdr;
             }
         }
-        temp_5_3 = M2C_FIELD(temp_17, void **, 0x134);
-        temp_4_4 = temp_5_3 - 0x10;
-        temp_2_4 = M2C_FIELD(temp_4_4, s32 *, 8) - 1;
-        M2C_FIELD(temp_4_4, s32 *, 8) = temp_2_4;
-        if (temp_2_4 == 0) {
-            if ((M2C_FIELD(temp_4_4, s32 *, 4) + 0x10) != 0) {
-                var_16 = temp_17 + 0x90;
-                func_002B2028(temp_4_4, temp_5_3);
+
+        tmp = ((void **)obj)[0x134 / 4];
+        hdr = (int *)((char *)tmp - 0x10);
+        count = hdr[2] - 1;
+        hdr[2] = count;
+        if (count == 0) {
+            if (hdr[1] + 0x10 != 0) {
+                func_002B2028(hdr, tmp);
             } else {
-                M2C_FIELD(temp_5_3, void **, -0x10) = (void *) M2C_FIELD(&D_0040E618, void **, -4);
-                M2C_FIELD(&D_0040E618, void **, -4) = temp_4_4;
-                goto block_17;
-            }
-        } else {
-block_17:
-            var_16 = temp_17 + 0x90;
-        }
-        temp_4_5 = M2C_FIELD(var_16, void **, 0x3C);
-        if (temp_4_5 != NULL) {
-            D_002AD530(temp_4_5);
-        }
-        temp_4_6 = M2C_FIELD(var_16, void **, 0x44);
-        if (temp_4_6 != NULL) {
-            D_002AD530(temp_4_6);
-        }
-        temp_4_7 = M2C_FIELD(var_16, void **, 0x48);
-        if (temp_4_7 != NULL) {
-            D_002AD530(temp_4_7);
-        }
-        func_00171378(temp_17 + 0xC0, 2);
-        D_002AD390(temp_17);
-    }
-    temp_5_4 = M2C_FIELD(arg0, void **, 0x10);
-    if (temp_5_4 != NULL) {
-        temp_16 = (M2C_FIELD(temp_5_4, s32 *, -0x10) * 0x190) + temp_5_4;
-        if (temp_5_4 != temp_16) {
-            var_16_2 = temp_16 - 0x190;
-loop_28:
-            temp_2_5 = M2C_FIELD(var_16_2, void **, 0x14);
-            M2C_FIELD(temp_2_5, M2C_UNK (**)(void *, M2C_UNK), 0xC)(var_16_2 + M2C_FIELD(temp_2_5, s16 *, 8), 0);
-            if (M2C_FIELD(arg0, void **, 0x10) != var_16_2) {
-                var_16_2 -= 0x190;
-                goto loop_28;
+                fl = D_0040E618;
+                *(void **)((char *)tmp - 0x10) = *(void **)(fl - 4);
+                *(void **)(fl - 4) = hdr;
             }
         }
-        D_002AD530(M2C_FIELD(arg0, void **, 0x10) - 0x10);
+
+        p90 = (char *)obj + 0x90;
+        if (((void **)p90)[0x3C / 4] != NULL) {
+            D_002AD530(((void **)p90)[0x3C / 4]);
+        }
+        if (((void **)p90)[0x44 / 4] != NULL) {
+            D_002AD530(((void **)p90)[0x44 / 4]);
+        }
+        if (((void **)p90)[0x48 / 4] != NULL) {
+            D_002AD530(((void **)p90)[0x48 / 4]);
+        }
+        func_00171378((char *)obj + 0xC0, 2);
+        D_002AD390(obj);
     }
-    temp_4_8 = M2C_FIELD(arg0, s32 *, 0x18);
-    if (temp_4_8 != 0) {
-        func_00178E50(temp_4_8, 3);
+
+    base = ((void **)arg0)[0x10 / 4];
+    flag = arg1 & 1;
+    if (base != NULL) {
+        end = (char *)base + ((int *)((char *)base - 0x10))[0] * 0x190;
+        if (base != end) {
+            elem = end - 0x190;
+            goto first;
+            do {
+                elem -= 0x190;
+first:
+                vptr = ((void **)elem)[0x14 / 4];
+                ((void (*)(void *, int))((void **)vptr)[3])((char *)elem + *(short *)((char *)vptr + 8), 0);
+            } while (((void **)arg0)[0x10 / 4] != elem);
+        }
+        D_002AD530((char *)((void **)arg0)[0x10 / 4] - 0x10);
     }
-    temp_4_9 = M2C_FIELD(arg0, s32 *, 0x2C);
-    if (temp_4_9 != 0) {
-        func_002682D0(temp_4_9, 3);
+
+    if (((void **)arg0)[0x18 / 4] != NULL) {
+        func_00178E50(((void **)arg0)[0x18 / 4], 3);
     }
-    if (arg1 & 1) {
+    p = ((void **)arg0)[0x2C / 4];
+    if (p != NULL) {
+        func_002682D0(p, 3);
+    }
+    if (flag != 0) {
         D_002AD390(arg0);
     }
 }

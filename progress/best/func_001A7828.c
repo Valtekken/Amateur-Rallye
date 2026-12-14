@@ -1,72 +1,75 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    char pad[0x10];
+    float x10;
+    float x14;
+    float x18;
+    float x1C;
+    float x20;
+    char pad2[4];
+    s32 x28;
+    s32 x2C;
+    s32 x30;
+    s32 x34;
+    s32 x38;
+    char pad3[4];
+    s32 x40;
+} Obj;
 
-void func_001A7828(void *arg0, void *arg1) {
-    f32 var_3;
-    f32 var_4;
-    s32 temp_3;
-    s32 temp_3_2;
-    s32 var_2;
-    s32 var_3_2;
+typedef struct { char pad[0x6C]; unsigned char b6C; } Obj2;
 
-    M2C_FIELD(arg1, s8 *, 0x6C) = 0;
-    temp_3 = M2C_FIELD(arg0, s32 *, 0x34);
-    M2C_FIELD(arg0, M2C_UNK32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    switch (temp_3) {                               /* switch 1; irregular */
-    case 0:                                         /* switch 1 */
-        var_2 = 0x3F000000;
-        var_3 = fabsf((M2C_FIELD(arg0, f32 *, 0x10) - 320.0f) * 0.5f) * 0.25f;
-block_14:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (var_2 + M2C_BITWISE(s32, var_3));
+void func_001A7828(Obj *a0, Obj2 *a1) {
+    s32 v;
+    s32 v2;
+    float f1, f0;
+
+    a1->b6C = 0;
+    a0->x20 = 0.0f;
+    a0->x28 = 0;
+    a0->x30 = 0;
+    a0->x2C = 0;
+
+    v = a0->x34;
+    switch (v) {
+    case 0:
+        a0->x30 = (s32)(__builtin_fabsf((a0->x10 - 320.0f) * 0.5f) * 0.25f) + (s32)(__builtin_fabsf((a0->x14 - 240.0f) * 0.5f) * 0.25f);
         break;
-    case 3:                                         /* switch 1 */
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    case 1:
+        a0->x30 = (s32)(__builtin_fabsf((a0->x10 - 640.0f) * 0.25f) / 30.0f) + (s32)(__builtin_fabsf((a0->x14 - 480.0f) * 0.25f) / 30.0f);
         break;
-    case 1:                                         /* switch 1 */
-        var_2 = 0x3E800000;
-        var_3 = fabsf((M2C_FIELD(arg0, f32 *, 0x10) - 640.0f) * 0.25f) / 30.0f;
-        goto block_14;
-    case 2:                                         /* switch 1 */
-        var_2 = 0x3E800000;
-        var_3 = fabsf(M2C_FIELD(arg0, f32 *, 0x10) * 0.25f) * 0.5f;
-        goto block_14;
+    case 2:
+        f0 = a0->x10 * 0.25f;
+        f1 = a0->x14 * 0.25f;
+        f0 = __builtin_fabsf(f0) * 0.5f;
+        f1 = __builtin_fabsf(f1) * 0.5f;
+        a0->x30 = (s32)f0 + (s32)f1;
+        break;
+    case 3:
+        a0->x30 = 0;
+        break;
     }
-    temp_3_2 = M2C_FIELD(arg0, s32 *, 0x38);
-    switch (temp_3_2) {                             /* switch 2; irregular */
-    case 0:                                         /* switch 2 */
-        var_3_2 = 0x3E000000;
-        var_4 = fabsf((M2C_FIELD(arg0, f32 *, 0x10) - 320.0f) * 0.5f) * 0.125f;
-block_29:
-        M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) + var_3_2 + M2C_BITWISE(s32, var_4));
+
+    v2 = a0->x38;
+    switch (v2) {
+    case 0:
+        a0->x2C = a0->x2C + (s32)(__builtin_fabsf((a0->x10 - 320.0f) * 0.5f) * 0.125f) + (s32)(__builtin_fabsf((a0->x14 - 240.0f) * 0.5f) * 0.125f);
         break;
-    case 3:                                         /* switch 2 */
-        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-        M2C_FIELD(arg0, M2C_UNK32 *, 0x20) = 0x3F800000;
+    case 1:
+        a0->x2C = a0->x2C + (s32)(__builtin_fabsf((a0->x10 - 640.0f) * 0.25f) / 20.0f) + (s32)(__builtin_fabsf((a0->x14 - 480.0f) * 0.25f) / 20.0f);
         break;
-    case 1:                                         /* switch 2 */
-        var_3_2 = 0x41A00000;
-        var_4 = fabsf((M2C_FIELD(arg0, f32 *, 0x10) - 640.0f) * 0.25f) / 20.0f;
-        goto block_29;
-    case 2:                                         /* switch 2 */
-        var_3_2 = 0x3E800000;
-        var_4 = fabsf(M2C_FIELD(arg0, f32 *, 0x10) * 0.25f) * 0.0625f;
-        goto block_29;
+    case 2:
+        f0 = a0->x10 * 0.25f;
+        f1 = a0->x14 * 0.25f;
+        f0 = __builtin_fabsf(f0) * 0.0625f;
+        f1 = __builtin_fabsf(f1) * 0.0625f;
+        a0->x2C = a0->x2C + (s32)f0 + (s32)f1;
+        break;
+    case 3:
+        a0->x2C = 0;
+        a0->x20 = 1.0f;
+        break;
     }
-    M2C_FIELD(arg0, f32 *, 0x1C) = 32.0f;
-    M2C_FIELD(arg0, s32 *, 0x30) = (s32) (M2C_FIELD(arg0, s32 *, 0x30) + M2C_FIELD(arg0, s32 *, 0x40));
-    M2C_FIELD(arg0, f32 *, 0x18) = 32.0f;
+
+    a0->x18 = 32.0f;
+    a0->x30 = a0->x30 + a0->x40;
+    a0->x1C = 32.0f;
 }

@@ -1,3 +1,11 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef signed int s32;
+typedef unsigned int u32;
+typedef float f32;
+
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 
 typedef struct Elem {
@@ -20,8 +28,10 @@ typedef struct Local {
     Vec3 v1;
     Vec3 v2;
     Vec3 v3;
-    char pad24[0x34 - 0x24];
+    char pad24[0x10];
     s32 flag;
+    char pad38[0x08];
+    Vec3 tmp;
 } Local;
 
 typedef void *(*VFn)(void *);
@@ -51,7 +61,6 @@ void func_00209CF8(void *arg0, void *arg1, void *arg2)
             for (i = 0; i < count; i++) {
                 Elem *e = (Elem *)((char *)*(void **)base34 + var16);
                 Vec3 *src;
-                Vec3 tmp;
                 Local local;
                 f32 x, y, z;
 
@@ -60,20 +69,20 @@ void func_00209CF8(void *arg0, void *arg1, void *arg2)
 
                 src = &verts[e->unk1C];
                 x = src->x; y = src->y; z = src->z;
-                tmp.x = x; tmp.y = y; tmp.z = z;
+                local.tmp.x = x; local.tmp.y = y; local.tmp.z = z;
                 local.v1.x = x; local.v1.y = y; local.v1.z = z;
 
                 src = &verts[e->unk20];
                 x = src->x; y = src->y; z = src->z;
-                tmp.x = x; tmp.y = y; tmp.z = z;
+                local.tmp.x = x; local.tmp.y = y; local.tmp.z = z;
                 local.v2.x = x; local.v2.y = y; local.v2.z = z;
 
                 src = &verts[e->unk24];
                 x = src->x; y = src->y; z = src->z;
-                tmp.x = x; tmp.y = y; tmp.z = z;
+                local.tmp.x = x; local.tmp.y = y; local.tmp.z = z;
                 local.v3.x = x; local.v3.y = y; local.v3.z = z;
 
-                func_001D4040(arg0, *(void **)((char *)*(void **)base24 + e->unkC * 0x58 + 0x54));
+                func_001D4040(&local.flag, *(void **)((char *)*(void **)base24 + e->unkC * 0x58 + 0x54));
                 func_0020DE10(arg0, &local);
             }
         }

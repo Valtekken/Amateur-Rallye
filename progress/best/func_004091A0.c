@@ -27,6 +27,7 @@ int func_004091A0(unsigned char *arg0, unsigned char *arg1, int arg2, unsigned c
     int i;
     int sid;
     int flag;
+    int v;
 
     base = D_0049FF80;
     func_00406B18(0x14);
@@ -118,14 +119,11 @@ after1:
         return -11;
     }
 
-    {
-        int v;
-        func_00406B48();
-        v = *(volatile int *)((unsigned int)D_004A0BC0 | 0x20000000);
-        if (v == 0) {
-            DeleteSema_2(sid);
-            return -11;
-        }
+    v = *(volatile int *)((unsigned int)D_004A0BC0 | 0x20000000);
+    func_00406B48();
+    if (v == 0) {
+        DeleteSema_2(sid);
+        return -11;
     }
 
     WaitSema_2(sid);

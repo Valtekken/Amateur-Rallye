@@ -1,71 +1,108 @@
 extern void func_003F9698(char *, char *);
-extern void func_002B2028(void *, void *, s32, void *, s32, s32, void *, s32);
-extern void D_002AD530(void *, s32);
-extern s32 D_0040E618;
+extern void func_002B2028(void *);
+extern void D_002AD530(void *, u32);
+extern void *D_0040E618;
 extern char D_00478C78[], D_00478CA0[];
 
-typedef struct C {
-    s32 *vt;
-    s32 f4, f8, fC, f10, f14, f18;
-    void *f1C;
-    s32 f20, f24;
-} C;
+typedef struct Vec {
+    void **begin;
+    void **end;
+    void **cap;
+} Vec;
 
-void func_0021C7E8(C *c) {
-    s32 **vt;
-    void (*fn1)(C *, s32);
-    void (*fn2)(C *, s32);
-    void **head;
-    void *p, *q, *base;
-    s32 n;
+typedef struct Pool {
+    void **vt;
+    Vec a;
+    Vec b;
+    Vec c;
+} Pool;
+
+void func_0021C7E8(Pool *this) {
+    Vec A, B, C;
+    Vec *vc;
+    void **vt;
+    void *p;
+    void *base;
+    void **e;
+    u32 n;
+    u32 sz;
+
     func_003F9698(D_00478C78, D_00478CA0);
-    vt = (s32 **)c->vt;
-    fn1 = (void (*)(C *, s32))vt[3];
-    fn1((C *)((char *)c + (s32)vt[2]), (s32)vt[3]);
-    fn2 = (void (*)(C *, s32))vt[5];
-    fn2((C *)((char *)c + (s32)vt[4]), (s32)vt[5]);
-    head = (void **)&c->f1C;
-    if (c->f1C != head[1]) {
-        do {
-            p = head[1];
-            head[1] = (void *)((char *)p - 4);
-            if (p) {
-                n = *(s32 *)((char *)p - 0x10);
-                q = (void *)((char *)p + n * 0x14);
-                if (p != q) {
-                    base = (void *)((char *)q - 0x14);
-                    do { base = (void *)((char *)base - 0x14); } while (p != base);
-                }
-                D_002AD530((char *)p - 0x10, n);
+
+    vt = this->vt;
+    (*(void (**)(void *))((char *)vt + 0xC))((char *)this + *(s16 *)((char *)vt + 8));
+    vt = this->vt;
+    (*(void (**)(void *))((char *)vt + 0x14))((char *)this + *(s16 *)((char *)vt + 0x10));
+
+    vc = &this->c;
+    while (vc->begin != vc->end) {
+        p = vc->end[-1];
+        vc->end = vc->end - 1;
+        if (p != 0) {
+            n = *(u32 *)((char *)p - 0x10);
+            base = (char *)p - 0x10;
+            sz = n * 0x14u;
+            e = (void **)((char *)p + sz);
+            while (e != (void **)p) {
+                e = (void **)((char *)e - 0x14);
             }
-        } while (c->f1C != head[1]);
+            D_002AD530(base, sz);
+        }
+    }
+
+    A.begin = this->a.begin;
+    A.end = this->a.end;
+    A.cap = this->a.cap;
+    B.begin = this->b.begin;
+    B.end = this->b.end;
+    B.cap = this->b.cap;
+    C.begin = this->c.begin;
+    C.end = this->c.end;
+    C.cap = this->c.cap;
+    this->a.begin = 0;
+    this->a.end = 0;
+    this->a.cap = 0;
+    this->b.begin = 0;
+    this->b.end = 0;
+    this->b.cap = 0;
+    this->c.begin = 0;
+    this->c.end = 0;
+    this->c.cap = 0;
+
+    {
+        u32 m = (u32)(C.cap - C.begin);
+        if (m != 0) {
+            if (m * 4u != 0) {
+                func_002B2028(C.begin);
+            } else {
+                void **d = (void **)((char *)&D_0040E618 - 4);
+                *C.begin = *d;
+                *d = C.begin;
+            }
+        }
     }
     {
-        void *start = (void *)(s32)c->f1C;
-        void *stop = (void *)(s32)c->f24;
-        void *a = (void *)(s32)c->f4;
-        void *b = (void *)(s32)c->f8;
-        void *d = (void *)(s32)c->fC;
-        void *e = (void *)(s32)c->f10;
-        void *f = (void *)(s32)c->f14;
-        void *g = (void *)(s32)c->f18;
-        void *h = (void *)(s32)c->f20;
-        n = ((s32)stop - (s32)start) >> 2;
-        c->f24 = 0; c->f4 = 0; c->f8 = 0; c->fC = 0;
-        c->f10 = 0; c->f14 = 0; c->f18 = 0; c->f1C = 0; c->f20 = 0;
-        if (n) {
-            if (n * 4) func_002B2028(start, h, (s32)d, a, (s32)b, (s32)stop, start, n);
-            else { *(void **)start = *(void **)((char *)&D_0040E618 - 4); *(void **)((char *)&D_0040E618 - 4) = start; }
+        u32 m = (u32)(B.cap - B.begin);
+        if (m != 0) {
+            if (m * 4u != 0) {
+                func_002B2028(B.begin);
+            } else {
+                void **d = (void **)((char *)&D_0040E618 - 4);
+                *B.begin = *d;
+                *d = B.begin;
+            }
         }
-        n = ((s32)f - (s32)e) >> 2;
-        if (n) {
-            if (n * 4) func_002B2028(e, h, (s32)d, a, (s32)b, (s32)stop, start, n);
-            else { *(void **)e = *(void **)((char *)&D_0040E618 - 4); *(void **)((char *)&D_0040E618 - 4) = e; }
-        }
-        n = ((s32)d - (s32)a) >> 2;
-        if (n) {
-            if (n * 4) func_002B2028(a, h, (s32)d, a, (s32)b, (s32)stop, start, n);
-            else { *(void **)a = *(void **)((char *)&D_0040E618 - 4); *(void **)((char *)&D_0040E618 - 4) = a; }
+    }
+    {
+        u32 m = (u32)(A.cap - A.begin);
+        if (m != 0) {
+            if (m * 4u != 0) {
+                func_002B2028(A.begin);
+            } else {
+                void **d = (void **)((char *)&D_0040E618 - 4);
+                *A.begin = *d;
+                *d = A.begin;
+            }
         }
     }
 }

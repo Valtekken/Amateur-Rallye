@@ -1,74 +1,97 @@
-typedef struct { f32 unk00; f32 unk04; } S_A0;
-typedef struct { s32 *begin; s32 *end; } S_A1;
+typedef struct {
+    float unk00;
+    float unk04;
+} S_A0;
+
+typedef struct {
+    void **begin;
+    void **end;
+} S_A1;
 
 extern f32 D_004264A0;
 extern f32 D_00479B5C;
-extern s32 func_00242460(void *, s32, s32);
-extern f32 func_00242210(void *, s32, s32);
-extern void func_00242320(void *, s32, s32);
+extern s32 func_00242460(void *, void *, void *);
+extern f32 func_00242210(void *, void *, void *);
+extern void func_00242320(void *, void *, void *);
 
-void func_00241FF0(void *arg0, void *arg1) {
-    S_A0 *a0 = (S_A0 *)arg0;
-    S_A1 *a1 = (S_A1 *)arg1;
-    s32 *arr = a1->begin;
-    s32 count = (s32)((u32)a1->end - (u32)a1->begin) >> 2;
-    s32 i, j;
+void func_00241FF0(S_A0 *a0, S_A1 *a1)
+{
+    s32 n;
+    s32 i;
+    s32 j;
     s32 changed;
-    s32 vi, vj;
-    s32 best_j;
+    s32 iNext;
+    s32 bestIdx;
     f32 best;
+    void *p;
+    void *q;
 
-    a0->unk00 = D_004264A0 * 10.0f;
-    a0->unk00 *= a0->unk00;
+    {
+        f32 t;
+        t = D_004264A0 * 10.0f;
+        a0->unk00 = t * t;
+    }
 
+    n = a1->end - a1->begin;
+    i = 0;
     do {
         changed = 0;
-        i = 0;
-        while (i < count) {
-            vi = arr[i];
-            if (vi != 0) {
-                j = 0;
-                while (j < count) {
-                    vj = arr[j];
-                    j++;
-                    if (vj != 0 && func_00242460(a0, vi, vj) != 0) {
-                        arr[j - 1] = 0;
-                        changed = 1;
-                    }
-                }
-            }
-            i++;
-        }
-    } while (changed);
-
-    do {
-        changed = 0;
-        i = 0;
-        while (i < count) {
-            vi = arr[i];
-            if (vi != 0) {
-                best_j = -1;
-                best = D_00479B5C;
-                j = i + 1;
-                while (j < count) {
-                    vj = arr[j];
-                    if (vj != 0) {
-                        f32 d = func_00242210(a0, vi, vj);
-                        if (d < best) {
-                            best = d;
-                            best_j = j + 1;
+        if (n > 0) {
+            do {
+                p = a1->begin[i];
+                iNext = i + 1;
+                if (p != 0) {
+                    j = 0;
+                    if (n > 0) {
+                        do {
+                            q = a1->begin[j];
+                            if (q != 0) {
+                                if (func_00242460(a0, p, q) != 0) {
+                                    changed = 1;
+                                    a1->begin[j] = 0;
+                                }
+                            }
                             j++;
-                        }
+                        } while (j < n);
                     }
-                    j++;
                 }
-                if (i < best_j && best < a0->unk04) {
-                    changed = 1;
-                    func_00242320(a0, vi, arr[best_j]);
-                    arr[best_j] = 0;
-                }
-            }
-            i++;
+                i = iNext;
+            } while (i < n);
         }
-    } while (changed);
+    } while (i = 0, changed);
+
+    do {
+        changed = 0;
+        if (n > 0) {
+            do {
+                p = a1->begin[i];
+                iNext = i + 1;
+                if (p != 0) {
+                    bestIdx = -1;
+                    best = D_00479B5C;
+                    if (iNext < n) {
+                        j = iNext;
+                        do {
+                            q = a1->begin[j];
+                            if (q != 0) {
+                                f32 d;
+                                d = func_00242210(a0, p, q);
+                                if (d < best) {
+                                    best = d;
+                                    bestIdx = j;
+                                }
+                            }
+                            j++;
+                        } while (j < n);
+                    }
+                    if (i < bestIdx && best < a0->unk04) {
+                        changed = 1;
+                        func_00242320(a0, p, a1->begin[bestIdx]);
+                        a1->begin[bestIdx] = 0;
+                    }
+                }
+                i = iNext;
+            } while (i < n);
+        }
+    } while (i = 0, changed);
 }
