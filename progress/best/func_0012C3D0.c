@@ -47,10 +47,14 @@ void func_0012C3D0(void *arg0) {
         func_001548B0((void **)P(0x20), tbl, (void **)P(0x50), (u8 *)P(0x40));
         PTR(0x0) = PTR(0x20);
     }
-    base = *(char **)((char *)arg0 + 0x10) + *(s16 *)((char *)PTR(0x0) + 0x12) * 28;
-    F32(0x0) = *(f32 *)(base + 0xC);
-    F32(0x4) = *(f32 *)(base + 0x10);
-    F32(0x8) = *(f32 *)(base + 0x14);
+    {
+        float *fp;
+        base = *(char **)((char *)arg0 + 0x10) + *(s16 *)((char *)PTR(0x0) + 0x12) * 28;
+        fp = (float *)(base + 0xC);
+        F32(0x0) = fp[0];
+        F32(0x4) = fp[1];
+        F32(0x8) = fp[2];
+    }
     pp = (char *)arg0 + 0x40;
     func_0012ADB0((char *)*(void **)((char *)arg0 + 0x34) + (*(u32 *)(*(char **)pp - 0x10) - 1) * 32, sp, base, *(void **)((char *)arg0 + 0x34), *(f32 *)(base + 0x18));
     func_001550F8((void **)pp, *(u32 *)(*(char **)pp - 0x10) - 1, 0);

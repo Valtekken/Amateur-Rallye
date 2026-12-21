@@ -58,8 +58,8 @@ void func_001C5CE0(Vec3 *v, int *pos, int *value) {
         prefix = (char *)pos - (char *)old;
         out = (int *)((char *)buf + prefix);
         func_003F93CC(buf, old, (prefix >> 2) * 4);
+        r = 0;
         if (out) { *out = *value; r = out; }
-        else { r = out; }
         out = r + 1;
         suffix = (char *)v->end - (char *)pos;
         newend = (int *)((char *)out + suffix);

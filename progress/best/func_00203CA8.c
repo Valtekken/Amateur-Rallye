@@ -1,45 +1,23 @@
-void *func_00203CA8(f32 *out, const f32 *m1, const f32 *m2)
+f32 *func_00203CA8(f32 *out, f32 m1[3][3], f32 m2[3][3])
 {
-    f32 tmp[9];
-    f32 res[9];
-    int r, c, k;
+    f32 tmp[3][3];
+    f32 res[3][3];
+    s32 i, j, k;
 
-    for (r = 0; r < 3; r++)
-    {
-        for (c = 0; c < 3; c++)
-        {
-            const f32 *pa = m1 + c;
-            const f32 *pb = m2 + r * 3;
-            f32 *acc = tmp + r * 3 + c;
-            *acc = 0.0f;
-            for (k = 2; k >= 0; k--)
-            {
-                *acc += *pb * *pa;
-                pa += 3;
-                pb += 1;
-            }
+    for (i = 0; i < 3; i++)
+        for (j = 0; j < 3; j++) {
+            tmp[i][j] = 0.0f;
+            for (k = 0; k < 3; k++)
+                tmp[i][j] += m2[i][k] * m1[k][j];
         }
-    }
 
-    for (r = 0; r < 3; r++)
-    {
-        for (c = 0; c < 3; c++)
-        {
-            const f32 *pa = tmp + r * 3;
-            const f32 *pb = m2 + c * 3;
-            f32 *acc = res + r * 3 + c;
-            *acc = 0.0f;
-            for (k = 2; k >= 0; k--)
-            {
-                *acc += *pa * *pb;
-                pa += 1;
-                pb += 1;
-            }
+    for (i = 0; i < 3; i++)
+        for (j = 0; j < 3; j++) {
+            res[i][j] = 0.0f;
+            for (k = 0; k < 3; k++)
+                res[i][j] += tmp[i][k] * m2[j][k];
         }
-    }
 
-    for (k = 0; k < 9; k++)
-        out[k] = res[k];
-
+    memcpy(out, res, 36);
     return out;
 }

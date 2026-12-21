@@ -23,9 +23,10 @@ typedef struct {
 } S;
 
 void func_00264580(S *arg0) {
-    s32 *ob, *oe, *ie, *cur;
-    s32 d1, tmp;
     List *inner = &arg0->inner;
+    s32 *ob, *oe, *ie, *cur;
+    s32 d1;
+    s32 tmp;
 
     ob = arg0->ob;
     oe = arg0->oe;
@@ -36,8 +37,8 @@ void func_00264580(S *arg0) {
 
     ie = inner->e;
     cur = arg0->inner.b;
-    d1 = (s32)ie - (s32)cur;
     if ((u32)cur < (u32)ie) {
+        d1 = (s32)ie - (s32)cur;
         do {
             Elem16 *vc = (Elem16 *)cur;
             u32 cap = (u32)vc->c;
@@ -47,12 +48,11 @@ void func_00264580(S *arg0) {
                 s32 sz = n << 2;
                 if (sz != 0) {
                     func_002B2028(p);
-                    goto block;
+                } else {
+                    *p = D_0040E618[-1];
+                    D_0040E618[-1] = (u32)p;
                 }
-                *p = D_0040E618[-1];
-                D_0040E618[-1] = (u32)p;
             }
-block:
             cur = (s32 *)((char *)cur + 0x10);
         } while ((u32)cur < (u32)ie);
     }

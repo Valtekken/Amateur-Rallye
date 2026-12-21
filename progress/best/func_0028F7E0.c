@@ -1,18 +1,25 @@
-typedef struct { s32 f0,f4,f8,fC; void *f10; s32 f14,f18,f1C,f20; } Obj;
-extern void *D_002AD408(s32);
-extern void func_001D4040(char *, const char *);
-extern void func_001E2460(void *, void *);
-extern void func_001E2C78(void *, const char *, s32);
-extern char D_0044DD18[], D_0047B658[], D_0047B670[];
-void *func_0028F7E0(void *arg0){
-    char sp[0x20]; char sp20[0x10];
-    Obj *obj = (Obj *)D_002AD408(0x24);
-    func_001D4040(sp, D_0047B658);
-    obj->f8 = 0; obj->fC = 0; obj->f4 = 0; obj->f0 = 0; obj->f14 = 0;
-    obj->f10 = D_0044DD18;
-    obj->f20 = *(s32 *)sp;
-    { s32 *p = &obj->f14; p[1] = 0; p[2] = 0; }
-    func_001E2460(sp20, obj);
-    func_001E2C78(sp20, D_0047B670, *(s32 *)((char *)arg0 + 0xC));
-    return obj;
+extern void* D_002AD408(unsigned int);
+extern void func_001D4040(void*, const char*);
+extern void func_001E2460(void*, void*);
+extern void func_001E2C78(void*, const char*, int);
+extern char D_0047B658[], D_0047B670[], D_0044DD18[];
+
+void *func_0028F7E0(char *a) {
+    unsigned int k[8], c[4];
+    volatile unsigned int *p = D_002AD408(0x24), *q;
+    unsigned int v, name0;
+    func_001D4040(k, D_0047B658);
+    v = (unsigned int)D_0044DD18;
+    p[2] = 0; p[3] = 0;
+    p[1] = 0;
+    q = p + 5;
+    p[0] = 0;
+    p[5] = 0;
+    p[4] = v;
+    name0 = k[0];
+    q[2] = 0; q[1] = 0;
+    ((unsigned int*)p)[8] = name0;
+    func_001E2460(c, (void*)p);
+    func_001E2C78(c, D_0047B670, *(int*)(a+12));
+    return (void*)p;
 }

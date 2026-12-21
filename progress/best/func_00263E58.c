@@ -1,73 +1,153 @@
-typedef unsigned char u8; typedef signed int s32; typedef float f32;
-
-extern f32 func_0015ACB0(void);
-extern void func_0015ACE0(f32, f32, f32);
+extern f32 func_0015ACB0(void *);
 extern void func_001CA568(s32, f32 *, f32 *);
 extern f32 func_003F33C8(f32);
 extern f32 func_003F3E80(f32);
 
-#define VLEN(x,y,z) func_003F3E80((x)*(x)+(y)*(y)+(z)*(z))
-#define CLAMPF(v,lo,hi) ((v)<(lo)?(lo):((v)>(hi)?(hi):(v)))
+s32 func_00263E58(void *arg0, f32 *arg1, void *arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
+    f32 base;
+    f32 sum;
+    f32 p0[4];
+    f32 p1[4];
+    f32 p2[4];
+    f32 p3[4];
+    f32 c0[3];
+    f32 c1[3];
+    f32 c2[3];
+    f32 c3[3];
+    f32 px;
+    f32 py;
+    f32 pz;
+    f32 best;
+    f32 d;
+    f32 len;
+    f32 inv;
 
-s32 func_00263E58(f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
-    f32 base = func_0015ACB0();
-    f32 sp0[3], sp10[3], sp20[3], sp30[3];
-    s32 mat;
-    f32 px = arg1[0], py = arg1[1], pz = arg1[2];
-    f32 f22 = 0.0f, f20;
-    s32 var2 = 1;
+    base = func_0015ACB0(arg0);
+    sum = 0.0f;
 
-    sp0[0] = arg3[0]; sp0[1] = 0.0f; sp0[2] = arg3[2];
-    sp10[0] = arg4[0]; sp10[1] = 0.0f; sp10[2] = arg4[2];
-    sp20[0] = sp0[0]; sp20[1] = 0.0f; sp20[2] = sp0[2];
-    sp30[0] = sp10[0]; sp30[1] = 0.0f; sp30[2] = sp10[2];
+    p0[0] = arg3[0];
+    p0[1] = 0.0f;
+    p0[2] = arg4[2];
 
-    mat = *(s32*)((u8*)arg2 + 0x50);
-    func_001CA568(mat + 0x20, sp0, sp0);
-    func_001CA568(mat + 0x20, sp10, sp10);
-    func_001CA568(mat + 0x20, sp20, sp20);
-    func_001CA568(mat + 0x20, sp30, sp30);
+    p1[0] = arg4[0];
+    p1[1] = 0.0f;
+    p1[2] = arg4[2];
 
-    arg5[0] = sp0[0]; arg5[1] = 0.0f; arg5[2] = sp0[2];
+    p2[0] = arg3[0];
+    p2[1] = 0.0f;
+    p2[2] = arg3[2];
 
-    {
-        f32 a0x = sp0[0]-px, a0y = -py, a0z = sp0[2]-pz;
-        f32 cand[4][3];
-        f32 n0[3], n1[3], n2[3], n3[3];
-        s32 i;
-        f32 l1, l2, l3, m;
-        f20 = VLEN(a0x,a0y,a0z);
-        cand[0][0]=a0x; cand[0][1]=a0y; cand[0][2]=a0z;
-        cand[1][0]=sp10[0]-px; cand[1][1]=-py; cand[1][2]=sp10[2]-pz;
-        cand[2][0]=sp20[0]-px; cand[2][1]=-py; cand[2][2]=sp20[2]-pz;
-        cand[3][0]=sp30[0]-px; cand[3][1]=-py; cand[3][2]=sp30[2]-pz;
-        l1 = VLEN(cand[1][0],cand[1][1],cand[1][2]);
-        l2 = VLEN(cand[2][0],cand[2][1],cand[2][2]);
-        l3 = VLEN(cand[3][0],cand[3][1],cand[3][2]);
-        if (l1 < f20) { arg5[0]=sp10[0]; arg5[1]=sp10[1]; arg5[2]=sp10[2]; }
-        if (l2 < f20) { arg5[0]=sp20[0]; arg5[1]=sp20[1]; arg5[2]=sp20[2]; }
-        if (l3 < f20) { arg5[0]=sp30[0]; arg5[1]=sp30[1]; arg5[2]=sp30[2]; }
+    p3[0] = arg4[0];
+    p3[1] = 0.0f;
+    p3[2] = arg3[2];
 
-        /* normalize candidate[0] */
-        m = VLEN(cand[0][0],cand[0][1],cand[0][2]);
-        if (m*m > 1.1920929e-7f) { f32 inv=1.0f/m; cand[0][0]*=inv; cand[0][1]*=inv; cand[0][2]*=inv; } else { cand[0][0]=cand[0][1]=cand[0][2]=0.0f; }
+    func_001CA568(*(s32 *)((u8 *)arg2 + 0x50) + 0x20, p0, p0);
+    func_001CA568(*(s32 *)((u8 *)arg2 + 0x50) + 0x20, p1, p1);
+    func_001CA568(*(s32 *)((u8 *)arg2 + 0x50) + 0x20, p2, p2);
+    func_001CA568(*(s32 *)((u8 *)arg2 + 0x50) + 0x20, p3, p3);
 
-        for (i=0;i<3;i++){ n0[i]=cand[0][i]; n1[i]=cand[1][i]; n2[i]=cand[2][i]; n3[i]=cand[3][i]; }
+    px = arg1[0];
+    py = arg1[1];
+    pz = arg1[2];
 
-        func_0015ACE0(0, -0.9999999f, 0.9999999f);
-        f22 += func_003F33C8(CLAMPF(n0[0]*n1[0]+n0[1]*n1[1]+n0[2]*n1[2], -0.9999999f, 0.9999999f));
-        func_0015ACE0(0, -0.9999999f, 0.9999999f);
-        f22 += func_003F33C8(CLAMPF(n1[0]*n2[0]+n1[1]*n2[1]+n1[2]*n2[2], -0.9999999f, 0.9999999f));
-        func_0015ACE0(0, -0.9999999f, 0.9999999f);
-        f22 += func_003F33C8(CLAMPF(n2[0]*n3[0]+n2[1]*n3[1]+n2[2]*n3[2], -0.9999999f, 0.9999999f));
-        func_0015ACE0(0, -0.9999999f, 0.9999999f);
-        f22 += func_003F33C8(CLAMPF(n3[0]*n0[0]+n3[1]*n0[1]+n3[2]*n0[2], -0.9999999f, 0.9999999f));
+    c0[0] = p0[0] - px;
+    c0[1] = 0.0f - py;
+    c0[2] = p0[2] - pz;
+
+    arg5[0] = p0[0];
+    arg5[1] = 0.0f;
+    arg5[2] = p0[2];
+
+    c1[0] = p1[0] - px;
+    c1[1] = 0.0f - py;
+    c1[2] = p1[2] - pz;
+
+    c2[0] = p2[0] - px;
+    c2[1] = 0.0f - py;
+    c2[2] = p2[2] - pz;
+
+    c3[0] = p3[0] - px;
+    c3[1] = 0.0f - py;
+    c3[2] = p3[2] - pz;
+
+    best = func_003F3E80(c0[0] * c0[0] + c0[1] * c0[1] + c0[2] * c0[2]);
+
+    d = func_003F3E80(c1[0] * c1[0] + c1[1] * c1[1] + c1[2] * c1[2]);
+    if (d < best) {
+        arg5[0] = p1[0];
+        arg5[1] = p1[1];
+        arg5[2] = p1[2];
+    }
+
+    d = func_003F3E80(c3[0] * c3[0] + c3[1] * c3[1] + c3[2] * c3[2]);
+    if (d < best) {
+        arg5[0] = p2[0];
+        arg5[1] = p2[1];
+        arg5[2] = p2[2];
+    }
+
+    d = func_003F3E80(c2[0] * c2[0] + c2[1] * c2[1] + c2[2] * c2[2]);
+    if (d < best) {
+        arg5[0] = p3[0];
+        arg5[2] = p3[2];
+        arg5[1] = p3[1];
+    }
+
+    len = c0[0] * c0[0] + c0[1] * c0[1] + c0[2] * c0[2];
+    if (len <= 1.1920929e-7f) {
+        ((s32 *)c0)[0] = 0; ((s32 *)c0)[1] = 0; ((s32 *)c0)[2] = 0;
+    } else {
+        inv = 1.0f / func_003F3E80(len);
+        c0[0] *= inv; c0[1] *= inv; c0[2] *= inv;
+    }
+
+    len = c1[0] * c1[0] + c1[1] * c1[1] + c1[2] * c1[2];
+    if (len <= 1.1920929e-7f) {
+        ((s32 *)c1)[0] = 0; ((s32 *)c1)[1] = 0; ((s32 *)c1)[2] = 0;
+    } else {
+        inv = 1.0f / func_003F3E80(len);
+        c1[0] *= inv; c1[1] *= inv; c1[2] *= inv;
+    }
+
+    len = c3[0] * c3[0] + c3[1] * c3[1] + c3[2] * c3[2];
+    if (len <= 1.1920929e-7f) {
+        ((s32 *)c3)[0] = 0; ((s32 *)c3)[1] = 0; ((s32 *)c3)[2] = 0;
+    } else {
+        inv = 1.0f / func_003F3E80(len);
+        c3[0] *= inv; c3[1] *= inv; c3[2] *= inv;
+    }
+
+    len = c2[0] * c2[0] + c2[1] * c2[1] + c2[2] * c2[2];
+    if (len <= 1.1920929e-7f) {
+        ((s32 *)c2)[0] = 0; ((s32 *)c2)[1] = 0; ((s32 *)c2)[2] = 0;
+    } else {
+        inv = 1.0f / func_003F3E80(len);
+        c2[0] *= inv; c2[1] *= inv; c2[2] *= inv;
     }
 
     {
-        f32 diff = f22 - (base + base);
-        f32 ad = diff < 0.0f ? -diff : diff;
-        if (!(ad < 0.000001f)) var2 = 0;
+        f32 dot;
+        dot = c0[0] * c1[0] + c0[1] * c1[1] + c0[2] * c1[2];
+        func_0015ACE0(dot, -0.9999999f, 0.9999999f);
+        sum += func_003F33C8(dot);
+
+        dot = c1[0] * c3[0] + c1[1] * c3[1] + c1[2] * c3[2];
+        func_0015ACE0(dot, -0.9999999f, 0.9999999f);
+        sum += func_003F33C8(dot);
+
+        dot = c3[0] * c2[0] + c3[1] * c2[1] + c3[2] * c2[2];
+        func_0015ACE0(dot, -0.9999999f, 0.9999999f);
+        sum += func_003F33C8(dot);
+
+        dot = c2[0] * c0[0] + c2[1] * c0[1] + c2[2] * c0[2];
+        func_0015ACE0(dot, -0.9999999f, 0.9999999f);
+        sum += func_003F33C8(dot);
     }
-    return var2;
+
+    {
+        f32 diff = sum - (base + base);
+        if (diff < 0.0f) diff = -diff;
+        if (diff < 0.000001f) return 1;
+    }
+    return 0;
 }

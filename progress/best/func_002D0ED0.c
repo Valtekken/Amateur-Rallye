@@ -1,19 +1,12 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
+typedef signed char s8;
+typedef signed short s16;
+typedef signed int s32;
+typedef unsigned int u32;
+typedef float f32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
 
-M2C_UNK func_002D1938(s32, f32);                    /* extern */
-M2C_UNK func_002D1AF0(s32, void *, s32, s32, f32);  /* extern */
+s32 func_002D1938(s32, f32);
+s32 func_002D1AF0(s32, void *, s32, s32, f32);
 
 void func_002D0ED0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     f32 temp_f0;
@@ -76,11 +69,11 @@ block_7:
     var_19 = 0;
     temp_f21 = M2C_FIELD(arg1, f32 *, 0x20) * M2C_FIELD(arg0, f32 *, 0x244);
     if (M2C_FIELD(arg0, s32 *, 0x230) > 0) {
-        var_18 = arg0 + 0x220;
-        var_16 = arg0 + 0x190;
+        var_18 = (s32 *)((s8 *)arg0 + 0x220);
+        var_16 = (s8 *)arg0 + 0x190;
         var_21 = 0;
         do {
-            if ((*var_18 != 0) && (M2C_FIELD((arg0 + var_21), s32 *, 0x1B0) != 0)) {
+            if ((*var_18 != 0) && (M2C_FIELD(((s8 *)arg0 + var_21), s32 *, 0x1B0) != 0)) {
                 var_f12 = 0.0f;
                 var_f2 = temp_f21;
                 if (temp_f21 < 0.0f) {
@@ -135,8 +128,8 @@ block_7:
                 func_002D1938(*var_18, temp_f20 * 22100.0f);
             }
             var_19 += 1;
-            var_18 += 4;
-            var_16 += 0x24;
+            var_18 += 1;
+            var_16 = (s8 *)var_16 + 0x24;
             var_21 += 0x24;
         } while (var_19 < M2C_FIELD(arg0, s32 *, 0x230));
     }

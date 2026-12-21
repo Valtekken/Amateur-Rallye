@@ -1,18 +1,16 @@
+typedef struct { s32 x[6]; } E;
+typedef struct { E *b, *e, *c; } V;
 extern void *func_002B1FC0(int);
 extern void *func_003D2910(int);
 extern void *func_00152D28(int);
 extern void func_002B2028(void *);
 extern void *func_001EA698(void *, void *, void *, int);
-
-typedef struct { s32 x[6]; } E;
-typedef struct { E *b, *e, *c; } V;
-
 extern void *D_0040E618[];
 
 static inline void copy24(E *d, const E *s) {
-    s32 i = 2;
     s32 *dd = d->x;
     const s32 *ss = s->x;
+    s32 i = 2;
     do {
         dd[0] = ss[0];
         dd[1] = ss[1];
@@ -68,8 +66,10 @@ void func_001EA6F0(V *v, E *pos, E *val) {
     if (v->e != v->c) {
         E tmp;
         E *last = v->e;
-        if (last) {
-            copy24(last, last - 1);
+        E *src = last - 1;
+        E *dst = last;
+        if (dst) {
+            copy24(dst, src);
         }
         v->e++;
         copy24(&tmp, val);

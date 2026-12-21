@@ -1,21 +1,61 @@
-typedef struct { u8 *b; u8 *e; } Vec;
-typedef struct { u8 pad[0xC]; Vec v; } Arg;
-typedef struct { u8 pad[0x18]; s32 *f18; s32 *f1C; } Node;
-typedef struct { u8 pad[0x30]; s32 f30; s32 f34; } Sub;
-void func_00257EE8(Arg *a1, Arg *a2){
-    s32 n,i; Node *it; Sub *s; s32 v;
-    n=(s32)(a1->v.e-a1->v.b)>>2; i=0;
-    if(n>0){ do {
-        it=(Node*)*(u32**)(a1->v.b+(i<<2));
-        s=(Sub*)it->f18; v=s->f30; if(v!=0)it->f18=(s32*)v;
-        s=(Sub*)it->f1C; v=s->f34; if(v!=0)it->f1C=(s32*)v;
-        i++;
-    } while(i<n); }
-    n=(s32)(a2->v.e-a2->v.b)>>2; i=0;
-    if(n>0){ do {
-        it=(Node*)*(u32**)(a2->v.b+(i<<2));
-        s=(Sub*)it->f18; v=s->f30; if(v!=0)it->f18=(s32*)v;
-        s=(Sub*)it->f1C; v=s->f34; if(v!=0)it->f1C=(s32*)v;
-        i++;
-    } while(i<n); }
+typedef struct Sub {
+    char pad[0x30];
+    struct Sub *f30;
+    struct Sub *f34;
+} Sub;
+
+typedef struct Node {
+    char pad0[0x18];
+    Sub *f18;
+    Sub *f1C;
+} Node;
+
+typedef struct {
+    Node **b;
+    Node **e;
+} Vec;
+
+typedef struct {
+    char pad[0xC];
+    Vec v;
+} Arg;
+
+void func_00257EE8(void *dummy, Arg *a1, Arg *a2)
+{
+    Vec *v1 = &a1->v;
+    s32 n1 = (s32)(v1->e - v1->b);
+    s32 i;
+
+    for (i = 0; i < n1; i++) {
+        Node *nd = v1->b[i];
+        Sub *s = nd->f18;
+        Sub *f = s->f30;
+        if (f != 0) {
+            nd->f18 = f;
+        }
+        s = nd->f1C;
+        f = s->f30;
+        if (f != 0) {
+            nd->f1C = f;
+        }
+    }
+
+    {
+        Vec *v2 = &a2->v;
+        s32 n2 = (s32)(v2->e - v2->b);
+
+        for (i = 0; i < n2; i++) {
+            Node *nd = v2->b[i];
+            Sub *s = nd->f18;
+            Sub *f = s->f34;
+            if (f != 0) {
+                nd->f18 = f;
+            }
+            s = nd->f1C;
+            f = s->f34;
+            if (f != 0) {
+                nd->f1C = f;
+            }
+        }
+    }
 }

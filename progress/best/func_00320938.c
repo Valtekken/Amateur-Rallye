@@ -1,7 +1,7 @@
 extern void D_002AD390(void *);
 extern s32 func_001CE2F8(void *);
-extern void func_001D2458(void *, s32);
-extern s32 func_001D24B8(void *, s32, s32, char *);
+extern void func_001D2458(char *, s32);
+extern s32 func_001D24B8(char *, s32, s32, char *);
 extern s32 func_001D4010(s32);
 extern void *func_002D4618(s32, f32, f32);
 extern char D_00485180[];
@@ -32,7 +32,6 @@ typedef struct {
 } Res;
 
 void func_00320938(void *arg0, A1 *arg1, A2 *arg2) {
-    s32 sp10_unused; /* placeholder */
     (void)arg0;
     if (arg2 == NULL) return;
     if (arg1->unk2C == 0) return;
@@ -51,6 +50,7 @@ void func_00320938(void *arg0, A1 *arg1, A2 *arg2) {
                 if (start < end) {
                     s64 j = start;
                     do {
+                        s32 spbuf = 0;
                         u8 *elem = (u8 *)(arg1->unk18[0] + (s32)j * 0x30);
                         u8 *alpha = elem + 0x2C;
                         Res *res;
@@ -65,11 +65,9 @@ void func_00320938(void *arg0, A1 *arg1, A2 *arg2) {
                             Entry20 *found = cur;
                             if ((void *)cur != res->unk4) {
                                 do {
-                                    char spbuf[16];
-                                    s32 r;
-                                    func_001D2458(spbuf, func_001D4010(sp14[0] + cur->unk2 * 4));
-                                    r = func_001D24B8(spbuf, 0, func_001CE2F8(spbuf), D_00485180);
-                                    D_002AD390(*(void **)spbuf);
+                                    func_001D2458((char *)&spbuf, func_001D4010(sp14[0] + cur->unk2 * 4));
+                                    s32 r = func_001D24B8((char *)&spbuf, 0, func_001CE2F8((char *)&spbuf), D_00485180);
+                                    D_002AD390(*(void **)&spbuf);
                                     if (~r == 0) found = cur;
                                     cur = (Entry20 *)((u8 *)cur + 0x20);
                                 } while ((void *)cur != res->unk4);

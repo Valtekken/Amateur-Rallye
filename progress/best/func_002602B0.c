@@ -1,39 +1,32 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern s32 func_001CE2F8(void *);
+extern s32 func_001D24B8(void *, s32, s32, void *);
+extern char D_00479B98[];
 
-s32 func_001CE2F8(s32);                             /* extern */
-s32 func_001D24B8(s32, M2C_UNK, s32, M2C_UNK *);    /* extern */
-extern M2C_UNK D_00479B98;
+typedef struct Node2602B0 { struct Node2602B0 *first, *next; } Node2602B0;
 
-M2C_UNK *func_002602B0(s32 arg0, M2C_UNK *arg1) {
-    M2C_UNK *var_17;
-    M2C_UNK *var_2;
-    s32 temp_17;
+void *func_002602B0(void *arg0, void *arg1) {
+    s32 res;
+    Node2602B0 *node;
+    void *self;
+    void *loc;
+    void *cyl;
+    Node2602B0 *child;
+    Node2602B0 *result;
 
-    temp_17 = arg1 + 0x14;
-    var_2 = arg1;
-    if ((func_001D24B8(temp_17, 0, func_001CE2F8(temp_17), &D_00479B98) == -1) && (var_17 = *arg1, var_2 = NULL, (var_17 != NULL))) {
-loop_3:
-        var_2 = func_002602B0(arg0, var_17);
-        if (var_2 == NULL) {
-            var_17 = M2C_FIELD(var_17, M2C_UNK **, 4);
-            if (var_17 == NULL) {
-                var_2 = NULL;
-            } else {
-                goto loop_3;
-            }
-        }
-    }
-    return var_2;
+    node = arg1;
+    self = arg0;
+    loc = (u8 *)node + 0x14;
+    cyl = (void *)D_00479B98;
+    res = func_001D24B8(loc, 0, func_001CE2F8(loc), cyl);
+    if (res != -1) return node;
+    result = node;
+    child = node->first;
+    if (child == NULL) return result;
+    result = NULL;
+    do {
+        result = func_002602B0(self, child);
+        if (result != NULL) return result;
+        child = child->next;
+    } while (child != NULL);
+    return result;
 }

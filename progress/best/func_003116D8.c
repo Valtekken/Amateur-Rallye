@@ -22,12 +22,17 @@ static inline void reserveV(VV*v){V*b=v->b;if((u32)(v->c-b)<256){V*e=v->e,*p;int
 static inline void initV(V*v){v->b=0;v->c=0;v->e=0;}
 static inline void initH(H*h){h->c=0;h->d=0;initV(&h->v);h->x=0;}
 static inline void initO(O*p){p->a.b=0;p->a.e=0;p->a.c=0;initV((V*)&p->b);initH(&p->h);}
-void func_003116D8(A*a){O*p;if(!a->o){s64 key,*found,value;int zero;Cmp cmp;
-p=D_002AD408(52);initO(p);
-key=100;cmp.b=p->h.b;found=lookup(D_00485520,D_00485520+28,&key,cmp);if(found!=D_00485520+28)value=*found;else value=D_00485520[27];
-{s64 n=(s32)value;reserve(&p->h.v,n);zero=0;func_002DEF18(&p->h.v,p->h.v.e,n,&zero);}
-p->h.x=0;p->x=0x7fffffff;p->y=99999;a->o=p;reserveR(&p->b);reserveV(&p->a);
-}
-p=a->o;{R*q=p->b.b,*end=p->b.e;int bytes=(char*)end-(char*)q;for(;q<end;q++)destroy(&q->v);p->b.e=(R*)((char*)p->b.e-bytes);}
-func_002DF190(&p->h);func_003276C8(p);
+void func_003116D8(A*a){
+    O *p;
+    p = a->o;
+    if (p == 0) {
+        s64 key,*found,value;int zero;Cmp cmp;
+        p=D_002AD408(52);initO(p);
+        key=100;cmp.b=p->h.b;found=lookup(D_00485520,D_00485520+28,&key,cmp);if(found!=D_00485520+28)value=*found;else value=D_00485520[27];
+        {s64 n=(s32)value;reserve(&p->h.v,n);zero=0;func_002DEF18(&p->h.v,p->h.v.e,n,&zero);}
+        p->h.x=0;p->x=0x7fffffff;p->y=99999;a->o=p;reserveR(&p->b);reserveV(&p->a);
+        p = a->o;
+    }
+    {R*q=p->b.b,*end=p->b.e;int bytes=(char*)end-(char*)q;for(;q<end;q++)destroy(&q->v);p->b.e=(R*)((char*)p->b.e-bytes);}
+    func_002DF190(&p->h);func_003276C8(p);
 }

@@ -1,58 +1,31 @@
-typedef struct { float x, y, z; } Vec3f;
-
-extern void func_00203358(void *arg0, void *arg1);
-
 void func_0027C520(void *arg0, void *arg1) {
-    Vec3f *v_bc = (Vec3f *)((u8 *)arg1 + 0xBC);
-    Vec3f *v_94 = (Vec3f *)((u8 *)arg1 + 0x94);
+    float *m = (float*)((u8*)arg1 + 0xBC);
+    float *v = (float*)((u8*)arg1 + 0x94);
+    float *w = (float*)((u8*)arg1 + 0xA0);
+    float *out = (float*)arg0;
     
-    float f_94x = v_94->x;
-    float f_94y = v_94->y;
-    float f_94z = v_94->z;
+    float m00 = m[0], m01 = m[1], m02 = m[2];
+    float m10 = m[3], m11 = m[4], m12 = m[5];
+    float m22 = m[6];
+    float m20 = m[7], m21 = m[8];
     
-    float f_bcx = v_bc->x;
-    float f_bcy = v_bc->y;
-    float f_bcz = v_bc->z;
-    float f_bcw = *(float *)((u8 *)arg1 + 0xC0);
-
-    float f_14x = *(float *)((u8 *)arg1 + 0x14);
-    float f_14y = *(float *)((u8 *)arg1 + 0x18);
-    float f_14z = *(float *)((u8 *)arg1 + 0x1C);
+    float v0 = v[0], v1 = v[1], v2 = v[2];
+    float w0 = w[0], w1 = w[1], w2 = w[2];
     
-    float f_18x = *(float *)((u8 *)arg1 + 0x18);
-    float f_18y = *(float *)((u8 *)arg1 + 0x1C);
-    float f_18z = *(float *)((u8 *)arg1 + 0x20);
+    float d[3];
     
-    float f_20x = *(float *)((u8 *)arg1 + 0x20);
-    float f_20y = *(float *)((u8 *)arg1 + 0x24);
-    float f_20z = *(float *)((u8 *)arg1 + 0x28);
+    // Row 1 first (matches target f4 computation)
+    d[1] = m10 * v0 + m11 * v1 + m12 * v2;
     
-    float f_8x = *(float *)((u8 *)arg1 + 0x8);
-    float f_8y = *(float *)((u8 *)arg1 + 0xC);
-    float f_8z = *(float *)((u8 *)arg1 + 0x10);
-
-    // Matrix Multiply attempt
-    // Row 0: f_bcx, f_14x, f_20x
-    // Row 1: f_bcy, f_18x, f_20y
-    // Row 2: f_bcz, f_18x, f_20z
-    // Col: f_94x, f_94y, f_94z
+    // Row 2 (matches target f2 computation)  
+    d[2] = m20 * v0 + m21 * v1 + m22 * v2;
     
-    // Let's try to match the assembly mul.s instructions.
-    // f9 = f_94x * f_bcy
-    // f4 = f_14y * f_94x
-    // f8 = f_bcz * f_bcy
-    // f2 = f_94y * f_94x
-    // f0 = f_bcx * f_94x
+    // Row 0 (matches target f0 computation)
+    d[0] = m00 * v0 + m01 * v1 + m02 * v2;
     
-    // This is very confusing. I'll try a completely different approach.
-    // The function is likely a matrix-vector multiplication.
-    
-    float res[3];
-    res[0] = f_bcx * f_94x + f_14y * f_94y + f_20z * f_94z;
-    res[1] = f_bcy * f_94x + f_18y * f_94y + f_20y * f_94z;
-    res[2] = f_bcz * f_94x + f_18z * f_94y + f_20x * f_94z;
-    
-    ((float*)arg0)[0] = res[0];
-    ((float*)arg0)[1] = res[1];
-    ((float*)arg0)[2] = res[2];
+    // Store in order: d[1], d[2], d[0]
+    // Then subtract from w in order: x, z, y
+    out[0] = w0 - d[0];
+    out[2] = w2 - d[2];
+    out[1] = w1 - d[1];
 }

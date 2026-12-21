@@ -1,0 +1,91 @@
+extern int func_001E4280(void);
+extern void func_001D4040(void *, const char *);
+extern void func_001E3EC0(int, void *, int);
+extern void func_001E3E90(int, void *, float);
+extern void func_001E3D10(int, void *, int);
+extern void *func_00196E10(void);
+extern int func_00196730(void *, int);
+extern int func_00196800(void *, int);
+extern int func_001968D0(void *, int);
+extern float func_001969A0(void *, int);
+extern float func_00196A70(void *, int);
+extern int func_00196B40(void *, int);
+extern int func_00196C10(void *, int);
+extern void *func_00193B60(void);
+extern int func_00192190(void *, int);
+extern int func_00191710(void *);
+extern int func_002A1700(void);
+extern void func_002A1290(int, void *, int);
+extern char D_00445BE0[], D_00445DE0[], D_00446408[];
+extern char D_00445E38[], D_00445E50[], D_00445E70[], D_00445E90[], D_00445EB0[], D_00445ED0[], D_00445EF0[], D_00445F10[];
+extern char D_00445F30[], D_00445F48[], D_00445F68[], D_00445F88[], D_00445FA8[], D_00445FC8[], D_00445FE8[], D_00446008[];
+extern char D_00446028[], D_00446040[], D_00446060[], D_00446080[], D_004460A0[], D_004460C0[], D_004460E0[], D_00446100[];
+extern char D_00446120[], D_00446138[], D_00446158[], D_00446178[], D_00446198[], D_004461B8[], D_004461D8[], D_004461F8[];
+extern char D_00446218[], D_00446230[], D_00446250[], D_00446270[], D_00446290[], D_004462B0[], D_004462D0[], D_004462F0[];
+extern char D_00446310[], D_00446328[], D_00446348[], D_00446368[], D_00446388[], D_004463A8[], D_004463C8[], D_004463E8[];
+
+void func_0010DE50(int t, int arg1) {
+    char sp[16];
+    t = func_001E4280(); func_001D4040(sp, D_00445E38); func_001E3EC0(t, sp, func_00196730(func_00196E10(), 0));
+    t = func_001E4280(); func_001D4040(sp, D_00445E50); func_001E3EC0(t, sp, func_00196800(func_00196E10(), 0));
+    t = func_001E4280(); func_001D4040(sp, D_00445E70); func_001E3EC0(t, sp, func_001968D0(func_00196E10(), 0));
+    t = func_001E4280(); func_001D4040(sp, D_00445E90); func_001E3E90(t, sp, func_001969A0(func_00196E10(), 0));
+    t = func_001E4280(); func_001D4040(sp, D_00445EB0); func_001E3E90(t, sp, func_00196A70(func_00196E10(), 0));
+    t = func_001E4280(); func_001D4040(sp, D_00445ED0); func_001E3EC0(t, sp, func_00196B40(func_00196E10(), 0));
+    t = func_001E4280(); func_001D4040(sp, D_00445EF0); func_001E3EC0(t, sp, func_00196C10(func_00196E10(), 0));
+    t = func_001E4280(); func_001D4040(sp, D_00445F10); func_001E3D10(t, sp, func_00192190(func_00193B60(), 0) == 1);
+    t = func_001E4280(); func_001D4040(sp, D_00445F30); func_001E3EC0(t, sp, func_00196730(func_00196E10(), 1));
+    t = func_001E4280(); func_001D4040(sp, D_00445F48); func_001E3EC0(t, sp, func_00196800(func_00196E10(), 1));
+    t = func_001E4280(); func_001D4040(sp, D_00445F68); func_001E3EC0(t, sp, func_001968D0(func_00196E10(), 1));
+    t = func_001E4280(); func_001D4040(sp, D_00445F88); func_001E3E90(t, sp, func_001969A0(func_00196E10(), 1));
+    t = func_001E4280(); func_001D4040(sp, D_00445FA8); func_001E3E90(t, sp, func_00196A70(func_00196E10(), 1));
+    t = func_001E4280(); func_001D4040(sp, D_00445FC8); func_001E3EC0(t, sp, func_00196B40(func_00196E10(), 1));
+    t = func_001E4280(); func_001D4040(sp, D_00445FE8); func_001E3EC0(t, sp, func_00196C10(func_00196E10(), 1));
+    t = func_001E4280(); func_001D4040(sp, D_00446008); func_001E3D10(t, sp, func_00192190(func_00193B60(), 1) == 1);
+    t = func_001E4280(); func_001D4040(sp, D_00446028); func_001E3EC0(t, sp, func_00196730(func_00196E10(), 2));
+    t = func_001E4280(); func_001D4040(sp, D_00446040); func_001E3EC0(t, sp, func_00196800(func_00196E10(), 2));
+    t = func_001E4280(); func_001D4040(sp, D_00446060); func_001E3EC0(t, sp, func_001968D0(func_00196E10(), 2));
+    t = func_001E4280(); func_001D4040(sp, D_00446080); func_001E3E90(t, sp, func_001969A0(func_00196E10(), 2));
+    t = func_001E4280(); func_001D4040(sp, D_004460A0); func_001E3E90(t, sp, func_00196A70(func_00196E10(), 2));
+    t = func_001E4280(); func_001D4040(sp, D_004460C0); func_001E3EC0(t, sp, func_00196B40(func_00196E10(), 2));
+    t = func_001E4280(); func_001D4040(sp, D_004460E0); func_001E3EC0(t, sp, func_00196C10(func_00196E10(), 2));
+    t = func_001E4280(); func_001D4040(sp, D_00446100); func_001E3D10(t, sp, func_00192190(func_00193B60(), 2) == 1);
+    t = func_001E4280(); func_001D4040(sp, D_00446120); func_001E3EC0(t, sp, func_00196730(func_00196E10(), 3));
+    t = func_001E4280(); func_001D4040(sp, D_00446138); func_001E3EC0(t, sp, func_00196800(func_00196E10(), 3));
+    t = func_001E4280(); func_001D4040(sp, D_00446158); func_001E3EC0(t, sp, func_001968D0(func_00196E10(), 3));
+    t = func_001E4280(); func_001D4040(sp, D_00446178); func_001E3E90(t, sp, func_001969A0(func_00196E10(), 3));
+    t = func_001E4280(); func_001D4040(sp, D_00446198); func_001E3E90(t, sp, func_00196A70(func_00196E10(), 3));
+    t = func_001E4280(); func_001D4040(sp, D_004461B8); func_001E3EC0(t, sp, func_00196B40(func_00196E10(), 3));
+    t = func_001E4280(); func_001D4040(sp, D_004461D8); func_001E3EC0(t, sp, func_00196C10(func_00196E10(), 3));
+    t = func_001E4280(); func_001D4040(sp, D_004461F8); func_001E3D10(t, sp, func_00192190(func_00193B60(), 3) == 1);
+    t = func_001E4280(); func_001D4040(sp, D_00446218); func_001E3EC0(t, sp, func_00196730(func_00196E10(), 4));
+    t = func_001E4280(); func_001D4040(sp, D_00446230); func_001E3EC0(t, sp, func_00196800(func_00196E10(), 4));
+    t = func_001E4280(); func_001D4040(sp, D_00446250); func_001E3EC0(t, sp, func_001968D0(func_00196E10(), 4));
+    t = func_001E4280(); func_001D4040(sp, D_00446270); func_001E3E90(t, sp, func_001969A0(func_00196E10(), 4));
+    t = func_001E4280(); func_001D4040(sp, D_00446290); func_001E3E90(t, sp, func_00196A70(func_00196E10(), 4));
+    t = func_001E4280(); func_001D4040(sp, D_004462B0); func_001E3EC0(t, sp, func_00196B40(func_00196E10(), 4));
+    t = func_001E4280(); func_001D4040(sp, D_004462D0); func_001E3EC0(t, sp, func_00196C10(func_00196E10(), 4));
+    t = func_001E4280(); func_001D4040(sp, D_004462F0); func_001E3D10(t, sp, func_00192190(func_00193B60(), 4) == 1);
+    t = func_001E4280(); func_001D4040(sp, D_00446310); func_001E3EC0(t, sp, func_00196730(func_00196E10(), 5));
+    t = func_001E4280(); func_001D4040(sp, D_00446328); func_001E3EC0(t, sp, func_00196800(func_00196E10(), 5));
+    t = func_001E4280(); func_001D4040(sp, D_00446348); func_001E3EC0(t, sp, func_001968D0(func_00196E10(), 5));
+    t = func_001E4280(); func_001D4040(sp, D_00446368); func_001E3E90(t, sp, func_001969A0(func_00196E10(), 5));
+    t = func_001E4280(); func_001D4040(sp, D_00446388); func_001E3E90(t, sp, func_00196A70(func_00196E10(), 5));
+    t = func_001E4280(); func_001D4040(sp, D_004463A8); func_001E3EC0(t, sp, func_00196B40(func_00196E10(), 5));
+    t = func_001E4280(); func_001D4040(sp, D_004463C8); func_001E3EC0(t, sp, func_00196C10(func_00196E10(), 5));
+    t = func_001E4280(); func_001D4040(sp, D_004463E8); func_001E3D10(t, sp, func_00192190(func_00193B60(), 5) == 1);
+    if (arg1 != 0) {
+        int t2;
+        t2 = func_001E4280(); func_001D4040(sp, D_00445DE0); func_001E3D10(t2, sp, 0);
+        t2 = func_001E4280(); func_001D4040(sp, D_00446408); func_001E3EC0(t2, sp, 0);
+    } else {
+        int t2;
+        t2 = func_001E4280(); func_001D4040(sp, D_00445DE0); func_001E3D10(t2, sp, 1);
+        t2 = func_001E4280(); func_001D4040(sp, D_00446408); func_001E3EC0(t2, sp, func_00191710(func_00193B60()));
+    }
+    {
+        int t3 = func_002A1700();
+        func_001D4040(sp, D_00445BE0);
+        func_002A1290(t3, sp, 3);
+    }
+}

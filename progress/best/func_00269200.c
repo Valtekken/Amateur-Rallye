@@ -1,40 +1,70 @@
-extern s32 func_003F93CC(s32 *, s32 *, s32, s32 *);
-extern s32 func_00278FA8(void *, void *, s32, s32 *);
-extern s32 func_001551C0(void *, void *, s32, s32 *);
+typedef struct { int *begin, *end, *cap; } Vec;
 
-void func_00269200(s32 *arg0, s32 arg1) {
-    s32 temp_18, var_5, temp_2, temp_4, temp_6, temp_5_val, temp_18_2;
-    s32 temp_18_3, temp_6_3, temp_4_3, temp_18_4, temp_6_4, temp_3, temp_18_5;
-    s32 temp_6_5, temp_3_2, temp_18_6, temp_6_6, temp_3_3, temp_18_7, temp_6_7;
-    s32 temp_3_4, temp_18_8, temp_6_8, temp_3_5, temp_18_9, temp_6_9, temp_3_6;
-    s32 temp_6_10, temp_18_10, temp_4_9, temp_3_7, sp4, sp8, spC, sp10, sp14, sp18, sp1C, sp20;
-    s32 temp_5_2, temp_16_2, temp_16_3, temp_16_4, temp_16_5, temp_16_6, temp_16_7;
-    s32 temp_16_8, temp_16_9, temp_4_5, temp_16_10, temp_4_6, temp_16_11, temp_4_7;
-    s32 temp_16_12, temp_4_8, temp_6_11, temp_4_9_final, temp_3_8, temp_6_12, temp_3_9;
-    s32 *temp_2_ptr;
-    s32 temp_19;
+typedef struct {
+    unsigned count;
+    int unk4;
+    int unk8;
+    int unkC;
+    Vec v1;
+    int unk1C;
+    Vec v2, v3, v4, v5, v6, v7, v8, v9;
+} Obj;
 
-    temp_4 = arg0[1];  /* arg0->unk10 */
-    var_5 = 0;
-    temp_18 = (arg0[4] - arg0[1]) >> 2;  /* (arg0->unk4 - arg0->unk10) >> 2 */
-    temp_19 = 0;
-    if (temp_18 > 0) {
-        loop_2:
-        temp_2_ptr = &arg0[1] + var_5;  /* &arg0->unk10 + var_5 */
-        var_5 += 1;
-        if (*temp_2_ptr == arg1) {
-            temp_6 = arg0[4];  /* arg0->unk4 */
-            temp_5_val = (s32)temp_2_ptr + 4;
-            temp_19 = 1;
-            if (temp_5_val != temp_6) {
-                func_003F93CC(temp_2_ptr, (s32 *)temp_5_val, ((temp_6 - temp_5_val) >> 2) * 4, &temp_19);
-            }
-            arg0[4] = arg0[4] - 4;
-            var_5 = temp_18 + 1;
-        }
-        if (var_5 < temp_18) {
-            goto loop_2;
+typedef struct { int pad[4]; int unk10; } B;
+
+extern int func_003F93CC(void *, void *, int);
+extern void func_001551C0(Vec *, void *, unsigned, void *);
+extern void func_00278FA8(Vec *, void *, unsigned, void *);
+
+static inline void resizeP(Vec *v, unsigned n, void *zero) {
+    int *end = v->end;
+    int size = end - v->begin;
+    if (n < (unsigned)size) {
+        int *p = (int *)((n * 4) + (unsigned)v->begin);
+        func_003F93CC(p, end, 0);
+        v->end = (int *)((char *)v->end - ((char *)end - (char *)p));
+    } else
+        func_00278FA8(v, end, n - size, zero);
+}
+
+static inline void resize(Vec *v, unsigned n, void *zero) {
+    int *end = v->end;
+    int size = end - v->begin;
+    if (n < (unsigned)size) {
+        int *p = (int *)((n * 4) + (unsigned)v->begin);
+        func_003F93CC(p, end, 0);
+        v->end = (int *)((char *)v->end - ((char *)end - (char *)p));
+    } else
+        func_001551C0(v, end, n - size, zero);
+}
+
+void func_00269200(Obj *o, B *val) {
+    int i, n, found;
+    int z0; float z4, z8, zC; int z10, z14, z18, z1C, z20;
+
+    found = 0;
+    n = o->v1.end - o->v1.begin;
+    for (i = 0; i < n; i++) {
+        if (o->v1.begin[i] == (int)val) {
+            if (&o->v1.begin[i + 1] != o->v1.end)
+                func_003F93CC(&o->v1.begin[i], &o->v1.begin[i + 1],
+                              (o->v1.end - &o->v1.begin[i + 1]) * 4);
+            o->v1.end--;
+            found = 1;
+            i = n;
         }
     }
-    /* ... need to continue */
+    if (!found) return;
+    o->count--;
+    z0 = 0;
+    resizeP(&o->v1, o->count, &z0);
+    o->unk4 -= val->unk10;
+    z4 = 0.0f; resize(&o->v2, o->unk4, &z4);
+    z8 = 0.0f; resize(&o->v3, o->unk4, &z8);
+    zC = 0.0f; resize(&o->v4, o->unk4, &zC);
+    z10 = 0; resize(&o->v5, o->unk4, &z10);
+    z14 = 0; resize(&o->v6, o->unk4, &z14);
+    z18 = 0; resize(&o->v7, o->unk4, &z18);
+    z1C = 0; resize(&o->v8, o->unk4, &z1C);
+    z20 = 0; resize(&o->v9, o->unk4, &z20);
 }

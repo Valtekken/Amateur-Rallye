@@ -1,66 +1,163 @@
-#define A(p,o) ((char*)(p)+(o))
-#define I32(p,o) (*(s32*)A(p,o))
-#define F32(p,o) (*(f32*)A(p,o))
+typedef struct { f32 x, y, z, w; } Vec4;
+typedef struct { Vec4 v[4]; } Mat4;
+typedef struct Node { struct Node *next; s16 key; s16 index; } Node;
+typedef struct Table { s32 unk0; Node **begin; Node **end; s32 unkC; s32 unk10; void *pairs; } Table;
+typedef struct List { void **begin; void **end; void **cap; } List;
+typedef struct Pair { s32 first; s32 second; } Pair;
+typedef struct Iter { Node *cur; Table *ht; } Iter;
+typedef struct Widget {
+    u8 pad00[0xC];
+    s32 f0C;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    f32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    List *f34;
+} Widget;
+typedef struct Eng {
+    void *vt;
+    u8 pad4[0x1C];
+    Vec4 m0, m1, m2, m3;
+} Eng;
+
+#define F(p, o) (*(f32 *)((char *)(p) + (o)))
+
 extern void func_002060F8(void *);
-extern s32 func_001E4280(void);
 extern void *func_001E37E8(s32, void *);
 extern void *func_0017E620(void);
-extern void func_001D4810(void *, void *, s32);
-extern void func_002062A8(void *, void *);
-extern s32 func_001E3650(s32, void *);
-extern void func_001525D8(f32 *, f32 *, f32);
-extern void *func_00206588(void *, void *, void *);
-extern void func_002063A0(void *, f32 *, s32);
-extern void func_00206338(void *, f32 *);
-void func_00297808(void *arg0, void *arg1){
- void *eng, *lst, *tmp, *vt, *p;
- s16 off;
- f32 v[20];
- s32 n, i, count, idx, cached, nn, idx2;
- eng=*(void**)A(arg1,0x4C);
- if(!eng)return;
- func_002060F8(eng);
- lst=func_001E37E8(func_001E4280(),A(arg0,0x18));
- if(!lst)return;
- if(lst!=*(void**)A(arg0,0x34)){*(void**)A(arg0,0x34)=lst;I32(arg0,0x1C)=0;}
- if(I32(arg0,0xC)){
-  tmp=*(void**)func_0017E620();
-  vt=*(void**)A(tmp,0x20);
-  func_001D4810(A(arg0,0),((void*(*)(void*,s32,s32))A(vt,0x24))(A(tmp,((s16*)vt)[0x10]),I32(arg0,0xC),0),0);
-  func_002062A8(eng,A(arg0,0));
-  cached=func_001E3650(func_001E4280(),A(arg0,0x14));
-  for(i=0;i<20;i++)v[i]=0.0f;
-  v[0]=1.0f;v[17]=1.0f;v[18]=1.0f;v[19]=1.0f;
-  func_001525D8(v,v,F32(arg0,0x20));
-  v[12]=F32(eng,0x50);v[17]=F32(eng,0x54);v[18]=F32(eng,0x58);
-  F32(eng,0x20)=v[0];F32(A(eng,0x20),4)=v[1];F32(A(eng,0x20),8)=v[2];F32(A(eng,0x20),0xC)=v[3];
-  F32(eng,0x30)=v[4];F32(A(eng,0x30),4)=v[5];F32(A(eng,0x30),8)=v[6];F32(A(eng,0x30),0xC)=v[7];
-  F32(eng,0x40)=v[8];F32(A(eng,0x40),4)=v[9];F32(A(eng,0x40),8)=v[10];F32(A(eng,0x40),0xC)=v[11];
-  F32(eng,0x50)=v[12];F32(A(eng,0x50),4)=v[13];F32(A(eng,0x50),8)=v[14];F32(A(eng,0x50),0xC)=v[15];
-  if(func_00206588(eng,A(eng,0x50),A(eng,0x40))){
-   p=func_00206588(eng,0,0);
-   off=0x58; nn=I32(p,4)-I32(p,0); idx=off%nn;
-   p=*(void**)A(I32(p,0)+idx*4,0);
-   while(p && I32(p,4)!=off)p=*(void**)p;
-   nn=0;
-  }
-  idx=I32(arg0,0x1C);
-  if(cached<idx)I32(arg0,0x1C)=cached;
-  if(cached>=idx+I32(arg0,0x10))I32(arg0,0x1C)=cached-I32(arg0,0x10)+1;
-  if(I32(arg0,0x1C)<0)I32(arg0,0x1C)=0;
-  count=(I32(lst,4)-I32(lst,0))>>2;
-  if(count>0 && I32(arg0,0x10)>0){
-   for(i=0;i<count && i<I32(arg0,0x10);i++){
-    idx=I32(arg0,0x1C)+i;
-    v[16]=0.0f;v[17]=0.0f;v[18]=0.0f;v[19]=0.0f;
-    v[17]=(f32)((I32(arg0,0x10)-i-1)*(nn+I32(arg0,0x30)));
-    func_002063A0(eng,v,I32(arg0,0x30));
-    if(idx!=cached){v[16]=0.8f;v[17]=0.8f;v[18]=0.5f;v[19]=1.0f;}
-    else {v[16]=1.0f;v[17]=1.0f;v[18]=1.0f;v[19]=1.0f;}
-    func_00206338(eng,v);
-    vt=*(void**)eng;
-    ((void(*)(void*,s32,void*))A(vt,0x14))(A(eng,I32(vt,0x10)),*(s32*)A(I32(lst,0)+idx*4,0),A(vt,0x14));
-   }
-  }
- }
+extern void func_001D4810(void *, void *);
+extern void func_002062A8(void *, s32 *);
+extern void func_001525D8(void *, void *, f32);
+extern void *func_00206588(void *);
+extern void func_002063A0(void *, void *);
+extern void func_00206338(void *, void *);
+
+void func_00297808(Widget *w, void *arg1) {
+    Eng *eng;
+    List *lst;
+    void *ret;
+    void *vt;
+    s16 off;
+    void *(*fn)(void *, s32);
+    s32 tmp;
+    s32 cached;
+    f32 mtx[16];
+    f32 vec[4];
+    Node *node;
+    Table *table;
+    s16 key;
+    Iter it, e;
+    Pair val;
+    s32 idx, i;
+
+    eng = *(Eng **)((char *)arg1 + 0x4C);
+    if (!eng) return;
+    func_002060F8(eng);
+    lst = func_001E37E8(func_001E4280(), (char *)w + 0x18);
+    if (!lst) return;
+    if (lst != w->f34) {
+        w->f34 = lst;
+        w->f1C = 0;
+    }
+    if (!w->f0C) return;
+    ret = func_0017E620();
+    vt = *(void **)ret;
+    off = *(s16 *)((char *)vt + 0x20);
+    fn = *(void *(*)(void *, s32))((char *)vt + 0x24);
+    tmp = 0;
+    func_001D4810(&tmp, fn((char *)ret + off, w->f0C));
+    func_002062A8(eng, &tmp);
+    cached = func_001E3650(func_001E4280(), (s32)((char *)w + 0x14));
+
+    F(vec, 4) = 0.0f;
+    F(vec, 0) = F(vec, 4);
+    F(vec, 8) = 0.0f;
+    F(vec, 0xC) = 0.0f;
+    F(mtx, 4) = F(vec, 4);
+    F(mtx, 8) = F(vec, 4);
+    F(mtx, 0xC) = F(vec, 4);
+    F(mtx, 0) = 1.0f;
+    F(vec, 4) = 1.0f;
+    F(mtx, 0x10) = F(vec, 0);
+    F(mtx, 0x14) = F(vec, 4);
+    F(mtx, 0x18) = 0.0f;
+    F(mtx, 0x1C) = 0.0f;
+    F(vec, 8) = 1.0f;
+    F(mtx, 0x20) = F(vec, 0);
+    F(mtx, 0x24) = F(vec, 4);
+    F(mtx, 0x28) = F(vec, 8);
+    F(mtx, 0x2C) = 0.0f;
+    F(vec, 8) = 0.0f;
+    F(vec, 0) = 0.0f;
+    F(vec, 4) = 0.0f;
+    F(vec, 0xC) = 1.0f;
+    F(mtx, 0x30) = F(vec, 0);
+    F(mtx, 0x34) = F(vec, 4);
+    F(mtx, 0x38) = F(vec, 8);
+    F(mtx, 0x3C) = F(vec, 0xC);
+    func_001525D8(mtx, mtx, w->f20);
+
+    F(mtx, 0x40) = F(eng, 0x50);
+    F(mtx, 0x44) = F(eng, 0x54);
+    F(mtx, 0x48) = F(eng, 0x58);
+    F(eng, 0x20) = F(mtx, 0);
+    F(eng, 0x24) = F(mtx, 4);
+    F(eng, 0x28) = F(mtx, 8);
+    F(eng, 0x2C) = F(mtx, 0xC);
+    F(eng, 0x30) = F(mtx, 0x10);
+    F(eng, 0x34) = F(mtx, 0x14);
+    F(eng, 0x38) = F(mtx, 0x18);
+    F(eng, 0x3C) = F(mtx, 0x1C);
+    F(eng, 0x40) = F(mtx, 0x20);
+    F(eng, 0x44) = F(mtx, 0x24);
+    F(eng, 0x48) = F(mtx, 0x28);
+    F(eng, 0x4C) = F(mtx, 0x2C);
+    F(eng, 0x50) = F(mtx, 0x40);
+    F(eng, 0x54) = F(mtx, 0x44);
+    F(eng, 0x58) = F(mtx, 0x48);
+    F(eng, 0x5C) = F(mtx, 0x4C);
+
+    if (func_00206588(eng)) {
+        table = func_00206588(eng);
+        key = 0x58;
+        node = table->begin[0x58 % (u32)(table->end - table->begin)];
+        while (node && node->key != 0x58)
+            node = node->next;
+        it.cur = node; it.ht = table;
+        e.cur = 0; e.ht = table;
+        if (it.cur != e.cur) {
+            val = *(Pair *)((char *)table->pairs + node->index * 8);
+        } else {
+            val.first = 0;
+            val.second = 0;
+        }
+        val.second = val.second + 1;
+        if (cached < w->f1C) w->f1C = cached;
+        if (cached >= w->f1C + w->f10) w->f1C = cached - w->f10 + 1;
+        if (w->f1C < 0) w->f1C = 0;
+        for (i = 0; i < lst->end - lst->begin && i < w->f10; i++) {
+            idx = w->f1C + i;
+            if ((u32)idx < (u32)(lst->end - lst->begin)) {
+                F(vec, 0) = 0.0f;
+                F(vec, 8) = 0.0f;
+                F(vec, 4) = (f32)((w->f10 - i - 1) * (val.second + w->f30));
+                func_002063A0(eng, vec);
+                if (idx == cached) {
+                    F(vec, 0) = 1.0f; F(vec, 4) = 1.0f; F(vec, 8) = 1.0f;
+                } else {
+                    F(vec, 0) = 0.8f; F(vec, 4) = 0.8f; F(vec, 8) = 0.5f;
+                }
+                F(vec, 0xC) = 1.0f;
+                func_00206338(eng, vec);
+                vt = *(void **)eng;
+                ((void (*)(void *, void *))*(void **)((char *)vt + 0x14))(
+                    (char *)eng + *(s16 *)((char *)vt + 0x10), lst->begin[idx]);
+            }
+        }
+    }
 }

@@ -1,10 +1,64 @@
-#define A(p,o) ((char*)(p)+(o))
-#define I32(p,o) (*(s32*)A(p,o))
-#define U32(p,o) (*(u32*)A(p,o))
-#define I8(p,o) (*(s8*)A(p,o))
-#define F32(p,o) (*(f32*)A(p,o))
-#define I64(p,o) (*(s64*)A(p,o))
-extern void *D_002AD408(unsigned);
+typedef struct { f32 x, y, z, w; } Vec4;
+
+typedef struct {
+    u8 pad00[0x20];
+    Vec4 a, b, c, d;
+    s32 e;
+    u8 pad64[0xC];
+    u64 f;
+} SubObj;
+
+typedef struct {
+    s32 flags;
+    u8 pad04[0x4C];
+    SubObj *sub;
+    u8 pad54[4];
+    s32 s58;
+    u8 pad5C[0x10];
+    s8 s6C;
+    u8 pad6D[7];
+    s32 s74;
+} Obj;
+
+typedef struct {
+    u8 pad00[0x20];
+    Vec4 a, b, c, d;
+    s32 e;
+    u8 pad68[0x10];
+    u64 f;
+    u8 pad80[8];
+    u32 g;
+} O2;
+
+typedef struct { void *p; s32 n; } SrcEntry;
+
+typedef struct {
+    SrcEntry e[4];
+    u8 pad20[8];
+    s32 tag28;
+    u8 pad2C[4];
+    u8 pad30[8];
+    s32 f38;
+    u32 bits3C;
+    u32 bits40;
+    u32 bits44;
+    u8 pad48[8];
+    Vec4 v50, v60, v70, v80;
+    Vec4 v90, vA0, vB0, vC0;
+    s8 d0;
+    s8 d1;
+    u8 padD2[2];
+    s32 d4;
+} Src;
+
+typedef struct {
+    u8 pad00[0x20];
+    s16 off;
+    u8 pad22[2];
+    void (*fn)(void *, void *);
+} Vtbl;
+
+extern void *D_002AD408(s32);
 extern void *func_0021E290(void *);
 extern void func_0021E740(void *, s8);
 extern void func_00262F88(void *, void *);
@@ -13,69 +67,109 @@ extern void *func_00205BF8(void *);
 extern void func_002062A8(void *, void *);
 extern void func_00205CE0(void *, s32);
 extern void func_0021E540(void *, void *);
-extern s32 *func_001FC760(void);
+extern void *func_001FC760(void);
 extern void *func_001FC4C0(void *, void *);
 extern void func_0021E620(void *, s32, void *);
-void *func_00292A48(void *src){
- void *obj, *sub, *o2, *r;
- s32 d4, t, f44, f40, low, n, i, ctx;
- u64 m5, m6, m7;
- void **list, **vt;
- obj=func_0021E290(D_002AD408(0x7C));
- func_0021E740(obj,I8(src,0xD0));
- d4=I32(src,0xD4);
- if(d4>=0)I32(obj,0x74)=d4; else I32(obj,0x74)=0;
- sub=*(void**)A(obj,0x50);
- func_00262F88(sub,A(src,0x2C));
- func_0021E748(obj,A(src,0x20));
- I8(obj,0x6C)=I8(src,0xD1);
- F32(sub,0x20)=F32(src,0x50);F32(sub,0x24)=F32(src,0x54);F32(sub,0x28)=F32(src,0x58);
- F32(sub,0x30)=F32(src,0x60);F32(sub,0x34)=F32(src,0x64);F32(sub,0x38)=F32(src,0x68);
- F32(sub,0x40)=F32(src,0x70);F32(sub,0x44)=F32(src,0x74);F32(sub,0x48)=F32(src,0x78);
- F32(sub,0x50)=F32(src,0x80);F32(sub,0x54)=F32(src,0x84);F32(sub,0x58)=F32(src,0x88);
- t=(U32(src,0x3C)>>5)&1;
- I32(obj,0x58)=t?-1:0;
- I32(obj,0x0)=(I32(obj,0x0)&-2)|((U32(src,0x3C)>>1)&1);
- I32(sub,0x60)=(I32(src,0x44)&1)?1:0;
- m5=((u64)0xBFFFFFFFu<<4)|0xF; m6=((u64)0xBFFFFFFFu<<2)|3; m7=((u64)0xBFFFFFFFu<<3)|7;
- f44=U32(src,0x44);
- I64(sub,0x70)=(I64(sub,0x70)&m5)|((u64)((f44>>2)&1)<<34);
- I64(sub,0x70)=(I64(sub,0x70)&m6)|((u64)((f44>>3)&1)<<32);
- I64(sub,0x70)=(I64(sub,0x70)&m7)|((u64)((f44>>4)&1)<<33);
- if(I32(src,0x28)==1){
-  o2=func_00205BF8(D_002AD408(0x90));
-  func_002062A8(o2,A(src,0x30));
-  func_00205CE0(o2,I32(src,0x38));
-  F32(o2,0x20)=F32(src,0x90);F32(o2,0x24)=F32(src,0x94);F32(o2,0x28)=F32(src,0x98);
-  F32(o2,0x30)=F32(src,0xA0);F32(o2,0x34)=F32(src,0xA4);F32(o2,0x38)=F32(src,0xA8);
-  F32(o2,0x40)=F32(src,0xB0);F32(o2,0x44)=F32(src,0xB4);F32(o2,0x48)=F32(src,0xB8);
-  F32(o2,0x50)=F32(src,0xC0);F32(o2,0x54)=F32(src,0xC4);F32(o2,0x58)=F32(src,0xC8);
-  f40=U32(src,0x40);
-  I64(o2,0x78)=(I64(o2,0x78)&~((u64)4))|((u64)((f40>>2)&1)*4);
-  I64(o2,0x78)=(I64(o2,0x78)&~((u64)1))|((u64)((f40>>3)&1));
-  I64(o2,0x78)=(I64(o2,0x78)&~((u64)2))|((u64)((f40>>4)&1)*2);
-  low=f40&1;
-  if(low!=I32(src,0x28))I32(o2,0x64)=0;
-  else if((f40>>6)&1)I32(o2,0x64)=2;
-  else I32(o2,0x64)=low;
-  I32(o2,0x88)=I32(o2,0x88)+1;
-  func_0021E540(obj,o2);
- }
- list=func_001FC760();
- ctx=list[0];
- for(i=0;i<4;i++){
-  if(I32(src,0)){
-   r=func_001FC4C0((void*)ctx,src);
-   if(r){
-    n=I32(src,4);
-    if(n){
-     vt=*(void***)A(r,8);
-     ((void(*)(void*,void*,s32))A(vt,0x24))((void*)A(r,((s16*)vt)[0x10]),obj,n);
+
+void *func_00292A48(void *unused, Src *src)
+{
+    Obj *obj;
+    O2 *o2;
+    SubObj *sub;
+    SrcEntry *e;
+    void *r;
+    void *ctx;
+    Vtbl *vt;
+    s32 i, tag;
+    f32 *s0, *s1, *s2, *s3;
+    f32 *d0, *d1, *d2, *d3;
+
+    obj = func_0021E290(D_002AD408(0x7C));
+    func_0021E740(obj, src->d0);
+
+    if (src->d4 < 0)
+        obj->s74 = 0;
+    else
+        obj->s74 = src->d4;
+
+    func_00262F88(obj->sub, &src->pad2C);
+    func_0021E748(obj, &src->pad20);
+    obj->s6C = src->d1;
+
+    sub = obj->sub;
+    s0 = &src->v50.x;
+    s1 = &src->v60.x;
+    s2 = &src->v70.x;
+    d0 = &sub->a.x;
+    d1 = &sub->b.x;
+    d2 = &sub->c.x;
+    s3 = &src->v80.x;
+    d3 = &sub->d.x;
+
+    d0[0] = s0[0]; d0[1] = s0[1]; d0[2] = s0[2]; d0[3] = s0[3];
+    d1[0] = s1[0]; d1[1] = s1[1]; d1[2] = s1[2]; d1[3] = s1[3];
+    d2[0] = s2[0]; d2[1] = s2[1]; d2[2] = s2[2]; d2[3] = s2[3];
+    d3[0] = s3[0]; d3[1] = s3[1]; d3[2] = s3[2]; d3[3] = s3[3];
+
+    tag = src->tag28;
+    obj->s58 = ((src->bits3C >> 5) & 1) ? -1 : 0;
+    obj->flags = (obj->flags & ~1) | ((src->bits3C >> 1) & 1);
+
+    if (src->bits44 & 1)
+        obj->sub->e = 1;
+    else
+        obj->sub->e = 0;
+
+    obj->sub->f = (obj->sub->f & 0xBFFFFFFFFULL) | ((u64)((src->bits44 >> 2) & 1) << 34);
+    obj->sub->f = (obj->sub->f & 0x2FFFFFFFFULL) | ((u64)((src->bits44 >> 3) & 1) << 32);
+    obj->sub->f = (obj->sub->f & 0x5FFFFFFFFULL) | ((u64)((src->bits44 >> 4) & 1) << 33);
+
+    if (tag == 1) {
+        o2 = func_00205BF8(D_002AD408(0x90));
+        func_002062A8(o2, &src->pad30);
+        func_00205CE0(o2, src->f38);
+
+        s0 = &src->v90.x;
+        s1 = &src->vA0.x;
+        s2 = &src->vB0.x;
+        d0 = &o2->a.x;
+        d1 = &o2->b.x;
+        d2 = &o2->c.x;
+        s3 = &src->vC0.x;
+        d3 = &o2->d.x;
+
+        d0[0] = s0[0]; d0[1] = s0[1]; d0[2] = s0[2]; d0[3] = s0[3];
+        d1[0] = s1[0]; d1[1] = s1[1]; d1[2] = s1[2]; d1[3] = s1[3];
+        d2[0] = s2[0]; d2[1] = s2[1]; d2[2] = s2[2]; d2[3] = s2[3];
+        d3[0] = s3[0]; d3[1] = s3[1]; d3[2] = s3[2]; d3[3] = s3[3];
+
+        o2->f = (o2->f & ~4ULL) | ((u64)((src->bits40 >> 2) & 1) << 2);
+        o2->f = (o2->f & ~1ULL) | ((u64)((src->bits40 >> 3) & 1));
+        o2->f = (o2->f & ~2ULL) | ((u64)((src->bits40 >> 4) & 1) << 1);
+
+        if ((src->bits40 & 1) != (u32)tag)
+            o2->e = 0;
+        else if ((o2->g >> 6) & 1)
+            o2->e = 2;
+        else
+            o2->e = 1;
+        o2->g++;
+
+        func_0021E540(obj, o2);
     }
-    func_0021E620(obj,i,r);
-   }
-  }
-  src=A(src,8);
- }
- return obj;
+
+    ctx = *(void **)func_001FC760();
+    for (i = 0, e = src->e; i < 4; i++, e++) {
+        if (e->p) {
+            r = func_001FC4C0(ctx, e);
+            if (r) {
+                if (e->n) {
+                    vt = (Vtbl *)*(void **)((char *)r + 8);
+                    vt->fn((char *)r + vt->off, obj);
+                }
+                func_0021E620(obj, i, r);
+            }
+        }
+    }
+    return obj;
 }

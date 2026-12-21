@@ -4,7 +4,8 @@
 extern char D_0040E618[], D_0042DE20[], D_0042DE60[], D_0042DEC0[], D_0042DF70[];
 extern char D_0042E020[], D_0042E060[], D_0042E070[], D_0042E0C0[], D_0042E170[];
 extern char D_0042E430[], D_0042E440[];
-extern void func_002B2028(void *), func_003411D0(void*,s32,s32,void*,s32,void*,s32,s32);
+extern void func_002B2028(void *);
+extern void func_003411D0(void);
 static inline s64 fix64(s64 v,s64 low){
  u64 x=((u64)v&~((u64)0x7FFF))|(u64)low;
  x&=0xFFFFFFFFFFFF7FFFULL;x&=0xFFFFFFFFBFFFFFFFULL;x&=0xF3FFFFFFFFFFFFULL;
@@ -42,7 +43,7 @@ void func_003426E0(s32 arg0,s32 arg1){
    I32(&D_0042E440,0)=-1;I32(&D_0042E440,0x18)=-1;I32(&D_0042E430,4)=0;
    I32(&D_0042E440,4)=-1;I32(&D_0042E440,8)=-1;I32(&D_0042E440,0xC)=-1;
    I32(&D_0042E440,0x10)=-1;I32(&D_0042E440,0x14)=-1;
-   func_003411D0(&D_0042E440,0x3D,0x49,&D_0042E070,-1,&D_0042E440,0x3B,0xE);
+   func_003411D0();
    return;
   }
   p=I32(&D_0042E430,0);

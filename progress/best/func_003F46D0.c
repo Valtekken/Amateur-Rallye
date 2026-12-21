@@ -1,55 +1,57 @@
 typedef union { f32 f; s32 i; } FI;
-extern f32 func_003F3038(void);
+
+extern f32 func_003F3038(f32);
 extern f32 func_003F5F40(f32);
 
-static inline f32 pnum(f32 z) {
-    return z * (z * (z * (z * (z * (z * 0.00003479331f + 0.000791535f) - 0.040055536f) + 0.20121253f) - 0.32556581f) + 0.16666667f);
-}
-static inline f32 pden(f32 z) {
-    return ((z * ((z * ((z * ((z * 0.077038154f) - 0.688284f)) + 2.0209458f)) - 2.403395f)) + 1.0f);
-}
+f32 func_003F46D0(f32 x)
+{
+    FI hx, iw;
+    s32 ix;
+    f32 t, w, p, q, c, r, s;
 
-f32 func_003F46D0(f32 x) {
-    FI xx;
-    s32 ax;
-    f32 v, z, v20, v21, v22, f7, t, e;
-    FI ff;
-
-    xx.f = x;
-    ax = xx.i & 0x7FFFFFFF;
-    if (ax == 0x3F800000) {
-        v = x * 1.5707963f + x * 7.5497894e-8f;
-        return v;
+    hx.f = x;
+    ix = hx.i & 0x7fffffff;
+    if (ix == 0x3f800000) {
+        return x * 1.5707962513e+00f + x * 7.5497894159e-08f;
+    } else if (ix > 0x3f800000) {
+        return (x - x) / (x - x);
+    } else if (ix < 0x3f000000) {
+        t = x * x;
+        if (ix < 0x32000000 && 1.0e30f + x > 1.0f)
+            return x;
+        p = t * (1.6666667163e-01f
+                 + t * (-3.2556581497e-01f
+                        + t * (2.0121252537e-01f
+                               + t * (-4.0055535734e-02f
+                                      + t * (7.9153501429e-04f + t * 3.4793309169e-05f)))));
+        q = 1.0f + t * (-2.4033949375e+00f
+                       + t * (2.0209457874e+00f
+                              + t * (-6.8828397989e-01f + t * 7.7038154006e-02f)));
+        w = p / q;
+        return x + x * w;
     }
-    if (ax > 0x3F800000) {
-        t = x - x;
-        return t / t;
-    }
-    if (ax <= 0x3EFFFFFF) {
-        if (ax > 0x31FFFFFF) {
-            z = x * x;
-            v = x + x * (pnum(z) / pden(z));
-        } else if ((x + 1e30f) > 1.0f) {
-            v = x;
-        } else {
-            z = x * x;
-            v = x + x * (pnum(z) / pden(z));
-        }
+    w = 1.0f - func_003F3038(x);
+    t = w * 0.5f;
+    p = t * (1.6666667163e-01f
+             + t * (-3.2556581497e-01f
+                    + t * (2.0121252537e-01f
+                           + t * (-4.0055535734e-02f
+                                  + t * (7.9153501429e-04f + t * 3.4793309169e-05f)))));
+    q = 1.0f + t * (-2.4033949375e+00f
+                   + t * (2.0209457874e+00f
+                          + t * (-6.8828397989e-01f + t * 7.7038154006e-02f)));
+    s = func_003F5F40(t);
+    if (ix >= 0x3F79999A) {
+        w = p / q;
+        t = 1.5707962513e+00f - (2.0f * (s + s * w) - 7.5497894159e-08f);
     } else {
-        t = (1.0f - func_003F3038()) * 0.5f;
-        v22 = pden(t);
-        v21 = t * pnum(t);
-        f7 = func_003F5F40(t);
-        if (ax > 0x3F799999) {
-            v20 = 1.5707963f - (2.0f * (f7 + f7 * (v21 / v22)) - 7.5497894e-8f);
-        } else {
-            ff.f = f7;
-            t = (f32)(ff.i & 0xFFFFF000);
-            e = t;
-            v20 = 0.7853982f - ((2.0f * f7 * (v21 / v22)) - (7.5497894e-8f - (2.0f * ((ff.f - e * e) / (f7 + e)))) - (0.7853982f - 2.0f * e));
-        }
-        v = v20;
-        if (xx.i <= 0) v = -v20;
+        iw.f = s;
+        iw.i &= 0xfffff000;
+        c = (t - iw.f * iw.f) / (s + iw.f);
+        r = p / q;
+        p = 2.0f * s * r - (7.5497894159e-08f - 2.0f * c);
+        q = 7.85398185253143310546875e-01f - 2.0f * iw.f;
+        t = 7.85398185253143310546875e-01f - (p - q);
     }
-    return v;
+    return hx.i > 0 ? t : -t;
 }

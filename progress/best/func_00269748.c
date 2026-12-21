@@ -27,20 +27,22 @@ void func_00269748(struct A0 *arg0, s32 arg1)
 {
     s32 sum = 0;
     s32 n = 0;
-    s32 i;
     arg0->f8 = 0;
     if (arg1 > 0) {
-        for (i = 0; i < arg1; i++) {
-            sum += arg0->list[i]->f10;
-        }
+        s32 countdown = arg1;
+        struct Obj **list = arg0->list;
+        do {
+            struct Obj *obj = *list++;
+            sum += obj->f10;
+        } while (--countdown != 0);
         n = arg1;
     }
-    {
-        struct Obj *obj = arg0->list[n];
-        struct VTbl *vt = obj->vt;
-        vt->fn1((char *)obj + vt->off1, (char *)arg0->f20 + sum * 4);
-        obj = arg0->list[n];
-        vt = obj->vt;
-        vt->fn2((char *)obj + vt->off2, (char *)arg0->f20 + sum * 4);
-    }
+    
+    struct Obj *obj = arg0->list[n];
+    struct VTbl *vt = obj->vt;
+    vt->fn1((char *)obj + vt->off1, (char *)arg0->f20 + sum * 4);
+    
+    obj = arg0->list[n];
+    vt = obj->vt;
+    vt->fn2((char *)obj + vt->off2, (char *)arg0->f20 + sum * 4);
 }

@@ -3,7 +3,7 @@ extern int func_001E28F8(void *p, char *name, int *out);
 extern int func_001D4010(int *p);
 extern void func_001D4810(void *dst, int val);
 extern int func_001E2A48(void *p, char *name, float *out);
-extern float func_003F3E80(float x);
+extern float sqrtf(float x);
 
 extern char D_004783B8[];
 extern char D_004783C8[];
@@ -61,7 +61,7 @@ char spA0[0x10];
             if (len2 <= 1.1920929e-7f) {
                 s0f[0]=frame.sp58; s0f[2]=frame.sp58; s0f[1]=frame.sp58;
             } else {
-                float root=__builtin_sqrtf(len2); float inv=1.0f/root;
+                float root=sqrtf(len2); float inv=1.0f/root;
                 s0f[0]*=inv; s0f[1]*=inv; s0f[2]*=inv;
             }
         }
@@ -74,7 +74,7 @@ char spA0[0x10];
             if (len2 <= 1.1920929e-7f) {
                 frame.sp50=0.0f; frame.sp54=0.0f; frame.sp58=0.0f;
             } else {
-                float root=__builtin_sqrtf(len2); float inv=1.0f/root;
+                float root=sqrtf(len2); float inv=1.0f/root;
                 frame.sp50*=inv; frame.sp54*=inv; frame.sp58*=inv;
             }
         }

@@ -1,0 +1,36 @@
+inline void distance_fn(const u64 *first, const u64 *last, s32 &len)
+{
+  len = last - first;
+}
+
+inline void advance_fn(const u64 *&it, s32 n)
+{
+  it += n;
+}
+
+const u64 *func_00383F28(const u64 *first, const u64 *last, const u64 *val)
+{
+  s32 len = 0;
+  distance_fn(first, last, len);
+  s32 half;
+  const u64 *middle;
+
+  while (len > 0)
+  {
+    half = len >> 1;
+    middle = first;
+    advance_fn(middle, half);
+    if (*middle < *val)
+    {
+      first = middle;
+      ++first;
+      len = len - half - 1;
+    }
+    else
+    {
+      len = half;
+    }
+  }
+
+  return first;
+}

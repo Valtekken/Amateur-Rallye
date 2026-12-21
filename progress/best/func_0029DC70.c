@@ -1,46 +1,42 @@
-#include "context.h"
-
 extern void *D_0044DCD8;
 extern void *D_0047CAF8;
 extern void *D_00494BE8;
 
 void *func_0029DC70(void *arg0) {
-    f32 one = 1.0f;
-    volatile char _pad[0x10];
-    void *v;
-    void *vt;
+    volatile f32 v[3];
+    void *data;
     s32 m1;
     f32 *p18;
-    (void)_pad;
-
-    *(s32 *)((u8 *)arg0 + 4) = 0;
-    *(void **)((u8 *)arg0 + 8) = &D_0044DCD8;
-    v = D_00494BE8;
-    vt = &D_0047CAF8;
-    *(void **)((u8 *)arg0 + 8) = vt;
+    s32 one;
+    *(s32 *)((char *)arg0 + 4) = 0;
+    *(void **)((char *)arg0 + 8) = &D_0044DCD8;
+    data = D_00494BE8;
+    *(void **)((char *)arg0 + 8) = &D_0047CAF8;
     m1 = -1;
-    *(void **)((u8 *)arg0 + 4) = v;
-    p18 = (f32 *)((u8 *)arg0 + 0x18);
-
-    *(s32 *)((u8 *)arg0 + 0x40) = 0;
-    *(s32 *)((u8 *)arg0 + 0x44) = 0;
-    *(s32 *)((u8 *)arg0 + 0x50) = 0;
-    *(s32 *)((u8 *)arg0 + 0x58) = 0;
-    *(s32 *)((u8 *)arg0 + 0x64) = 0;
-    *(s32 *)((u8 *)arg0 + 0x68) = 0;
-
-    p18[0] = one;
+    *(void **)((char *)arg0 + 4) = data;
+    p18 = (f32 *)((char *)arg0 + 0x18);
+    v[2] = 1.0f;
+    one = 1;
+    *(s32 *)((char *)arg0 + 0x40) = 0;
+    *(s32 *)((char *)arg0 + 0x44) = 0;
+    *(s32 *)((char *)arg0 + 0x50) = 0;
+    *(s32 *)((char *)arg0 + 0x58) = 0;
+    *(s32 *)((char *)arg0 + 0x64) = 0;
+    *(s32 *)((char *)arg0 + 0x68) = 0;
+    v[0] = 1.0f;
+    v[1] = 1.0f;
+    p18[0] = 1.0f;
     *(s32 *)arg0 = m1;
-    p18[1] = one;
-    p18[2] = one;
-    *(s32 *)((u8 *)arg0 + 0x2C) = 1;
-    *(f32 *)((u8 *)arg0 + 0x24) = one;
-    *(s32 *)((u8 *)arg0 + 0x28) = 0;
-    *(s32 *)((u8 *)arg0 + 0x30) = 0;
-    *(s32 *)((u8 *)arg0 + 0x34) = 0;
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
-    *(f32 *)((u8 *)arg0 + 0x3C) = one;
-    *(s32 *)((u8 *)arg0 + 0x48) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4C) = 0;
+    p18[1] = 1.0f;
+    p18[2] = v[2];
+    *(s32 *)((char *)arg0 + 0x2C) = one;
+    *(f32 *)((char *)arg0 + 0x24) = 1.0f;
+    *(s32 *)((char *)arg0 + 0x28) = 0;
+    *(s32 *)((char *)arg0 + 0x30) = 0;
+    *(s32 *)((char *)arg0 + 0x34) = 0;
+    *(s32 *)((char *)arg0 + 0x38) = 0;
+    *(f32 *)((char *)arg0 + 0x3C) = 1.0f;
+    *(s32 *)((char *)arg0 + 0x48) = 0;
+    *(s32 *)((char *)arg0 + 0x4C) = 0;
     return arg0;
 }

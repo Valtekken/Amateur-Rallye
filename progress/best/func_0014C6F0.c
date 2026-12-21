@@ -1,113 +1,86 @@
+typedef struct { f32 x,y,z; } V3;
+
+typedef struct {
+    char p0[0x10];
+    char buf10[0x18];
+    char buf28[4];
+    s32 f2C;
+    V3 dir;        /* 0x30 */
+    s32 f3C;
+    s32 f40;
+    f32 f44;
+    f32 f48;
+    f32 f4C;
+    s32 f38;
+} A;
+
+typedef struct { char pad[0x14]; } Small;
+typedef struct { char pad[0x40]; V3 pos; } Elem;
+typedef struct { Small *start, *end; } Vec;
+typedef struct { char pad[0x18]; V3 v; char p24[0xBC]; V3 alt; } Obj;
+
 extern s32 func_001E4280(void);
 extern f32 func_001E3610(s32, void *);
 extern s32 func_001FDE60(void);
 extern void *func_001FDBA8(s32, void *);
 extern void *func_001E3820(s32, void *, void *);
-extern f32 sqrtf(f32);
-
+extern f32 func_003F3E80(f32);
 extern char D_0040E818[];
 extern char D_0040E698[];
 
-void func_0014C6F0(void *arg0) {
-    f32 sp20, sp24, sp28;
-    f32 sp30, sp34, sp38;
-    f32 f20;
-    void *r;
+void func_0014C6F0(A *a) {
+    f32 f20, l2, l;
+    Vec *r;
     void *p;
-    s32 idx;
-    u8 *base;
-    u8 *cur;
-    u8 *nxt;
-    f32 f0, f1, f2, f3, f4, f12;
+    Obj *o;
+    V3 d, n;
+    int idx;
+    Elem *el;
 
-    f20 = func_001E3610(func_001E4280(), (u8 *)arg0 + 0x10);
+    f20 = func_001E3610(func_001E4280(), a->buf10);
     r = func_001FDBA8(func_001FDE60(), D_0040E818);
-    if (r == 0) return;
+    if (!r) return;
+
+    idx = (int)(f20 * (f32)(r->end - r->start));
+    if ((u32)idx >= (u32)(r->end - r->start)) {
+        a->f3C = 0;
+        return;
+    }
+
+    el = (Elem *)r->start;
+    d.x = el[idx + 1].pos.x - el[idx].pos.x;
+    d.y = el[idx + 1].pos.y - el[idx].pos.y;
+    d.z = el[idx + 1].pos.z - el[idx].pos.z;
+    d.y = 0.0f;
+    l2 = d.x*d.x + d.y*d.y + d.z*d.z;
+    if (l2 <= 1.1920929e-7f) { d.x = 0.0f; d.y = 0.0f; d.z = 0.0f; }
+    else { l = 1.0f / func_003F3E80(l2); d.x *= l; d.y *= l; d.z *= l; }
+
+    p = func_001E3820(func_001E4280(), a->buf28, D_0040E698);
+    if (!p) return;
+    o = *(Obj **)((char *)p + 8);
+    n = o->v;
+    n.y = 0.0f;
+    l2 = n.x*n.x + n.y*n.y + n.z*n.z;
+    if (l2 <= 1.1920929e-7f) { n.x = 0.0f; n.y = 0.0f; n.z = 0.0f; }
+    else { l = 1.0f / func_003F3E80(l2); n.x *= l; n.y *= l; n.z *= l; }
 
     {
-        s32 start = *(s32 *)r;
-        s32 end = *(s32 *)((u8 *)r + 4);
-        s32 count = (s32)((end - start) * (s32)0xCCCCCCCD) >> 4;
-        f32 fcount;
-        if (count < 0) fcount = (f32)((count & 1) | ((u32)count >> 1)) * 2.0f;
-        else fcount = (f32)count;
-        f0 = f20 * fcount;
-        idx = (s32)f0;
-        if ((u32)idx >= (u32)count) {
-            *(s32 *)((u8 *)arg0 + 0x3C) = 0;
-            return;
-        }
-        base = *(u8 **)r;
-        cur = base + idx * 0x50;
-        nxt = base + idx * 0x50 + 0x50;
-        sp20 = *(f32 *)(cur + 0x40);
-        sp24 = *(f32 *)(cur + 0x44);
-        sp28 = *(f32 *)(cur + 0x48);
-        sp30 = *(f32 *)(nxt + 0x40);
-        sp34 = *(f32 *)(nxt + 0x44);
-        sp38 = *(f32 *)(nxt + 0x48);
-        f0 = sp30 - sp20;
-        f1 = sp38 - sp28;
-        sp24 = 0.0f;
-        sp20 = f0;
-        sp28 = f1;
-        f12 = f0 * f0 + sp24 + f1 * f1;
-        if (!(f12 <= 1.1920929e-7f)) {
-            if (f0 == f0) f0 = sqrtf(f12);
-            f1 = 1.0f / f0;
-            sp20 *= f1; sp28 *= f1; sp24 *= f1;
-        } else {
-            sp28 = sp24; sp20 = sp24;
-        }
-
-        p = func_001E3820(func_001E4280(), (u8 *)arg0 + 0x28, D_0040E698);
-        if (p == 0) return;
-        {
-            u8 *obj = *(u8 **)((u8 *)p + 8);
-            f32 vx = *(f32 *)(obj + 0x18);
-            f32 vy = *(f32 *)(obj + 0x1C);
-            f32 vz = *(f32 *)(obj + 0x20);
-            f32 len2 = vx*vx + vy*vy + vz*vz;
-            sp30 = vx; sp34 = vy; sp38 = vz;
-            if (len2 < 0.01f) {
-                *(f32 *)((u8 *)arg0 + 0x44) = 0.0f;
-                *(s32 *)((u8 *)arg0 + 0x3C) = 0;
-                return;
-            }
-            if (len2 < 6.0f) {
-                sp30 = *(f32 *)(obj + 0xE0);
-                sp34 = *(f32 *)(obj + 0xE4);
-                sp38 = *(f32 *)(obj + 0xE8);
-            }
-            sp34 = 0.0f;
-            f12 = sp30*sp30 + sp34 + sp38*sp38;
-            if (!(f12 <= 1.1920929e-7f)) {
-                f0 = sp30*sp30 + sp34;
-                if (f0 == f0) f0 = sqrtf(f12);
-                f1 = 1.0f / f0;
-                sp30 *= f1; sp38 *= f1; sp34 *= f1;
-            } else {
-                sp38 = sp34; sp30 = sp34;
-            }
-
-            f1 = sp20*sp30 + sp24*sp34 + sp28*sp38;
-            if (f1 > 0.0f) *(f32 *)((u8 *)arg0 + 0x44) = 0.0f;
-            else *(f32 *)((u8 *)arg0 + 0x44) += f1;
-
-            if (*(f32 *)((u8 *)arg0 + 0x44) < -40.0f) {
-                *(f32 *)((u8 *)arg0 + 0x44) = -40.0f;
-                *(s32 *)((u8 *)arg0 + 0x40) = 1;
-                *(s32 *)((u8 *)arg0 + 0x3C) = 1;
-            } else {
-                *(s32 *)((u8 *)arg0 + 0x3C) = 0;
-                if (*(s32 *)((u8 *)arg0 + 0x38) == 0) *(s32 *)((u8 *)arg0 + 0x40) = 0;
-            }
-            if (*(s32 *)((u8 *)arg0 + 0x3C) == 0) {
-                *(f32 *)((u8 *)arg0 + 0x4C) = f20;
-            } else {
-                if (*(f32 *)((u8 *)arg0 + 0x4C) - f20 < *(f32 *)((u8 *)arg0 + 0x48))
-                    *(s32 *)((u8 *)arg0 + 0x3C) = 0;
-            }
-        }
+        f32 dot = d.x*n.x + d.y*n.y + d.z*n.z;
+        if (dot > 0.0f) a->f44 = 0.0f;
+        else a->f44 += dot;
+    }
+    if (a->f44 < -40.0f) {
+        a->f44 = -40.0f;
+        a->f40 = 1;
+        a->f3C = 1;
+    } else {
+        a->f3C = 0;
+        if (a->f38 == 0) a->f40 = 0;
+    }
+    if (a->f3C == 0) {
+        a->f4C = f20;
+    } else if (a->f4C - f20 < a->f48) {
+        a->f3C = 0;
     }
 }

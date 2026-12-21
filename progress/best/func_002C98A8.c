@@ -1,97 +1,51 @@
-extern void **func_001D6DF8(int, int);
-extern int func_001D6E40(void);
+typedef struct { u8 pad0[8]; s16 off8; s16 p0; s32 (*fnC)(void *, s32); s16 off10; s16 p1; s32 (*fn14)(void *, s32); } VT;
+typedef struct { VT *vt; } Obj;
+typedef struct { u8 pad[4]; s32 *f4; s32 f8; s32 fC; } Arg;
 
-void func_002C98A8(void *arg0)
-{
-    void **obj30;
-    void **obj23;
-    void *vt;
-    int (*fn)(void *, int);
-    int r2, r3, r1, r0, r4, r6, r5, r7, rb;
-    int sp0, sp4, sp8, spC, sp10;
-    int combined;
-    char *a0 = (char *)arg0;
+extern Obj *func_001D6DF8(s32, s32);
+extern s32 func_001D6E40(void);
 
-    obj30 = func_001D6DF8(func_001D6E40(), 0);
-    obj23 = func_001D6DF8(func_001D6E40(), 1);
-    *(int *)(*(int *)(a0 + 4) + 0x1C) = 0;
+void func_002C98A8(Arg *arg0) {
+    Obj *A = func_001D6DF8(func_001D6E40(), 0);
+    Obj *B = func_001D6DF8(func_001D6E40(), 1);
+    VT *vt;
+    s32 r2, r3, r1, r0, r4, r6, r5, r7, rB;
+    s32 t, ta, tb;
 
-    vt = *obj30;
-    r2 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj30 + *(short *)((char *)vt + 0x10), 2);
-    vt = *obj30;
-    r3 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj30 + *(short *)((char *)vt + 0x10), 3);
-    vt = *obj30;
-    r1 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj30 + *(short *)((char *)vt + 0x10), 1);
-    sp0 = r1;
-    vt = *obj30;
-    r0 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj30 + *(short *)((char *)vt + 0x10), 0);
-    sp4 = r0;
-    vt = *obj30;
-    r4 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj30 + *(short *)((char *)vt + 0x10), 4);
-    vt = *obj30;
-    r6 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj30 + *(short *)((char *)vt + 0x10), 6);
-    vt = *obj30;
-    r5 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj30 + *(short *)((char *)vt + 0x10), 5);
-    vt = *obj30;
-    r7 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj30 + *(short *)((char *)vt + 0x10), 7);
-    vt = *obj30;
-    rb = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj30 + *(short *)((char *)vt + 0x10), 0xB);
+    arg0->f4[7] = 0;
 
-    {
-        int t = (r2 != 0) | (r3 != 0) | sp0 | sp4 | r4 | r6 | r5 | r7 | rb;
-        sp8 = t != 0;
-    }
+    vt = A->vt; r2 = vt->fn14((char *)A + vt->off10, 2);
+    vt = A->vt; r3 = vt->fn14((char *)A + vt->off10, 3);
+    vt = A->vt; r1 = vt->fn14((char *)A + vt->off10, 1);
+    vt = A->vt; r0 = vt->fn14((char *)A + vt->off10, 0);
+    vt = A->vt; r4 = vt->fn14((char *)A + vt->off10, 4);
+    vt = A->vt; r6 = vt->fn14((char *)A + vt->off10, 6);
+    vt = A->vt; r5 = vt->fn14((char *)A + vt->off10, 5);
+    vt = A->vt; r7 = vt->fn14((char *)A + vt->off10, 7);
+    vt = A->vt; rB = vt->fn14((char *)A + vt->off10, 0xB);
+    t = (r3 != 0) | (r2 != 0) | r1 | r0 | r4 | r6 | r5 | r7 | rB;
+    ta = t != 0;
 
-    vt = *obj23;
-    r2 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj23 + *(short *)((char *)vt + 0x10), 2);
-    vt = *obj23;
-    r3 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj23 + *(short *)((char *)vt + 0x10), 3);
-    vt = *obj23;
-    r1 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj23 + *(short *)((char *)vt + 0x10), 1);
-    spC = r1;
-    vt = *obj23;
-    r0 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj23 + *(short *)((char *)vt + 0x10), 0);
-    sp10 = r0;
-    vt = *obj23;
-    r4 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj23 + *(short *)((char *)vt + 0x10), 4);
-    vt = *obj23;
-    r6 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj23 + *(short *)((char *)vt + 0x10), 6);
-    vt = *obj23;
-    r5 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj23 + *(short *)((char *)vt + 0x10), 5);
-    vt = *obj23;
-    r7 = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj23 + *(short *)((char *)vt + 0x10), 7);
-    vt = *obj23;
-    rb = ((int (*)(void *, int))*(int *)((char *)vt + 0x14))((char *)obj23 + *(short *)((char *)vt + 0x10), 0xB);
+    vt = B->vt; r2 = vt->fn14((char *)B + vt->off10, 2);
+    vt = B->vt; r3 = vt->fn14((char *)B + vt->off10, 3);
+    vt = B->vt; r1 = vt->fn14((char *)B + vt->off10, 1);
+    vt = B->vt; r0 = vt->fn14((char *)B + vt->off10, 0);
+    vt = B->vt; r4 = vt->fn14((char *)B + vt->off10, 4);
+    vt = B->vt; r6 = vt->fn14((char *)B + vt->off10, 6);
+    vt = B->vt; r5 = vt->fn14((char *)B + vt->off10, 5);
+    vt = B->vt; r7 = vt->fn14((char *)B + vt->off10, 7);
+    vt = B->vt; rB = vt->fn14((char *)B + vt->off10, 0xB);
+    t = (r3 != 0) | (r2 != 0) | r1 | r0 | r4 | r6 | r5 | r7 | rB;
+    tb = t != 0;
+    arg0->f4[10] = (ta | tb) != 0;
 
-    {
-        int t = (r2 != 0) | (r3 != 0) | spC | sp10 | r4 | r6 | r5 | r7 | rb;
-        combined = t != 0;
-    }
-    *(int *)(*(int *)(a0 + 4) + 0x28) = ((sp8 | combined) != 0);
+    if (arg0->f8 != -1 && A->vt->fnC((char *)A + A->vt->off8, arg0->f8)) arg0->f4[11] = 1;
+    else arg0->f4[11] = 0;
 
-    if (*(int *)(a0 + 8) != -1) {
-        vt = *obj30;
-        if (((int (*)(void *, int))*(int *)((char *)vt + 0xC))((char *)obj30 + *(short *)((char *)vt + 8), *(int *)(a0 + 8)) != 0) {
-            *(int *)(*(int *)(a0 + 4) + 0x2C) = 1;
-        } else {
-            *(int *)(*(int *)(a0 + 4) + 0x2C) = 0;
-        }
-    } else {
-        *(int *)(*(int *)(a0 + 4) + 0x2C) = 0;
-    }
+    arg0->f4[15] = 0;
 
-    *(int *)(*(int *)(a0 + 4) + 0x3C) = 0;
+    if (arg0->fC != -1 && B->vt->fnC((char *)B + B->vt->off8, arg0->fC)) arg0->f4[12] = 1;
+    else arg0->f4[12] = 0;
 
-    if (*(int *)(a0 + 0xC) != -1) {
-        vt = *obj23;
-        if (((int (*)(void *, int))*(int *)((char *)vt + 0xC))((char *)obj23 + *(short *)((char *)vt + 8), *(int *)(a0 + 0xC)) != 0) {
-            *(int *)(*(int *)(a0 + 4) + 0x30) = 1;
-        } else {
-            *(int *)(*(int *)(a0 + 4) + 0x30) = 0;
-        }
-    } else {
-        *(int *)(*(int *)(a0 + 4) + 0x30) = 0;
-    }
-
-    *(int *)(*(int *)(a0 + 4) + 0x40) = 0;
+    arg0->f4[16] = 0;
 }

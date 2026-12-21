@@ -10,7 +10,6 @@ int func_00203A60(Mat3 *m)
     float len;
     float inv;
     float dot;
-    float x, y, z;
 
     /* column 0: indices 0,3,6 */
     len = __builtin_sqrtf(m->m[0] * m->m[0] + m->m[3] * m->m[3] + m->m[6] * m->m[6]);
@@ -57,8 +56,8 @@ int func_00203A60(Mat3 *m)
 
     inv = 1.0f / len;
     m->m[2] *= inv;
-    m->m[8] *= inv;
     m->m[5] *= inv;
+    m->m[8] *= inv;
 
     return 1;
 }

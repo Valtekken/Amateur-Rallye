@@ -25,6 +25,5 @@ void func_00281F38(Obj *o) {
  target.x=place.x+look.x;target.y=place.y+look.y;target.z=place.z+look.z;
  up.x=0;up.y=1;up.z=0;func_001CB748(&place,&target,&up,&c->axis0);
  c->axis0.x=-c->axis0.x;c->axis0.y=-c->axis0.y;c->axis0.z=-c->axis0.z;
- c->axis2.x=-c->axis2.x;c->axis2.y=-c->axis2.y;c->axis2.z=-c->axis2.z;
  }else {o->active=0;func_001D56B0((char *)o+0x14);o->enabled=0;}
 }

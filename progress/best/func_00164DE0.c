@@ -1,57 +1,67 @@
 extern void *D_00474090;
 extern void *D_0044DCD8;
-extern void *D_0040E618;
+extern u32 D_0040E618[];
 extern void func_00167000(void *, s32);
-extern void func_003F93CC(void *, void *, s32);
+extern void func_003F93CC(void *, void *, void *);
 extern void func_00164310(void *, s32);
 extern void func_002B2028(void *);
 extern void func_00165748(void *, s32);
 extern void D_002AD390(void *);
 
-void func_00164DE0(void *arg0, s32 arg1) {
-    void *p88 = (char *)arg0 + 0x88;
-    s32 i;
-    s32 count;
+typedef struct { void **b, **e, **c; } Vec;
 
-    *(void **)((char *)arg0 + 8) = &D_00474090;
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    void *vtable;
+    s32 unkC;
+    s32 m10[30];
+    Vec v;
+    s32 m94;
+} S;
 
-    count = (*(s32 *)((char *)p88 + 4) - *(s32 *)p88) >> 2;
-    if (count != 0) {
-        i = 0;
-        do {
-            void *elem = *(void **)(*(s32 *)p88 + i * 4);
-            if (elem != 0) {
-                func_00167000(elem, 3);
-            }
-            i++;
-        } while ((u32)i < (u32)((*(s32 *)((char *)p88 + 4) - *(s32 *)p88) >> 2));
+void func_00164DE0(S *s, s32 flags) {
+    u32 i = 0;
+    Vec *v = &s->v;
+    void *x;
+
+    s->vtable = &D_00474090;
+
+    while (i < (u32)(((char *)v->e - (char *)s->v.b) >> 2)) {
+        void **q = s->v.b;
+        x = q[i];
+        if (x != 0) {
+            func_00167000(x, 3);
+        }
+        i++;
     }
 
     {
-        void *begin = *(void **)p88;
-        void *end = *(void **)((char *)p88 + 4);
-        func_003F93CC(begin, end, 0);
-        *(s32 *)((char *)p88 + 4) = *(s32 *)((char *)p88 + 4) - ((s32)end - (s32)begin);
+        void **b = s->v.b;
+        void **e = v->e;
+        func_003F93CC(b, e, 0);
+        v->e = (void **)((char *)v->e - ((char *)e - (char *)b));
     }
 
-    func_00164310((char *)arg0 + 0x94, 2);
+    func_00164310(&s->m94, 2);
 
     {
-        void *begin = *(void **)p88;
-        s32 cap = (*(s32 *)((char *)p88 + 8) - (s32)begin) >> 2;
-        if (cap != 0) {
-            if ((cap << 2) != 0) {
-                func_002B2028(begin);
+        void **start = s->v.b;
+        s32 size = (s32)((char *)v->c - (char *)start) >> 2;
+        if (size != 0) {
+            if (size << 2) {
+                func_002B2028(start);
             } else {
-                *(void **)begin = *(void **)((char *)&D_0040E618 - 4);
-                *(void **)((char *)&D_0040E618 - 4) = begin;
+                *start = (void *)D_0040E618[-1];
+                D_0040E618[-1] = (u32)start;
             }
         }
     }
 
-    func_00165748((char *)arg0 + 0x10, 2);
-    *(void **)((char *)arg0 + 8) = &D_0044DCD8;
-    if (arg1 & 1) {
-        D_002AD390(arg0);
+    func_00165748(&s->m10, 2);
+
+    s->vtable = &D_0044DCD8;
+    if (flags & 1) {
+        D_002AD390(s);
     }
 }

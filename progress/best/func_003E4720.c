@@ -7,6 +7,7 @@ extern s32 func_003E4F40(s32, s32, s32, s32, s32);
 extern s32 func_003E4F70(s32);
 extern s32 func_003E5348(s32, s32);
 extern s32 func_003E6C10(s32, s32);
+extern s32 func_003E5438(s32 *a0, s32 a1);
 
 s32 func_003E4720(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 arg6) {
     s32 temp_2, temp_6, temp_5, temp_7, temp_7_2, temp_4, var_23, var_2_2, var_2, var_2_local;
@@ -53,7 +54,7 @@ s32 func_003E4720(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *ar
         var_2_2 = 0;
         if (arg0[0x4C] == 0) {
             if (arg1[0] & 3) {
-                var_2_2 = func_003E5438(arg0, 1, temp_6);
+                var_2_2 = func_003E5438(arg0, 1);
             } else {
                 var_2_2 = 0;
             }

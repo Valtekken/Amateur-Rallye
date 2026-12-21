@@ -9,14 +9,17 @@ void func_00144CA8(A0 *arg0, A1 *arg1) {
     void *found;
     int val;
     char *obj;
+    char *t;
     char *p;
     float tmp[3];
     if (arg1->f4C == 0) return;
     found = func_001E3820(func_001E4280(), (char *)arg0 + 0x24, D_0040E698);
     if (found != 0) {
+        t = *(char **)((char *)found + 8);
         obj = arg1->f4;
         if (obj != 0) {
-            if (arg0->f28 != (val = *(int *)((char *)found + 8) + 4)) {
+            val = *(int *)(t + 4);
+            if (arg0->f28 != val) {
                 p = obj + 0xC;
                 tmp[0] = arg0->f10;
                 tmp[1] = arg0->f14;

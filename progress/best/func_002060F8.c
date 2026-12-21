@@ -1,34 +1,42 @@
-extern void func_002B2028(void*);
-extern s32 func_003F93CC(void*,void*,s32);
+extern void func_002B2028(void *);
+extern s32 func_003F93CC(void *, void *, s32);
 extern void *D_0040E618[];
 
-typedef struct { void *f0, *f4; char pad[0x7c]; u32 cnt; } Hdr;
-typedef struct { char pad0[4]; void **b, **e; char pad1[0x78]; u32 cnt; } Outer;
+typedef struct {
+    char pad0[4];
+    char *begin;
+    char *end;
+    char pad1[0x78];
+    s32 count;
+} S060F8;
 
-void func_002060F8(Outer *o) {
-    void **b = o->b;
-    void **e = o->e;
-    if (b != e) {
-        if ((u32)(((s32)e - (s32)b) / 0x34) >= 2U) {
+void func_002060F8(S060F8 *arg0) {
+    if (arg0->begin != arg0->end) {
+        if ((u32)(((s32)(arg0->end - arg0->begin) * (s32)0xC4EC4EC5) >> 2) >= 2U) {
             do {
-                e = (void **)((char *)e - 0x34);
-                o->e = e;
-                void **item = (void **)*e;
-                s32 n = ((s32)item[2] - (s32)item) >> 1;
+                s32 *ptr;
+                s32 n;
+
+                arg0->end -= 0x34;
+                ptr = (s32 *)*(s32 *)arg0->end;
+                n = (*(s32 *)(arg0->end + 8) - (s32)ptr) >> 1;
                 if (n != 0) {
-                    s32 bytes = n << 1;
-                    if (bytes == 0) {
-                        *(void **)item = D_0040E618[-1];
-                        D_0040E618[-1] = item;
+                    if ((n << 1) != 0) {
+                        func_002B2028(ptr);
                     } else {
-                        func_002B2028(item);
+                        ptr[0] = (s32)D_0040E618[-1];
+                        D_0040E618[-1] = (void *)ptr;
                     }
                 }
-            } while ((u32)(((s32)o->e - (s32)o->b) / 0x34) >= 2U);
+            } while ((u32)(((s32)(arg0->end - arg0->begin) * (s32)0xC4EC4EC5) >> 2) >= 2U);
         }
-        Hdr *h = (Hdr *)o->b;
-        func_003F93CC(h->f0, h->f4, 0);
-        h->f4 = (void *)((char *)h->f4 - ((char *)h->f4 - (char *)h->f0));
-        o->cnt++;
+        {
+            s32 *hdr = (s32 *)arg0->begin;
+            s32 a = hdr[0];
+            s32 b = hdr[1];
+            func_003F93CC((void *)a, (void *)b, 0);
+            hdr[1] = hdr[1] - (b - a);
+            arg0->count++;
+        }
     }
 }

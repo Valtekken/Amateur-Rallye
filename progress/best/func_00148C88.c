@@ -1,254 +1,228 @@
 typedef struct {
-    f32 field_00[4];
-    f32 field_10[4];
-    f32 field_20[4];
-    f32 field_30[4];
-    f32 field_40[4];
-    s32 field_50;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s32 field_60;
-    s32 field_64;
-    s32 field_68;
-    s32 field_6C;
-    s32 field_70;
-    s32 field_74;
-    s32 field_78;
-    s32 field_7C;
-    s32 field_80;
-    s32 field_84;
-    s32 field_88;
-    s32 field_8C;
-    s32 field_90;
-    s32 field_94;
-    s32 field_98;
-    s32 field_9C;
-    s32 field_A0;
-    s32 field_A4;
-    s32 field_A8;
-    s32 field_AC;
-    s32 field_B0;
-    s32 field_B4;
-    s32 field_B8;
-    s32 field_BC;
-    s32 field_C0;
-    s32 field_C4;
-    s32 field_C8;
-    f32 field_CC;
-    s32 field_D0;
-    s32 field_D4;
-} S_func_00148B60_arg0;
-
-typedef struct {
+    char pad[0x4C];
     void *field_4C;
-    s32 field_50;
-} S_func_00148B60_arg1;
+} Arg1;
 
-extern void func_002060F8(void *, void *, void *);
+typedef struct { unsigned char b[8]; } __attribute__((packed)) U64B;
+
+extern void func_002060F8(void);
 extern void func_00205CE0(void *, s32);
 extern void func_0029B4C8(void *, void *, void *, f32);
 extern f32 func_001E3610(s32, void *);
-extern void func_002624A0(s32, void *, f32, void *);
 extern s32 func_00262838(void);
-extern u64 D_0040E790;
-extern u64 D_0040E810;
+extern void func_002624A0(s32, void *, f32, f32);
+extern u8 D_0040E790[];
+extern u8 D_0040E810[];
 
-void func_00148C88(S_func_00148B60_arg0 *arg0, S_func_00148B60_arg1 *arg1, s32 arg2) {
-    // Force exact stack frame: 0xA0 = 160 bytes
-    // 4 float arrays = 64 bytes, plus some padding
-    f32 sp0[4];   // 0x00-0x0F
-    f32 sp10[4];  // 0x10-0x1F
-    f32 sp20[4];  // 0x20-0x2F
-    f32 sp30[4];  // 0x30-0x3F
-    
-    f32 f20 = 1.0f;
-    f32 f21 = 0.5f;
-    f32 f22 = 1.0f;
-    
-    if (arg0->field_D0 != 0) {
-        arg0->field_CC = arg0->field_CC * 1.03f;
+void func_00148C88(void *arg0, Arg1 *arg1, s32 arg2) {
+    f32 f22;
+    f32 f21;
+    f32 f20;
+    void *ptr;
+    f32 sp0[4];
+    f32 sp10[4];
+    f32 sp20[4];
+    f32 sp30[4];
+    s32 state;
+    s32 c0;
+    s32 c8;
+
+    if (*(s32 *)((u8 *)arg0 + 0xD0) != 0) {
+        *(f32 *)((u8 *)arg0 + 0xCC) = *(f32 *)((u8 *)arg0 + 0xCC) * 1.03f;
     }
-    
-    if (arg0->field_C0 >= 2) {
+
+    c0 = *(s32 *)((u8 *)arg0 + 0xC0);
+    f21 = 0.5f;
+    f22 = 1.0f;
+    if (c0 >= 2) {
         f22 = 0.7f;
     }
-    
-    s32 state = arg0->field_C4;
-    
-    if (state >= 6) {
-        return;
-    }
-    
-    // switch using jump table
-    switch (state) {
-        case 0: {
-            void *ptr = arg1->field_4C;
-            func_002060F8(ptr, 0, 0);
-            
-            f32 *src1 = (f32 *)((u8 *)arg0 + 0x94);
-            f32 *src2 = (f32 *)((u8 *)arg0 + 0xAC);
-            f32 *dst1 = (f32 *)((u8 *)ptr + 0x50);
-            f32 *dst2 = (f32 *)((u8 *)ptr + 0x10);
-            
-            dst1[0] = src1[0];
-            dst1[1] = src1[1];
-            dst1[2] = f20;
-            dst1[3] = src1[2];
-            
-            dst2[0] = src2[0];
-            dst2[1] = src2[1];
-            dst2[2] = src2[2];
-            dst2[3] = src2[3];
-            
-            s32 *counter = (s32 *)((u8 *)ptr + 0x88);
-            *counter = *counter + 1;
-            
-            func_00205CE0(ptr, arg0->field_BC);
-            
-            if (arg0->field_C0 < 2) {
-                dst1[0] = src1[0];
-                dst1[1] = src1[1];
-                dst1[2] = f20;
-                dst1[3] = src1[2];
+
+    state = *(s32 *)((u8 *)arg0 + 0xC4);
+    if ((u32)state < 6) {
+        switch (state) {
+        case 0:
+        {
+            f32 *p94;
+            f32 *pAC;
+            f32 *dst50;
+            f32 *dst10;
+            s32 *cnt;
+            void *p;
+
+            ptr = arg1->field_4C;
+            f20 = 1.0f;
+            func_002060F8();
+            p94 = (f32 *)((u8 *)arg0 + 0x94);
+            p = arg1->field_4C;
+            pAC = (f32 *)((u8 *)arg0 + 0xAC);
+            dst50 = (f32 *)((u8 *)p + 0x50);
+            dst10 = (f32 *)((u8 *)p + 0x10);
+
+            dst50[0] = p94[0];
+            dst50[1] = p94[1];
+            dst50[3] = f20;
+            dst50[2] = p94[2];
+
+            dst10[0] = pAC[0];
+            dst10[1] = pAC[1];
+            dst10[2] = pAC[2];
+            dst10[3] = pAC[3];
+
+            cnt = (s32 *)((u8 *)p + 0x88);
+            *cnt = *cnt + 1;
+
+            func_00205CE0(p, *(s32 *)((u8 *)arg0 + 0xBC));
+
+            if (*(s32 *)((u8 *)arg0 + 0xC0) < 2) {
+                dst50 = (f32 *)((u8 *)p + 0x50);
+                dst50[0] = p94[0];
+                dst50[1] = p94[1];
+                dst50[3] = f20;
+                dst50[2] = p94[2];
             } else {
-                f32 *src3 = (f32 *)((u8 *)arg0 + 0xA0);
-                dst1[0] = src1[0] + src3[0];
-                dst1[1] = src1[1] + src3[1];
-                dst1[2] = f20;
-                dst1[3] = src1[2] + src3[2];
+                f32 *pA0 = (f32 *)((u8 *)arg0 + 0xA0);
+                dst50 = (f32 *)((u8 *)p + 0x50);
+                sp0[2] = p94[2] + pA0[2];
+                sp0[1] = p94[1] + pA0[1];
+                sp0[0] = p94[0] + pA0[0];
+                dst50[0] = sp0[0];
+                dst50[1] = sp0[1];
+                dst50[3] = f20;
+                dst50[2] = sp0[2];
             }
-            arg0->field_C4 = 1;
-            return;
+            *(s32 *)((u8 *)arg0 + 0xC4) = 1;
+            break;
         }
-        case 1: {
-            void *ptr = arg1->field_4C;
-            u64 val1 = *(u64 *)((u8 *)ptr + 0x10);
-            u64 val2 = *(u64 *)((u8 *)ptr + 0x18);
-            *(u64 *)((u8 *)&sp0[0] + 0x10) = val1;
-            *(u64 *)((u8 *)&sp0[0] + 0x18) = val2;
-            
-            sp0[0] = f21;
-            
-            f32 *dst = (f32 *)((u8 *)ptr + 0x10);
-            dst[0] = sp0[0];
-            dst[1] = sp0[1];
-            dst[2] = sp0[2];
-            dst[3] = sp0[3];
-            
-            s32 *counter = (s32 *)((u8 *)ptr + 0x88);
-            *counter = *counter + 1;
-            
-            func_0029B4C8((void *)&arg0->field_00[0], arg1, ptr, f22 + f21);
-            arg0->field_C4 = 2;
-            return;
-        }
-        case 2: {
-            void *ptr = arg1->field_4C;
-            u64 val1 = *(u64 *)((u8 *)ptr + 0x10);
-            u64 val2 = *(u64 *)((u8 *)ptr + 0x18);
-            *(u64 *)((u8 *)&sp0[0] + 0x0) = val1;
-            *(u64 *)((u8 *)&sp0[0] + 0x8) = val2;
-            
-            f32 f0 = 1.0f - sp0[3];
-            f32 f1 = 0.001f;
-            
-            if (f0 < f1) {
-                arg0->field_C4 = 3;
-                return;
+        case 1:
+        {
+            ptr = arg1->field_4C;
+            *(U64B *)((u8 *)sp10 + 0) = *(U64B *)((u8 *)ptr + 0x10);
+            *(U64B *)((u8 *)sp10 + 8) = *(U64B *)((u8 *)ptr + 0x18);
+            sp10[3] = f21;
+            {
+                f32 *dst = (f32 *)((u8 *)ptr + 0x10);
+                dst[0] = sp10[0];
+                dst[1] = sp10[1];
+                dst[2] = sp10[2];
+                dst[3] = sp10[3];
             }
-            
-            func_0015ACE0(sp0[3] + arg0->field_CC, 0.0f, 1.0f);
-            
-            f32 f6 = 1.0f - f21;
-            f32 f5 = sp0[3] - f21;
-            f5 = f5 / f6;
-            
-            if (arg0->field_C0 == 1) {
-                f32 *src3 = (f32 *)((u8 *)arg0 + 0xA0);
-                f32 *src1 = (f32 *)((u8 *)arg0 + 0x94);
-                f32 *src5 = (f32 *)((u8 *)ptr + 0x50);
-                
-                f32 f4 = f5;
-                f32 f1_ = src5[0] * f4;
-                f32 f2 = src5[1] * f4;
-                f32 f3 = src5[2] * f4;
-                
-                f32 *dst = (f32 *)((u8 *)ptr + 0x50);
-                dst[0] = src1[0] + f1_;
-                dst[1] = src1[1] + f2;
-                dst[2] = f20;
-                dst[3] = src1[2] + f3;
-                
-                sp30[0] = f1_;
-                sp30[1] = f2;
-                sp30[2] = f3;
-                sp30[3] = src1[3] + f1_;
+            {
+                s32 *cnt = (s32 *)((u8 *)ptr + 0x88);
+                *cnt = *cnt + 1;
             }
-            
-            f32 f0_final = 1.0f + f21;
-            func_0029B4C8((void *)&arg0->field_00[0], arg1, ptr, f0_final - (sp0[3] - f6));
-            
-            f32 *dst2 = (f32 *)((u8 *)ptr + 0x10);
-            dst2[0] = sp10[0];
-            dst2[1] = sp10[1];
-            dst2[2] = sp10[2];
-            dst2[3] = sp10[3];
-            
-            s32 *counter = (s32 *)((u8 *)ptr + 0x88);
-            *counter = *counter + 1;
-            return;
+            func_0029B4C8((void *)((u8 *)arg0 + 0x1C), arg1, ptr, f22 + sp10[3]);
+            *(s32 *)((u8 *)arg0 + 0xC4) = 2;
+            break;
         }
-        case 3: {
-            if (arg0->field_D0 == 0) {
-                s32 tmp = func_001E4280();
-                f32 val = func_001E3610(tmp, &D_0040E790);
-                
-                s32 tmp2 = func_00262838();
-                func_002624A0(tmp2, &D_0040E810, 0.6f * val, 0);
+        case 2:
+        {
+            f32 f0v;
+            f32 f6;
+            f32 res;
+            ptr = arg1->field_4C;
+            f20 = 1.0f;
+            *(U64B *)((u8 *)sp0 + 0) = *(U64B *)((u8 *)ptr + 0x10);
+            *(U64B *)((u8 *)sp0 + 8) = *(U64B *)((u8 *)ptr + 0x18);
+
+            f0v = f20 - sp0[3];
+            if (f0v < 0.001f) {
+                *(s32 *)((u8 *)arg0 + 0xC4) = 3;
+                break;
             }
-            arg0->field_C4 = 4;
-            return;
+
+            res = ((f32 (*)(f32, f32, f32))func_0015ACE0)(sp0[3] + *(f32 *)((u8 *)arg0 + 0xCC), 0.0f, 1.0f);
+            sp0[3] = res;
+
+            f6 = f20 - f21;
+            if (*(s32 *)((u8 *)arg0 + 0xC0) == 1) {
+                f32 *pA0 = (f32 *)((u8 *)arg0 + 0xA0);
+                f32 *p94 = (f32 *)((u8 *)arg0 + 0x94);
+                f32 t = (res - f21) / f6;
+                f32 *dst50;
+                sp30[0] = pA0[0] * t;
+                sp30[2] = pA0[2] * t;
+                sp30[1] = pA0[1] * t;
+                sp20[0] = p94[0] + sp30[0];
+                sp20[2] = p94[2] + sp30[2];
+                sp20[1] = p94[1] + sp30[1];
+                dst50 = (f32 *)((u8 *)ptr + 0x50);
+                dst50[0] = sp20[0];
+                dst50[1] = sp20[1];
+                dst50[3] = f20;
+                dst50[2] = sp20[2];
+            }
+
+            func_0029B4C8((void *)((u8 *)arg0 + 0x1C), arg1, ptr, (f22 + f21) - (res - f6));
+
+            {
+                f32 *dst10 = (f32 *)((u8 *)ptr + 0x10);
+                dst10[0] = sp0[0];
+                dst10[1] = sp0[1];
+                dst10[2] = sp0[2];
+                dst10[3] = sp0[3];
+            }
+            {
+                s32 *cnt = (s32 *)((u8 *)ptr + 0x88);
+                *cnt = *cnt + 1;
+            }
+            break;
         }
-        case 4: {
-            s32 c8 = arg0->field_C8;
-            if (c8 >= 0x10 || arg0->field_D0 != 0) {
-                if (arg2 == -1) {
-                    arg0->field_C8 = 0;
-                    arg0->field_C4 = 5;
-                    return;
+        case 3:
+            if (*(s32 *)((u8 *)arg0 + 0xD0) == 0) {
+                s32 tmp;
+                f32 val;
+                s32 tmp2v;
+                tmp = func_001E4280();
+                val = func_001E3610(tmp, D_0040E790);
+                tmp2v = func_00262838();
+                func_002624A0(tmp2v, D_0040E810, val * 0.6f, 0.0f);
+            }
+            *(s32 *)((u8 *)arg0 + 0xC4) = 4;
+            break;
+        case 4:
+        {
+            c8 = *(s32 *)((u8 *)arg0 + 0xC8);
+            if (c8 < 0x10) {
+                if (*(s32 *)((u8 *)arg0 + 0xD0) == 0) {
+                    *(s32 *)((u8 *)arg0 + 0xC8) = c8 + 1;
+                } else {
+                    if (arg2 == -1) {
+                        *(s32 *)((u8 *)arg0 + 0xC8) = 0;
+                        *(s32 *)((u8 *)arg0 + 0xC4) = 5;
+                    }
                 }
             } else {
-                arg0->field_C8 = c8 + 1;
+                if (arg2 == -1) {
+                    *(s32 *)((u8 *)arg0 + 0xC8) = 0;
+                    *(s32 *)((u8 *)arg0 + 0xC4) = 5;
+                }
             }
-            return;
+            break;
         }
-        case 5: {
-            void *ptr = arg1->field_4C;
-            u64 val1 = *(u64 *)((u8 *)ptr + 0x10);
-            u64 val2 = *(u64 *)((u8 *)ptr + 0x18);
-            *(u64 *)((u8 *)&sp0[0] + 0x0) = val1;
-            *(u64 *)((u8 *)&sp0[0] + 0x8) = val2;
-            
-            f32 f1 = 0.0001f;
-            if (sp0[3] > f1) {
-                func_0015ACE0(sp0[3] - arg0->field_CC, 0.0f, 1.0f);
-                
-                f32 *dst2 = (f32 *)((u8 *)ptr + 0x10);
-                dst2[0] = sp10[0];
-                dst2[1] = sp10[1];
-                dst2[2] = sp10[2];
-                dst2[3] = sp10[3];
-                
-                s32 *counter = (s32 *)((u8 *)ptr + 0x88);
-                *counter = *counter + 1;
-                return;
+        case 5:
+            ptr = arg1->field_4C;
+            *(U64B *)((u8 *)sp0 + 0) = *(U64B *)((u8 *)ptr + 0x10);
+            *(U64B *)((u8 *)sp0 + 8) = *(U64B *)((u8 *)ptr + 0x18);
+            if (sp0[3] > 0.0001f) {
+                ((f32 (*)(f32, f32, f32))func_0015ACE0)(sp0[3] - *(f32 *)((u8 *)arg0 + 0xCC), 0.0f, 1.0f);
+                {
+                    f32 *dst10 = (f32 *)((u8 *)ptr + 0x10);
+                    dst10[0] = sp0[0];
+                    dst10[1] = sp0[1];
+                    dst10[2] = sp0[2];
+                    dst10[3] = sp0[3];
+                }
+                {
+                    s32 *cnt = (s32 *)((u8 *)ptr + 0x88);
+                    *cnt = *cnt + 1;
+                }
+            } else {
+                func_002060F8();
+                *(s32 *)((u8 *)arg0 + 0xC4) = 6;
+                *(s32 *)((u8 *)arg0 + 0xBC) = -1;
             }
-            
-            func_002060F8(ptr, 0, 0);
-            arg0->field_C4 = 6;
-            arg0->field_BC = -1;
-            return;
+            break;
         }
     }
 }

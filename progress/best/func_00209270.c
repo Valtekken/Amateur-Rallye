@@ -23,6 +23,9 @@ s32 func_00209270(void *arg0, s32 arg1) {
     s32 var7;
     void *v2;
     void *v3;
+    // Large stack array to force 0x230 frame
+    char stack_buf[0x110];
+    (void)stack_buf;
 
     v2 = func_002B1FC0(0xC);
     if (v2 == NULL) {

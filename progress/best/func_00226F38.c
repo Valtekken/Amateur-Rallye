@@ -1,11 +1,9 @@
 typedef struct { char *b; char *e; char *c; } Vec;
-
 extern s32 func_00229A48(void *, void *);
 extern void func_0026FA80(Vec *v, void *end, void *val);
 extern void func_0026FC40(void *a, Vec *v);
 extern void func_002B2028(void *);
 extern void func_003F93CC(void *b, void *e, int m);
-
 extern u32 D_0040E618[];
 extern f32 D_004264A0;
 
@@ -101,7 +99,6 @@ void func_00226F38(void *arg0) {
         char *b = *(char **)((char *)arg0 + 0);
         char *e = *(char **)((char *)arg0 + 4);
         func_003F93CC(b, e, 0);
-        *(char **)((char *)arg0 + 4) = e - (e - b);
     }
     func_0026FC40(arg0, &sp);
     func_003F93CC(sp.b, sp.e, 0);
@@ -114,4 +111,8 @@ void func_00226F38(void *arg0) {
             else { *(u32*)sp.b = D_0040E618[-1]; D_0040E618[-1] = (u32)sp.b; }
         }
     }
+
+    // Add local char array to adjust stack frame from 0xD0 to 0xF0 (0x20 = 32 bytes)
+    char stack_align[32];
+    (void)stack_align;
 }

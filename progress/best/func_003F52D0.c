@@ -1,4 +1,3 @@
-/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,15 +11,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_003F3038(s32, f32);                        /* extern */
-f32 func_003F5F40(s32, f32);                        /* extern */
-f32 func_003F7170(s32, s32, s32, s32, f32, f32, f32, f32); /* extern */
+f32 func_003F3038(f32);                        /* extern */
+f32 func_003F5F40(f32);                        /* extern */
+f32 func_003F7170(s32, f32); /* extern */
 extern M2C_UNK D_0048B7E8;
 extern M2C_UNK D_0048B7F0;
 extern M2C_UNK D_0048B7F8;
 extern f32 D_0048B86C;
 
-f32 func_003F52D0(s32 arg1, f32 fparg0, f32 fparg1) {
+f32 func_003F52D0(f32 fparg0, f32 fparg1) {
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -84,7 +83,7 @@ f32 func_003F52D0(s32 arg1, f32 fparg0, f32 fparg1) {
     s32 var_9_3;
     u32 temp_10;
 
-    var_5 = arg1;
+    var_5 = 0;
     temp_17 = M2C_BITWISE(s32, fparg1) & 0x7FFFFFFF;
     var_16 = M2C_BITWISE(s32, fparg0) & 0x7FFFFFFF;
     if (temp_17 == 0) {
@@ -134,9 +133,9 @@ f32 func_003F52D0(s32 arg1, f32 fparg0, f32 fparg1) {
             return fparg0 * fparg0;
         }
         if ((M2C_BITWISE(s32, fparg1) == 0x3F000000) && (M2C_BITWISE(s32, fparg0) >= 0)) {
-            return func_003F5F40(var_5, fparg0);
+            return func_003F5F40(fparg0);
         }
-        temp_f12 = func_003F3038(var_5, fparg0);
+        temp_f12 = func_003F3038(fparg0);
         if ((var_16 == 0x7F800000) || (var_16 == 0) || (temp_10 = M2C_BITWISE(u32, fparg0) >> 0x1F, (var_16 == 0x3F800000))) {
             var_f13 = temp_f12;
             if (M2C_BITWISE(s32, fparg1) < 0) {
@@ -153,7 +152,6 @@ f32 func_003F52D0(s32 arg1, f32 fparg0, f32 fparg1) {
                 }
                 return var_f13;
             }
-            /* Duplicate return node #86. Try simplifying control flow for better match */
             return var_f0;
         }
         if (((temp_10 - 1) | var_20) == 0) {
@@ -201,7 +199,7 @@ block_52:
             }
         }
         temp_7 = var_8 * 4;
-        temp_f2 = *(temp_7 + &D_0048B7E8);
+        temp_f2 = *(f32*)((u8*)&D_0048B7E8 + temp_7);
         temp_f15_2 = M2C_BITWISE(f32, var_16_2) - temp_f2;
         temp_f14_2 = 1.0f / (M2C_BITWISE(f32, var_16_2) + temp_f2);
         temp_f20 = temp_f15_2 * temp_f14_2;
@@ -210,15 +208,15 @@ block_52:
         temp_f11 = temp_f20 * temp_f20;
         temp_f1 = temp_f14_2 * ((temp_f15_2 - (M2C_BITWISE(f32, temp_3) * M2C_BITWISE(f32, temp_3_2))) - (M2C_BITWISE(f32, temp_3) * (M2C_BITWISE(f32, var_16_2) - (M2C_BITWISE(f32, temp_3_2) - temp_f2))));
         temp_f11_2 = M2C_BITWISE(f32, temp_3) * M2C_BITWISE(f32, temp_3);
-        temp_f0_3 = (temp_f11 * temp_f11 * ((temp_f11 * ((temp_f11 * ((temp_f11 * ((temp_f11 * ((temp_f11 * 0.20697501f) + 0.23066075f)) + 0.27272812f)) + 0.33333334f)) + 0.42857143f)) + 0.6f)) + (temp_f1 * (M2C_BITWISE(f32, temp_3) + temp_f20));
+        temp_f0_3 = (temp_f11 * temp_f11 * ((temp_f11 * ((temp_f11 * ((temp_f11 * ((temp_f11 * 0.20697501f) + 0.23066075f)) + 0.27272812f)) + 0.33333334f)) + 0.42857143f)) + (temp_f1 * (M2C_BITWISE(f32, temp_3) + temp_f20));
         temp_3_3 = M2C_BITWISE(s32, (temp_f11_2 + 3.0f + temp_f0_3)) & 0xFFFFF000;
         temp_f15_3 = M2C_BITWISE(f32, temp_3) * M2C_BITWISE(f32, temp_3_3);
         temp_f14_3 = (temp_f1 * M2C_BITWISE(f32, temp_3_3)) + ((temp_f0_3 - ((M2C_BITWISE(f32, temp_3_3) - 3.0f) - temp_f11_2)) * temp_f20);
         temp_3_4 = M2C_BITWISE(s32, (temp_f15_3 + temp_f14_3)) & 0xFFFFF000;
         temp_f2_2 = M2C_BITWISE(f32, temp_3_4) * 0.961792f;
-        temp_f3 = *(temp_7 + &D_0048B7F0);
+        temp_f3 = *(f32*)((u8*)&D_0048B7F0 + temp_7);
         temp_f12_3 = (f32) var_9_2;
-        temp_f1_2 = (M2C_BITWISE(f32, temp_3_4) * 0.0000047017384f) + ((temp_f14_3 - (M2C_BITWISE(f32, temp_3_4) - temp_f15_3)) * 0.9617967f) + *(temp_7 + &D_0048B7F8);
+        temp_f1_2 = (M2C_BITWISE(f32, temp_3_4) * 0.0000047017384f) + ((temp_f14_3 - (M2C_BITWISE(f32, temp_3_4) - temp_f15_3)) * 0.9617967f) + *(f32*)((u8*)&D_0048B7F8 + temp_7);
         var_4 = M2C_BITWISE(s32, (temp_f2_2 + temp_f1_2 + temp_f3 + temp_f12_3)) & 0xFFFFF000;
         var_f1_2 = temp_f1_2 - (((M2C_BITWISE(f32, var_4) - temp_f12_3) - temp_f3) - temp_f2_2);
 block_65:
@@ -271,12 +269,11 @@ block_79:
             temp_f13_3 = 1.0f - ((((temp_f13_2 * temp_f0_4) / (temp_f0_4 - 2.0f)) - (temp_f9 + (temp_f13_2 * temp_f9))) - temp_f13_2);
             temp_5_2 = M2C_BITWISE(s32, temp_f13_3) + (var_9_3 << 0x17);
             if ((temp_5_2 >> 0x17) <= 0) {
-                var_f13_2 = func_003F7170(var_9_3, temp_5_2, 0x7FFFFFFF, M2C_BITWISE(s32, var_7), temp_f13_3, temp_f13_3, temp_f14_4, temp_f15_4);
+                var_f13_2 = func_003F7170(var_9_3, temp_f13_3);
             } else {
                 var_f13_2 = M2C_BITWISE(f32, temp_5_2);
             }
             var_f0 = var_f20 * var_f13_2;
-            /* Duplicate return node #86. Try simplifying control flow for better match */
             return var_f0;
         }
 block_76:

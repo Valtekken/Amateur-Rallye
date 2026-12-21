@@ -1,149 +1,107 @@
-s64 func_002ABEC8(s32, s64);
-s32 func_002ABF20(s64, s64, s64, s64);
-s32 func_002ABF88(s64, s64, s64);
-s64 func_002AC230(s32, s32);
-s32 func_002AC4B0();
+typedef union { double d; struct { u32 lo, hi; } w; } DW;
 
-s64 func_003F3F98(s64 arg0) {
-    s32 temp_2;
-    s32 temp_4;
-    s32 temp_5;
-    s32 temp_6;
-    s32 var_10;
-    s32 var_11;
-    s32 var_18;
-    s32 var_3;
-    s32 var_4;
-    s32 var_5;
-    s32 var_6;
-    s32 var_7;
-    s32 var_6_2;
-    s32 var_6_3;
-    s32 var_8;
-    s64 temp_16;
-    s64 var_2;
-    u32 temp_2_2;
-    u32 temp_2_3;
-    u32 temp_5_2;
-    u32 var_17;
-    u32 var_17_2;
-    u32 var_2_2;
-    u32 var_7_2;
-    u32 var_7_3;
-    u32 var_9;
-    u32 var_9_2;
+double func_003F3F98(double x)
+{
+    DW u;
+    s32 sign = (s32)0x80000000;
+    s32 ix0, s0, q, m, t, i;
+    u32 r, t1, s1, ix1, q1;
+    double z;
+    double one = 1.0, tiny = 1.0e-300;
 
-    var_6 = arg0 >> 0x20;
-    var_7 = (s32)arg0;
-    if ((var_6 & 0x7FF00000) == 0x7FF00000) {
-        return func_002ABEC8(func_002ABF88(arg0, var_6, var_7), arg0);
+    u.d = x;
+    ix0 = u.w.hi;
+    ix1 = u.w.lo;
+
+    if ((ix0 & 0x7ff00000) == 0x7ff00000)
+        return x * x + x;
+
+    if (ix0 <= 0) {
+        if (((ix0 & ~sign) | (s32)ix1) == 0)
+            return x;
+        else if (ix0 < 0)
+            return (x - x) / (x - x);
     }
-    var_5 = var_6 >> 0x14;
-    if (var_6 <= 0) {
-        var_2 = arg0;
-        if (((var_6 & 0x7FFFFFFF) | var_7) != 0) {
-            if (var_6 < 0) {
-                temp_2 = func_002ABF20(arg0, arg0, var_6, var_7);
-                return func_002AC230(temp_2, temp_2);
-            }
-            goto block_6;
+
+    m = ix0 >> 20;
+    if (m == 0) {
+        while (ix0 == 0) {
+            m -= 21;
+            ix0 |= ix1 >> 11;
+            ix1 <<= 21;
         }
-        return var_2;
+        for (i = 0; (ix0 & 0x00100000) == 0; i++)
+            ix0 <<= 1;
+        m -= i - 1;
+        ix0 |= ix1 >> (32 - i);
+        ix1 <<= i;
     }
-block_6:
-    if (var_5 == 0) {
-        if (var_6 == 0) {
-            do {
-                var_5 -= 0x15;
-                var_6 |= (u32)var_7 >> 0xB;
-                var_7 <<= 0x15;
-            } while (var_6 == 0);
-        }
-        var_4 = 0;
-        if (!(var_6 & 0x100000)) {
-            var_3 = var_5 + 1;
-            do {
-                var_6 *= 2;
-                var_4 += 1;
-            } while (!(var_6 & 0x100000));
-        } else {
-            var_3 = var_5 + 1;
-        }
-        var_5 = var_3 - var_4;
-        var_6 |= (u32)var_7 >> -var_4;
-        var_7 <<= var_4;
+    m -= 1023;
+    ix0 = (ix0 & 0x000fffff) | 0x00100000;
+    if (m & 1) {
+        ix0 += ix0 + ((ix1 & (u32)sign) >> 31);
+        ix1 += ix1;
     }
-    temp_5 = var_5 - 0x3FF;
-    var_6_2 = (var_6 & 0xFFFFF) | 0x100000;
-    if (temp_5 & 1) {
-        temp_2_2 = (u32)var_7 >> 0x1F;
-        var_7 *= 2;
-        var_6_2 += var_6_2 + temp_2_2;
+    m >>= 1;
+
+    ix0 += ix0 + ((ix1 & (u32)sign) >> 31);
+    ix1 += ix1;
+    q = q1 = s0 = s1 = 0;
+    r = 0x00200000;
+
+    while (r != 0) {
+        t = s0 + r;
+        if (t <= ix0) {
+            s0 = t + r;
+            ix0 -= t;
+            q += r;
+        }
+        ix0 += ix0 + ((ix1 & (u32)sign) >> 31);
+        ix1 += ix1;
+        r >>= 1;
     }
-    var_7_2 = (u32)var_7 * 2;
-    var_6_3 = var_6_2 + (var_6_2 + ((u32)var_7 >> 0x1F));
-    var_11 = 0;
-    var_10 = 0;
-    var_17 = 0;
-    var_18 = 0;
-    var_9 = 0x200000;
-    do {
-        temp_4 = var_10 + var_9;
-        if (var_6_3 >= temp_4) {
-            var_6_3 -= temp_4;
-            var_10 = temp_4 + var_9;
-            var_18 += var_9;
+
+    r = sign;
+    while (r != 0) {
+        t1 = s1 + r;
+        t = s0;
+        if ((t < ix0) || ((t == ix0) && (t1 <= ix1))) {
+            s1 = t1 + r;
+            if (((t1 & (u32)sign) == (u32)sign) && (s1 & (u32)sign) == 0)
+                s0 += 1;
+            ix0 -= t;
+            if (ix1 < t1)
+                ix0 -= 1;
+            ix1 -= t1;
+            q1 += r;
         }
-        var_9 = var_9 >> 1;
-        temp_2_3 = (var_7_2 & 0x80000000) >> 0x1F;
-        var_7_2 *= 2;
-        var_6_3 += var_6_3 + temp_2_3;
-    } while (var_9 != 0);
-    var_9_2 = 0x80000000;
-    do {
-        temp_5_2 = var_11 + var_9_2;
-        if (var_10 >= var_6_3) {
-            var_2_2 = var_7_2 & 0x80000000;
-            if (var_10 == var_6_3) {
-                var_8 = var_7_2 < temp_5_2;
-                if (var_8 == 0) {
-                    goto block_29;
-                }
-            }
-        } else {
-            var_8 = var_7_2 < temp_5_2;
-block_29:
-            var_11 = temp_5_2 + var_9_2;
-            temp_6 = var_6_3 - var_10;
-            if ((temp_5_2 & 0x80000000) == 0x80000000) {
-                var_10 = !(var_11 & 0x80000000) ? (var_10 + 1) : var_10;
-            }
-            var_7_2 -= temp_5_2;
-            var_6_3 = temp_6 - var_8;
-            var_17 += var_9_2;
-            var_2_2 = var_7_2 & 0x80000000;
-        }
-        var_9_2 = var_9_2 >> 1;
-        var_7_2 *= 2;
-        var_6_3 += var_6_3 + (var_2_2 >> 0x1F);
-    } while (var_9_2 != 0);
-    var_7_3 = var_17 >> 1;
-    if ((var_6_3 | var_7_2) != 0) {
-        temp_16 = (s64)0xFFC0 << 0x2E;
-        var_7_3 = var_17 >> 1;
-        if (func_002AC4B0(temp_16, temp_16, var_6_3, var_7_3, var_8, var_9_2, var_10, var_11) >= 0) {
-            if (var_17 == 0xFFFFFFFF) {
-                var_17_2 = 0;
-                var_18 += 1;
-            } else if (func_002AC4B0(temp_16, temp_16) > 0) {
-                var_18 = ((var_17 ^ 0xFFFFFFFE) == 0) ? (var_18 + 1) : var_18;
-                var_17_2 = var_17 + 2;
-            } else {
-                var_17_2 = var_17 + (var_17 & 1);
-            }
-            var_7_3 = var_17_2 >> 1;
+        ix0 += ix0 + ((ix1 & (u32)sign) >> 31);
+        ix1 += ix1;
+        r >>= 1;
+    }
+
+    if ((ix0 | (s32)ix1) != 0) {
+        z = one - tiny;
+        if (z >= one) {
+            z = one + tiny;
+            if (q1 == (u32)0xffffffff) {
+                q1 = 0;
+                q += 1;
+            } else if (z > one) {
+                if (q1 == (u32)0xfffffffe)
+                    q += 1;
+                q1 += 2;
+            } else
+                q1 += (q1 & 1);
         }
     }
-    var_2 = (((s64)((var_18 >> 1) + 0x3FE00000 + ((temp_5 >> 1) << 0x14))) << 0x20) | ((u64) ((s64) ((var_18 & 1) ? (var_7_3 | 0x80000000) : var_7_3) << 0x20) >> 0x20);
-    return var_2;
+    ix0 = (q >> 1) + 0x3fe00000;
+    ix1 = q1 >> 1;
+    if ((q & 1) == 1)
+        ix1 |= sign;
+    ix0 += (m << 20);
+    u.w.hi = ix0;
+    u.w.lo = ix1;
+    z = u.d;
+    return z;
 }

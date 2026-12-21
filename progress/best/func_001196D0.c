@@ -34,6 +34,8 @@ s32 func_001196D0(s32 arg0)
   u32 sv = func_00194B18(func_00194C40());
   s32 h;
   s32 t;
+  s32 a;
+  s32 b;
   switch (sv)
   {
     case 0:
@@ -128,7 +130,10 @@ s32 func_001196D0(s32 arg0)
         }
       }
       t = func_001965A8(func_00196E10());
-      t = (func_00194B18(func_00194C40()) * 3) + (t + 3);
+      sv = func_00194B18(func_00194C40());
+      a = sv * 3;
+      b = t + 3;
+      t = a + b;
       h = func_001E4280();
       func_001D4040(buf, D_00445C50);
       func_001E3EC0(h, buf, t);
@@ -139,8 +144,8 @@ s32 func_001196D0(s32 arg0)
     }
     if (func_00194B18(func_00194C40()) == 5)
     {
-      t = func_00194738(func_00194C40());
-      if (t != 0)
+      s32 t2 = func_00194738(func_00194C40());
+      if (t2 != 0)
       {
         return 0x20;
       }

@@ -1,40 +1,41 @@
+typedef struct { s64 a; s64 b; } Info;
+typedef struct { char pad[0x20]; void *p20; char pad24[4]; void *p28; } Obj;
+typedef struct { Obj *p0; u32 pad; Obj *p8; } Arg;
+extern Info D_00488F38;
+extern Info D_00488F48;
+extern Info D_00488F58;
+extern Info D_00489120;
+extern void D_002AD530(void *);
 extern void D_002AD390(void *);
-extern void D_002AD530(s32, s64 *, s16, s64, s32, s64 *, void *);
-extern s64 D_00488F38;
-extern s64 D_00488F48;
-extern s64 D_00488F58;
-extern s64 D_00489120;
 
-void func_003D5740(void *arg0, s32 arg1) {
-    s64 sp10;
-    s64 sp18;
-    s32 temp_4_2;
-    s32 temp_8;
-    void *temp_4;
-    void *temp_7;
-
-    temp_7 = *(void **)arg0;
-    *(u32 *)((u8 *)temp_7 + 0x28) = (u32)&D_00488F38;
+void func_003D5740(Arg *arg0, s32 arg1)
+{
+    Info sp0, sp10;
+    Obj *vt = arg0->p0;
+    vt->p28 = &D_00488F38;
     if (arg1 == 0) {
+        char *d38 = (char *)vt - 0x10;
         sp10 = D_00488F38;
-        sp18 = D_00488F38;
-        *(u32 *)((u8 *)temp_7 + 0x28) = (u32)&sp10;
-        sp18 = D_00488F38 + (s64)((u8 *)arg0 - ((u8 *)temp_7 - 0x10));
+        ((u16 *)&sp10)[4] = ((u16 *)&D_00488F38)[4] + ((char *)arg0 - d38);
+        vt->p28 = &sp10;
     }
-    temp_4 = *(void **)((u8 *)arg0 + 8);
-    *(u32 *)((u8 *)temp_4 + 0x28) = (u32)&D_00488F58;
-    *(u32 *)((u8 *)temp_4 + 0x28) = (u32)&sp10;
-    temp_8 = arg1 & 2;
-    *(u32 *)((u8 *)temp_7 + 0x28) = (u32)&D_00488F48;
-    *(u32 *)((u8 *)temp_7 + 0x28) = (u32)&sp10;
-    if (temp_8 != 0) {
-        temp_4_2 = *(s32 *)((u8 *)temp_7 + 0x20);
-        *(u32 *)((u8 *)temp_7 + 0x28) = (u32)&D_00489120;
-        if (temp_4_2 != 0) {
-            D_002AD530(temp_4_2, (s64 *)&D_00488F48, (s16)(D_00488F58 + 8 + ((u8 *)arg0 - (u8 *)temp_4 + 0x10)), (s32)D_00488F48, temp_8, (s64 *)&D_00488F48, temp_7);
-        }
+    {
+        Obj *vt2 = arg0->p8;
+        vt2->p28 = &D_00488F58;
+        sp0 = D_00488F58;
+        vt2->p28 = &sp0;
+        ((u16 *)&sp0)[4] = ((u16 *)&D_00488F58)[4] + (((char *)arg0 - (char *)vt2) + 0x10);
     }
-    if (arg1 & 1) {
-        D_002AD390(arg0);
+    {
+        char *d48 = (char *)vt - 8;
+        vt->p28 = &D_00488F48;
+        sp0 = D_00488F48;
+        ((u16 *)&sp0)[4] = ((u16 *)&D_00488F48)[4] + ((char *)arg0 - d48);
+        vt->p28 = &sp0;
     }
+    if (arg1 & 2) {
+        vt->p28 = &D_00489120;
+        if (vt->p20) D_002AD530(vt->p20);
+    }
+    if (arg1 & 1) D_002AD390(arg0);
 }

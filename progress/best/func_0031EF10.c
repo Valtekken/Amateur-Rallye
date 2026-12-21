@@ -1,41 +1,33 @@
-/* machine draft (m2c) for ee-gcc-2.95.2 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    /* 0x00 */ s32 *begin;
+    /* 0x04 */ u8 pad_04[8];
+    /* 0x0C */ s32 count;
+} Vec;
+
+typedef struct {
+    /* 0x00 */ u8 pad_00[0x10];
+    /* 0x10 */ Vec *vec;
+    /* 0x14 */ u8 pad_14[0x1C];
+    /* 0x30 */ s32 unk_30;
+} Obj;
 
 void func_0031EF10(void *arg0, s32 *arg1) {
-    s32 temp_3;
-    s32 temp_7;
-    s32 var_6;
-    void *temp_2;
-    void *temp_2_2;
-    void *temp_2_3;
-    void *var_5;
-
-    temp_2 = M2C_FIELD(arg0, void **, 0x10);
-    var_6 = 0;
-    temp_7 = M2C_FIELD(temp_2, s32 *, 0xC);
-    if (temp_7 > 0) {
-        var_5 = M2C_FIELD(temp_2, s32 *, 0) + 0x30;
+    Vec *vec = ((Obj *)arg0)->vec;
+    s32 base = *arg1;
+    s32 count = vec->count;
+    if (count > 0) {
+        s32 *begin = vec->begin;
+        f32 *dst = (f32 *)((u8 *)begin + 0x30);
+        s32 i = 0;
         do {
-            temp_3 = (var_6 + M2C_FIELD(arg0, s32 *, 0x30)) * 0x30;
-            var_6 += 1;
-            temp_2_2 = temp_3 + *arg1;
-            temp_2_3 = temp_2_2 + 0x20;
-            M2C_FIELD(var_5, f32 *, 0) = (f32) M2C_FIELD(temp_2_2, f32 *, 0x20);
-            M2C_FIELD(var_5, f32 *, 4) = (f32) M2C_FIELD(temp_2_3, f32 *, 4);
-            M2C_FIELD(var_5, f32 *, 0xC) = 1.0f;
-            M2C_FIELD(var_5, f32 *, 8) = (f32) M2C_FIELD(temp_2_3, f32 *, 8);
-            var_5 += 0x40;
-        } while (var_6 < temp_7);
+            u32 *s = (u32 *)((u8 *)base + (i + ((Obj *)arg0)->unk_30) * 0x30);
+            f32 *s20 = (f32 *)((u8 *)s + 0x20);
+            dst[0] = s20[0];
+            dst[1] = s20[1];
+            dst[3] = 1.0f;
+            dst[2] = s20[2];
+            dst = (f32 *)((u8 *)dst + 0x40);
+            i++;
+        } while (i < count);
     }
 }

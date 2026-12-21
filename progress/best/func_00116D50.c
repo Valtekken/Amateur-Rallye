@@ -1,52 +1,57 @@
-typedef struct { int *begin; int *end; int *cap; } V;
-typedef struct {
-    V a;
-    V b;
-    int p18;
-    int one;
-    void *alloc;
-    char pad[0x2C];
-    int x;
-    int y;
-} S;
-extern void func_00152688(S *);
-extern void func_00152720(S *, int *, int *);
-extern void func_00152918(S *, int *);
-extern void func_002B2028(void *);
-extern unsigned int D_0040E618[];
-extern int D_0044DBA0[];
+typedef struct { s32 *begin; s32 *end; s32 *cap; } Vec;
 
-static inline void vdestroy(V *v) {
-    int n = v->cap - v->begin;
+typedef struct {
+    Vec a;
+    Vec b;
+    s32 f18;
+    s32 f1C;
+    void *alloc;
+    u8 pad[0x2C];
+    s32 x;
+    s32 y;
+} S;
+
+extern void func_00152688(S *);
+extern void func_00152720(S *, s32 *, s32 *);
+extern void func_00152918(S *, s32 *);
+extern void func_002B2028(void *);
+extern u32 D_0040E618[];
+extern s32 D_0044DBA0[];
+
+static inline void vdestroy(Vec *v)
+{
+    s32 n = v->cap - v->begin;
+    s32 *p = v->begin;
     if (n != 0) {
-        int size = n << 2;
-        if (size) func_002B2028(v->begin);
-        else { *(unsigned int*)v->begin = D_0040E618[-1]; D_0040E618[-1] = (unsigned int)v->begin; }
+        s32 size = n << 2;
+        if (size != 0) {
+            func_002B2028(p);
+        } else {
+            *p = D_0040E618[-1];
+            D_0040E618[-1] = (u32)p;
+        }
     }
 }
 
-void func_00116D50(void) {
+void func_00116D50(void)
+{
     S s;
-    int i;
-    int j;
-    V *pb;
-    int *px;
-    int *py;
+    s32 i = 0;
+    s32 *px = &s.x;
+    s32 *py = &s.y;
+    Vec *q = &s.b;
 
-    pb = &s.b;
-    px = &s.x;
-    py = &s.y;
-    s.alloc = &D_0044DBA0;
+    s.alloc = D_0044DBA0;
     s.a.begin = 0;
     s.a.end = 0;
     s.a.cap = 0;
-    s.b.begin = 0;
-    s.b.end = 0;
-    s.b.cap = 0;
-    s.one = 1;
+    q->begin = 0;
+    q->end = 0;
+    q->cap = 0;
+    s.f1C = 1;
 
-    for (i = 0; i < 20; i++) {
-        *px = i;
+    for (; i < 20; i++) {
+        s.x = i;
         if (s.a.end != s.a.cap) {
             if (s.a.end) *s.a.end = i;
             s.a.end++;
@@ -54,13 +59,17 @@ void func_00116D50(void) {
             func_00152720(&s, s.a.end, px);
         }
     }
-    j = 19;
-    while (j >= 0) {
+    i = 19;
+    do {
         func_00152918(&s, py);
-        j--;
-    }
+        i--;
+    } while (i >= 0);
     func_00152688(&s);
-    s.alloc = &D_0044DBA0;
-    vdestroy(pb);
-    vdestroy(&s.a);
+    s.alloc = D_0044DBA0;
+    {
+        Vec *pb = &s.b;
+        Vec *pa = &s.a;
+        vdestroy(pb);
+        vdestroy(pa);
+    }
 }

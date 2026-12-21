@@ -1,83 +1,62 @@
-typedef struct { char *b; char *e; char *c; } Vec;
+typedef struct { float x, y, z; } V3;
+typedef struct { s32 a; V3 b; V3 c; float d; float e; } E;
+typedef struct { E *b, *e, *c; } Vec;
 
-extern void *func_00152D28(int);
-extern void *func_0021B410(void *first, void *last, void *dest, int z);
-extern void *func_002B1FC0(unsigned);
-extern void func_002B2028(void *);
-extern void *func_003D2910(unsigned);
 extern u32 D_0040E618[];
+extern void *func_002B1FC0(u32);
+extern void *func_003D2910(u32);
+extern void *func_00152D28(u32);
+extern void func_002B2028(void *);
+extern E *func_0021B410(E *, E *, E *, s32);
 
-typedef struct { u32 u0; f32 f4; f32 f8; f32 fC; f32 f10; f32 f14; f32 f18; f32 f1C; f32 f20; } E;
-
-void func_0021B498(Vec *a, E *pos, E *val) {
-    char *end = a->e;
-    char *cap = a->c;
-    if (end != cap) {
-        E *src = (E *)(end - 0x24);
-        if (end != 0) {
-            E *dst = (E *)end;
-            E *s = src;
-            dst->u0 = s->u0; dst->f4 = s->f4;
-            dst->f8 = s->f8; dst->fC = s->fC;
-            dst->f10 = s->f10; dst->f14 = s->f14; dst->f18 = s->f18;
-            dst->f1C = s->f1C; dst->f20 = s->f20;
+static inline void vcopy(V3 *d, const V3 *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
+static inline void copy(E *d, const E *s) { d->a = s->a; vcopy(&d->b, &s->b); vcopy(&d->c, &s->c); d->d = s->d; d->e = s->e; }
+static inline void construct(void *ptr, const E *s) { if (ptr) { E *d = (E *)ptr; copy(d, s); } }
+static inline void append(E **p, E *val) { construct(*p, val); ++*p; }
+static inline E *backcopy(E *first, E *last, E *result) { int n = last - first; while (n > 0) { --result; --last; copy(result, last); --n; } return result; }
+static inline E *range(E *a, E *b, E *c) { return func_0021B410(a, b, c, 0); }
+static inline void *memalloc(int n) { void *p = func_002B1FC0(n); if (!p) p = func_003D2910(n); return p; }
+static inline E *allocate(u32 n, int *bytes) {
+    E *p;
+    *bytes = n * 0x24;
+    if (n) {
+        if (*bytes) p = (E *)memalloc(*bytes);
+        else {
+            u32 *q = (u32 *)D_0040E618[-1];
+            if (!q) p = (E *)func_00152D28(0);
+            else { u32 next = *q; p = (E *)q; D_0040E618[-1] = next; }
         }
-        a->e = end + 0x24;
-        {
-            s32 n = (s32)((u32)((end - 0x24) - (char *)pos) * 0x38E38E39u) >> 2;
-            if (n > 0) {
-                char *d = end + 0x10;
-                char *s = end - 0x14;
-                do {
-                    s -= 0x24; d -= 0x24; n--;
-                    *(s32 *)(d - 0x10) = *(s32 *)(s - 0x10);
-                    *(f32 *)(d - 0x0C) = *(f32 *)(s - 0x0C);
-                    *(f32 *)(d - 0x08) = *(f32 *)(s - 0x08);
-                    *(f32 *)(d - 0x04) = *(f32 *)(s - 0x04);
-                    *(f32 *)(d + 0x00) = *(f32 *)(s + 0x00);
-                    *(f32 *)(d + 0x04) = *(f32 *)(s + 0x04);
-                    *(f32 *)(d + 0x08) = *(f32 *)(s + 0x08);
-                    *(f32 *)(d + 0x0C) = *(f32 *)(s + 0x0C);
-                    *(f32 *)(d + 0x10) = *(f32 *)(s + 0x10);
-                } while (n > 0);
-            }
-        }
-        *pos = *val;
+    } else { p = 0; *bytes = 0; }
+    return p;
+}
+static inline void dispose(E *p, int n) {
+    if (n) {
+        if (n * 0x24) func_002B2028(p);
+        else { *(u32 *)p = D_0040E618[-1]; D_0040E618[-1] = (u32)p; }
+    }
+}
+void func_0021B498(Vec *v, E *pos, E *val) {
+    if (v->e != v->c) {
+        E tmp;
+        E *last = v->e;
+        construct(last, last - 1);
+        v->e++;
+        copy(&tmp, val);
+        backcopy(pos, v->e - 2, v->e - 1);
+        copy(pos, &tmp);
     } else {
-        s32 old_n = (s32)((u32)(end - a->b) * 0x38E38E39u) >> 2;
-        s32 new_cap = old_n ? old_n * 2 : 1;
-        E *newbuf;
-        if (new_cap) {
-            u32 sz = new_cap * 0x24;
-            if (sz) {
-                newbuf = (E *)func_002B1FC0(sz);
-                if (!newbuf) newbuf = (E *)func_003D2910(sz);
-            } else {
-                newbuf = (E *)D_0040E618[-1];
-                if (newbuf) D_0040E618[-1] = *(u32 *)newbuf;
-                else newbuf = (E *)func_00152D28(0);
-            }
-        } else newbuf = 0;
-        {
-            E *mid = (E *)func_0021B410(a->b, pos, newbuf, 0);
-            if (mid) *mid = *val;
-            {
-                E *tail = (E *)func_0021B410(pos, a->e, mid + 1, 0);
-                char *it = a->b;
-                char *ae = a->e;
-                while (it < ae) it += 0x24;
-                {
-                    s32 cnt = (s32)((u32)(a->c - a->b) * 0x38E38E39u) >> 2;
-                    if (cnt) {
-                        u32 sz = cnt * 0x24;
-                        if (sz) func_002B2028(a->b);
-                        else { *(u32*)a->b = D_0040E618[-1]; D_0040E618[-1] = (u32)a->b; }
-                    }
-                }
-                a->b = (char *)newbuf;
-                a->e = (char *)tail;
-                a->c = (char *)newbuf + new_cap * 0x24;
-            }
-        }
+        u32 n = v->e - v->b;
+        int bytes;
+        E *p, *cur, *end, *q;
+        n = n ? n * 2 : 1;
+        p = allocate(n, &bytes);
+        cur = range(v->b, pos, p);
+        append(&cur, val);
+        end = range(pos, v->e, cur);
+        for (q = v->b; q < v->e; q++) {}
+        dispose(v->b, v->c - v->b);
+        v->b = p;
+        v->e = end;
+        v->c = p + n;
     }
 }

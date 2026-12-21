@@ -38,46 +38,57 @@ static inline void copybytes(u8 *d, u8 *s) {
 void func_002FA3F0(void *arg0) {
     Frame f;
     Mgr *m = (Mgr *)arg0;
-    s32 i, j;
+    s32 i;
+    s32 j;
     s32 last, id, invidx, oldlast;
     Rec *src, *dst;
     s32 **send;
     Ref_2FA3F0 *rf, *rs;
-    s32 **v, *endp, *beginp, delta;
-    u8 *q;
+    s32 *endp, *beginp;
+    s32 delta;
+    s32 *tex;
 
     func_002F96D8(arg0, *(s32 *)(m->unk3C + 0x1C218));
 
-    v = (s32 **)((u8 *)m + 0x40);
-    endp = v[1];
-    beginp = v[0];
+    tex = (s32 *)((u8 *)m + 0x40);
+    endp = (s32 *)tex[1];
+    beginp = (s32 *)tex[0];
     delta = (s32)endp - (s32)beginp;
     if ((u32)beginp < (u32)endp) {
-        q = (u8 *)beginp + 0x10;
-        while ((u32)q < (u32)endp) q += 0x10;
+        s32 *q = beginp + 4;
+        while ((u32)q < (u32)endp) q += 4;
     }
-    v[1] = (s32 *)((u32)endp - delta);
+    i = 0;
+    tex[1] = (s32)((u8 *)endp - delta);
 
-    f.vbegin = NULL; f.vend = NULL; f.vcap = 0;
+    f.vbegin = 0;
+    f.vend = 0;
+    f.vcap = 0;
     if (m->count > 0) {
-        for (i = 0; i < m->count; i++) {
-            Rec *r = (Rec *)((u8 *)m->recs + i * 0x12C);
+        s32 idx;
+        idx = 0;
+        do {
+            Rec *r = (Rec *)((u8 *)m->recs + idx);
             if (r->f[9] == 0 && r->f[7] == 0) {
                 s32 vv = m->inv[i];
                 f.sp150 = vv;
                 if (f.vend != (s32 *)f.vcap) {
-                    if (f.vend != NULL) *f.vend = vv;
+                    if (f.vend != 0) *f.vend = vv;
                     f.vend++;
                 } else {
                     func_00152720(&f, f.vend, &f.sp150);
                 }
             }
-        }
+            i++;
+            idx += 0x12C;
+        } while (i < m->count);
     }
 
     while (f.vbegin != f.vend) {
-        id = *(f.vend - 1);
-        f.vend--;
+        s32 *vendp;
+        vendp = f.vend - 1;
+        id = *vendp;
+        f.vend = vendp;
         invidx = m->ids[id];
         last = m->count - 1;
         f.sp154 = id;
@@ -88,9 +99,9 @@ void func_002FA3F0(void *arg0) {
             dst = (Rec *)((u8 *)m->recs + invidx * 0x12C);
             rf = dst->ref; rs = src->ref;
             if (rf != rs) {
-                if (rf != NULL) decref(rf, last * 0x12C);
+                if (rf != 0) decref(rf, last * 0x12C);
                 dst->ref = rs;
-                if (rs != NULL) rs->rc++;
+                if (rs != 0) rs->rc++;
             }
             copybytes(dst->name, src->name);
             dst->f[0]=src->f[0]; dst->f[1]=src->f[1];
@@ -101,7 +112,7 @@ void func_002FA3F0(void *arg0) {
             m->ids[oldlast] = invidx;
             m->inv[invidx] = oldlast;
         }
-        f.empty.ref = NULL;
+        f.empty.ref = 0;
         f.empty.f[0]=0; f.empty.f[1]=0; f.empty.f[2]=0;
         f.empty.f[3]=0; f.empty.f[4]=0; f.empty.f[5]=1;
         f.empty.f[6]=1; f.empty.f[7]=0; f.empty.f[8]=0;
@@ -111,9 +122,9 @@ void func_002FA3F0(void *arg0) {
         dst = (Rec *)((u8 *)m->recs + m->count * 0x12C);
         rf = dst->ref; rs = f.empty.ref;
         if (rf != rs) {
-            if (rf != NULL) decref(rf, 0);
+            if (rf != 0) decref(rf, 0);
             dst->ref = rs;
-            if (rs != NULL) rs->rc++;
+            if (rs != 0) rs->rc++;
         }
         copybytes(dst->name, f.empty.name);
         dst->f[0]=f.empty.f[0]; dst->f[1]=f.empty.f[1];
@@ -121,12 +132,12 @@ void func_002FA3F0(void *arg0) {
         dst->f[4]=f.empty.f[4]; dst->f[5]=f.empty.f[5];
         dst->f[6]=f.empty.f[6]; dst->f[7]=f.empty.f[7];
         dst->f[8]=f.empty.f[8]; dst->f[9]=f.empty.f[9];
-        if (f.empty.ref != NULL) decref(f.empty.ref, 0);
+        if (f.empty.ref != 0) decref(f.empty.ref, 0);
         send = (s32 **)((u8 *)m + 0x1C);
         if (*send == (s32 *)((u8 *)m + 0x20)) {
             func_00152720((u8 *)m + 0x18, *send, &f.sp154);
         } else {
-            if (*send != NULL) **send = f.sp154;
+            if (*send != 0) **send = f.sp154;
             *send = *send + 1;
         }
     }

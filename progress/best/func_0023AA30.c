@@ -21,6 +21,8 @@ void func_0023AA30(PV *arg0, s32 a1,s32 a2,s32 a3,s32 a4,s32 a5,s32 a6,s32 a7,
  PV *ae=(PV*)((char*)arg0+4);
  s32 sp18=0, sp1C, sp14;
  PV *g10=&D_00426658.v1, *g1c=&D_00426658.v2;
+ char stack_buf[0x20];
+ (void)stack_buf;
  if((u32)(((s32)(ae->b-arg0->b))>>2) < 0x400){
   if(D_00426658.v0.e==D_00426658.v0.c){
    s32 pool=(s32)(u32)D_002AD5A8(0x3810,ae);

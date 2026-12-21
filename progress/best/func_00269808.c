@@ -9,18 +9,21 @@ typedef struct C {
 } C;
 
 void func_00269808(C *arg0) {
-    s32 i = 0;
-    s32 acc = 0;
-    if (arg0->field0 <= 0) return;
+    register s32 i = 0;
+    register s32 acc = 0;
+    register s32 off;
+    register C *p = arg0;
+
+    if (p->field0 <= 0) return;
     do {
-        A *a = arg0->field10[i];
-        s32 off = i * 4;
+        off = i << 2;
+        A *a = (A *)((u8 *)p->field10 + off);
         if (a->field0 == 0) {
             B *b = a->field14;
-            void (*fn)(void *, void *, s32, A *) = (void (*)(void *, void *, s32, A *))b->field1C;
-            fn((u8 *)a + b->field18, (u8 *)arg0->field74 + acc * 4 + 0, acc * 4, a);
+            void (*fn)(void *, void *) = (void (*)(void *, void *))b->field1C;
+            fn((u8 *)a + b->field18, (u8 *)p->field74 + acc * 4);
         }
         i++;
-        acc += ((A *)((u8 *)arg0->field10 + off))->unk10;
-    } while (i < arg0->field0);
+        acc += ((A *)((u8 *)p->field10 + off))->unk10;
+    } while (i < p->field0);
 }

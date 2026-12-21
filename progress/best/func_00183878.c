@@ -3,7 +3,7 @@ extern void func_001D4040(void *, const char *);
 extern void func_001E3D10(s32, void *, s32);
 extern s32 func_00193B60(void);
 extern s32 func_001918C0(s32);
-extern void func_003F9698(char *, void *, u32, const char *, s32);
+extern void func_003F9698(const char *, void *, u32, const char *, s32);
 extern void *func_002003C0(void);
 extern void func_00200270(void *);
 extern void func_003ED178(void);
@@ -30,7 +30,7 @@ extern void func_00184728(void *, s32);
 extern void *func_00205BF8(s32);
 extern void func_0021E740(s32, s32);
 extern void func_0021E540(void *, s32);
-extern void func_001D4810(void *, const char *, s32);
+extern void func_001D4810(void *, const char *);
 extern void func_002062A8(void *, void *);
 extern void func_00205CE0(void *, s32);
 extern s32 func_001525D8(void *, void *, f32);
@@ -73,7 +73,7 @@ void func_00183878(void *arg0, s32 arg1) {
     func_001D4040(lbuf, D_0046FE50);
     func_001E3D10(func_001E4280(), lbuf, 1);
     temp_22 = func_001918C0(func_00193B60());
-    func_003F9698(D_0046FE60, (void *)D_0046FD90, 0xFFC00000u, D_0046FD90, 0);
+    func_003F9698(D_0046FE60, (void *)D_0046FD90, 0x68, D_0046FD90, 0);
     func_00200270(func_002003C0());
     func_003ED178();
     func_001E4280();
@@ -94,9 +94,9 @@ void func_00183878(void *arg0, s32 arg1) {
     }
     {
         t = func_00191908(func_00193B60());
-        mgr = func_00201350();
+        mgr = (void **)func_00201350();
         *(s32 *)((u8 *)mgr + 0x10) = (s32)(u32)mgr;
-        mgr = func_00201350();
+        mgr = (void **)func_00201350();
         *(s32 *)((u8 *)(*(void **)mgr) + 0xD0) = 1;
     }
     func_001D4040(lbuf, D_0046FCF0);
@@ -158,7 +158,7 @@ void func_00183878(void *arg0, s32 arg1) {
         *(void **)((u8 *)arg0 + 0x14) = tk;
         func_0021E740(arg1, 1);
         func_0021E540(tk, (s32)(u32)tk);
-        func_001D4810(lbuf, D_0046FF58, 0);
+        func_001D4810(lbuf, D_0046FF58);
         func_002062A8(tk, lbuf);
         *(s32 *)((u8 *)tk + 0x64) = 2;
         *(s32 *)((u8 *)tk + 0x88) = *(s32 *)((u8 *)tk + 0x88) + 1;

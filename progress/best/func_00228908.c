@@ -1,70 +1,136 @@
-extern f32 D_00478468;
+typedef struct { f32 x, y, z; } V3;
+
+typedef struct Node {
+  struct Node *next;
+  struct Node *prev;
+  V3 *pos;
+} Node;
+
+typedef struct Entry {
+  Node *head;
+  u8 pad[4];
+  V3 pos;
+} Entry;
+
+typedef struct Arg0 {
+  u8 pad0[4];
+  void *f4;
+} Arg0;
+
 extern f32 D_004797D8;
-extern s32 func_00227850(s32);
-extern void *func_00227868(s32, s32);
-extern s32 func_001CF448(f32 *);
-extern s32 func_001CF4C0(void *);
-extern s32 func_00228C48(void *, f32 *, s32, s32);
-extern s32 func_00228E08(void *, f32 *);
+extern f32 D_00478468;
+extern s32 func_00227850(void *);
+extern Entry *func_00227868(void *, s32);
+extern f32 func_001CF4C0(V3 *);
+extern void func_001CF448(V3 *);
+extern s32 func_00228C48(Arg0 *, f32 *, s32, s32);
+extern f32 func_00228E08(Arg0 *, f32 *);
+extern void D_002AD390(void *);
+extern void *D_002AD408(s32);
 
-/* Struct for the object returned by func_00227868 */
-typedef struct {
-    f32 unk0;
-    f32 unk4;
-    f32 unk8;
-} func_00227868_obj;
+void *func_00228908(Arg0 *arg0, s32 arg1)
+{
+  V3 dir;
+  V3 tmp;
+  V3 cross;
+  f32 plane[4];
+  s32 planeFlag;
+  void *result;
+  f32 best;
+  s32 count;
+  s32 i;
+  Entry *e;
+  V3 *epos;
+  Node *node;
+  V3 *prev;
+  V3 *cur;
+  f32 len;
+  f32 d;
 
-/* func_00228908 at 0x228908, takes (void *arg0, s32 arg1) */
-void *func_00228908(void *arg0, s32 arg1) {
-    s32 *arg0_s = (s32 *)arg0;
-    f32 sp0;
-    f32 sp4;
-    f32 sp8;
-    f32 sp10;
-    f32 sp14;
-    f32 sp18;
-    f32 sp20;
-    f32 sp24;
-    f32 sp28;
-    f32 sp30;
-    f32 sp34;
-    f32 sp38;
-    f32 sp3C;
-    s32 sp50;
-    s32 sp54;
-    s32 sp58;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f5;
-    f32 temp_f6;
-    f32 var_f20;
-    s32 temp_2;
-    s32 var_30;
-    void *var_17;
-    func_00227868_obj *temp_2_2;
-    func_00227868_obj *temp_22;
-    func_00227868_obj *temp_2_3;
-    s32 i;
-
-    var_30 = 0;
-    var_17 = NULL;
-    var_f20 = D_004797D8;
-    sp50 = arg1;
-    sp54 = func_00227850(arg0_s[4]);
-    if (sp50 > 0) {
-loop_2:
-        sp58 = var_30 + 1;
-        temp_2_2 = func_00227868(arg0_s[4], var_30);
-        temp_f0 = temp_2_2->unk0;
-        temp_22 = (func_00227868_obj *)((s32)temp_2_2 + 8);
-        temp_f0_2 = temp_22->unk0;
-        temp_2_3 = (func_00227868_obj *)((s32)temp_2_2 + 0x10);
-        var_30 = sp58;
-        if (var_30 < sp54) {
-            goto loop_2;
-        }
-    }
-    return var_17;
+  result = NULL;
+  i = 0;
+  best = D_004797D8;
+  count = func_00227850(arg0->f4);
+  if (count > 0)
+  {
+    do
+    {
+      e = func_00227868(arg0->f4, i++);
+      epos = &e->pos;
+      node = e->head->next;
+      if (node != e->head)
+      {
+        prev = e->head->prev->pos;
+        do
+        {
+          cur = node->pos;
+          dir.x = prev->x - cur->x;
+          dir.y = prev->y - cur->y;
+          dir.z = prev->z - cur->z;
+          len = func_001CF4C0(&dir);
+          if (len < D_00478468)
+          {
+            dir.x = 0.0f;
+            dir.y = 0.0f;
+            dir.z = 0.0f;
+          }
+          else
+          {
+            dir.x /= len;
+            dir.y /= len;
+            dir.z /= len;
+          }
+          cross.x = dir.y * epos->z - dir.z * epos->y;
+          cross.y = dir.z * epos->x - dir.x * epos->z;
+          cross.z = dir.x * epos->y - dir.y * epos->x;
+          func_001CF448(&cross);
+          tmp = cross;
+          plane[0] = cross.x;
+          plane[1] = cross.y;
+          plane[2] = cross.z;
+          plane[3] = -(cross.x * prev->x + cross.y * prev->y + cross.z * prev->z);
+          planeFlag = -1;
+          if (func_00228C48(arg0, plane, i, arg1))
+          {
+            d = func_00228E08(arg0, plane);
+            if (d < best)
+            {
+              best = d;
+              if (result)
+                D_002AD390(result);
+              result = D_002AD408(0x14);
+              ((f32 *)result)[0] = plane[0];
+              ((f32 *)result)[1] = plane[1];
+              ((f32 *)result)[2] = plane[2];
+              ((f32 *)result)[3] = plane[3];
+              ((s32 *)result)[4] = planeFlag;
+            }
+          }
+          plane[0] = -plane[0];
+          plane[1] = -plane[1];
+          plane[2] = -plane[2];
+          plane[3] = -plane[3];
+          if (func_00228C48(arg0, plane, i, arg1))
+          {
+            d = func_00228E08(arg0, plane);
+            if (d < best)
+            {
+              best = d;
+              if (result)
+                D_002AD390(result);
+              result = D_002AD408(0x14);
+              ((f32 *)result)[0] = plane[0];
+              ((f32 *)result)[1] = plane[1];
+              ((f32 *)result)[2] = plane[2];
+              ((f32 *)result)[3] = plane[3];
+              ((s32 *)result)[4] = planeFlag;
+            }
+          }
+          node = node->next;
+          prev = cur;
+        } while (node != e->head);
+      }
+    } while (i < count);
+  }
+  return result;
 }

@@ -1,127 +1,156 @@
+typedef struct { u8 *begin, *end, *cap; } Vec;
+typedef struct {
+  u8 pad0[0x20];
+  Vec *v20;
+  Vec *v28;
+  u8 pad2C[8];
+  Vec *v34;
+  Vec *v38;
+} Obj;
+typedef struct { f32 x, y, z; } E12;
+typedef struct { f32 x, y, z, w; } E16;
+typedef struct { s32 f[13]; } E34;
+
 extern void *D_002AD408(s32);
-extern void func_001C5A70(void *, void *, void *);
+extern void func_001C5A70(Vec *, u8 *, void *);
 extern void func_001DF2B0(void *, void *, s32);
 extern void *func_001F25D0(void *);
-extern void func_0020F310(void *, void *, void *, void *, s32, s32, s32);
-extern void func_00212F98(void *, void *, void *);
+extern void func_0020F310(Vec *, u8 *, void *);
+extern void func_00212F98(Vec *, u8 *, void *);
 
-#define W(p, o) (*(s32 *)((u8 *)(p) + (o)))
-#define F(p, o) (*(f32 *)((u8 *)(p) + (o)))
+void func_002301A0(void *unused, s32 n1, u8 *src1, s32 n2, u8 *src2, Obj *obj)
+{
+  Vec *v38 = obj->v38;
+  Vec *v20 = obj->v20;
+  Vec *v28 = obj->v28;
+  s32 c1 = (E12 *)v38->end - (E12 *)v38->begin;
+  s32 c2 = (E16 *)v20->end - (E16 *)v20->begin;
+  s32 i;
+  E12 t0;
+  E12 t1;
+  E16 t2;
+  E34 t3;
+  s32 *cur;
+  s32 *dst;
+  Vec *v34;
+  s32 c34;
+  s32 a;
+  s32 b;
+  s32 c;
+  void *p;
+  void *q;
 
-void func_002301A0(void *unused, s32 n1, u8 *p2, s32 n2, u8 *p4, u8 *obj) {
-    u8 sp[0x90];
-    u8 *v18, *v16, *v19, *v162, *cur, *dst;
-    s32 i, n21, n22, n20, a, b, c, d, e, f;
-
-    W(sp, 0x80) = (s32)p2;
-    W(sp, 0x84) = (s32)p4;
-    v18 = *(u8 **)(obj + 0x38);
-    v16 = *(u8 **)(obj + 0x20);
-    v19 = *(u8 **)(obj + 0x28);
-    n22 = (s32)(W(v16, 4) - W(v16, 0)) >> 4;
-    n21 = (s32)((W(v18, 4) - W(v18, 0)) * 0xAAAAAAAB) >> 2;
-    for (i = 0; i < n1; i++) {
-        cur = p2 + i * 0xC;
-        F(sp, 0) = F(cur, 0);
-        W(sp, 4) = W(cur, 4);
-        W(sp, 8) = W(cur, 8);
-        dst = *(u8 **)(v18 + 4);
-        if (dst != *(u8 **)(v18 + 8)) {
-            if (dst != NULL) {
-                F(dst, 0) = F(sp, 0);
-                F(dst, 4) = F(sp, 4);
-                F(dst, 8) = F(sp, 8);
-            }
-            W(v18, 4) = (s32)dst + 0xC;
-        } else {
-            func_001C5A70(v18, dst, sp);
-        }
-        W(sp, 0x10) = 0;
-        F(sp, 0x14) = 1.0f;
-        W(sp, 0x18) = 0;
-        dst = *(u8 **)(v19 + 4);
-        if (dst != *(u8 **)(v19 + 8)) {
-            if (dst != NULL) {
-                W(dst, 0) = W(sp, 0x10);
-                W(dst, 4) = W(sp, 0x14);
-                W(dst, 8) = W(sp, 0x18);
-            }
-            W(v19, 4) = (s32)dst + 0xC;
-        } else {
-            func_001C5A70(v19, dst, sp + 0x10);
-        }
-        W(sp, 0x20) = 0;
-        F(sp, 0x24) = 1.0f;
-        W(sp, 0x28) = 0;
-        F(sp, 0x2C) = 0.5f;
-        dst = *(u8 **)(v16 + 4);
-        if (dst != *(u8 **)(v16 + 8)) {
-            if (dst != NULL) {
-                W(dst, 0) = W(sp, 0x20);
-                W(dst, 4) = W(sp, 0x24);
-                W(dst, 8) = W(sp, 0x28);
-                W(dst, 0xC) = W(sp, 0x2C);
-            }
-            W(v16, 4) = (s32)dst + 0x10;
-        } else {
-            func_00212F98(v16, dst, sp + 0x20);
-        }
-    }
-    v162 = *(u8 **)(obj + 0x34);
-    n20 = (s32)((W(v162, 4) - W(v162, 0)) * 0xC4EC4EC5) >> 2;
-    for (i = 0; i < n2; i++) {
-        cur = p4 + i * 0xC;
-        a = W(cur, 0);
-        b = W(cur, 4);
-        c = W(cur, 8);
-        W(sp, 0) = a + n21;
-        W(sp, 4) = b + n21;
-        W(sp, 8) = c + n21;
-        d = a + n22;
-        e = b + n22;
-        f = c + n22;
-        W(sp, 0x30) = d;
-        W(sp, 0x34) = e;
-        W(sp, 0x38) = f;
-        W(sp, 0x40) = d;
-        W(sp, 0x44) = e;
-        W(sp, 0x48) = f;
-        W(sp, 0x4C) = -1;
-        W(sp, 0x10) = -1;
-        W(sp, 0x14) = -1;
-        W(sp, 0x18) = -1;
-        W(sp, 0x50) = W(sp, 0x10);
-        W(sp, 0x54) = W(sp, 0x14);
-        W(sp, 0x58) = W(sp, 0x18);
-        W(sp, 0x5C) = W(sp, 0);
-        W(sp, 0x60) = W(sp, 4);
-        W(sp, 0x64) = W(sp, 8);
-        dst = *(u8 **)(v162 + 4);
-        if (dst != *(u8 **)(v162 + 8)) {
-            if (dst != NULL) {
-                W(dst, 0) = d;
-                W(dst, 4) = e;
-                W(dst, 8) = f;
-                W(dst, 0xC) = W(sp, 0x4C);
-                W(dst, 0x10) = W(sp, 0x50);
-                W(dst + 0x10, 4) = W(sp, 0x54);
-                W(dst + 0x10, 8) = W(sp, 0x58);
-                W(dst, 0x1C) = W(sp, 0x5C);
-                W(dst + 0x1C, 4) = W(sp, 0x60);
-                W(dst + 0x1C, 8) = W(sp, 0x64);
-                W(dst, 0x28) = W(sp, 0x68);
-                W(dst + 0x28, 4) = W(sp, 0x6C);
-                W(dst + 0x28, 8) = W(sp, 0x70);
-            }
-            W(v162, 4) = (s32)dst + 0x34;
-        } else {
-            func_0020F310(v162, dst, sp + 0x40, dst, W(sp, 4), W(sp, 8), d);
-        }
-    }
+  for (i = 0; i < n1; i++)
+  {
+    cur = (s32 *)(src1 + i * 12);
+    t0.x = *(f32 *)(cur + 0);
+    t0.y = *(f32 *)(cur + 1);
+    t0.z = *(f32 *)(cur + 2);
+    dst = (s32 *)v38->end;
+    if (dst != (s32 *)v38->cap)
     {
-        u8 *res = func_001F25D0(D_002AD408(0x24));
-        W(res, 0x1C) = n20;
-        W(res, 0x20) = n2;
-        func_001DF2B0(obj, res, 0);
+      if (dst)
+      {
+        ((f32 *)dst)[0] = t0.x;
+        ((f32 *)dst)[1] = t0.y;
+        ((f32 *)dst)[2] = t0.z;
+      }
+      v38->end = (u8 *)dst + 12;
     }
+    else
+    {
+      func_001C5A70(v38, (u8 *)dst, &t0);
+    }
+
+    t1.x = 0.0f;
+    t1.y = 1.0f;
+    t1.z = 0.0f;
+    dst = (s32 *)v28->end;
+    if (dst != (s32 *)v28->cap)
+    {
+      if (dst)
+      {
+        ((f32 *)dst)[0] = t1.x;
+        ((f32 *)dst)[1] = t1.y;
+        ((f32 *)dst)[2] = t1.z;
+      }
+      v28->end = (u8 *)dst + 12;
+    }
+    else
+    {
+      func_001C5A70(v28, (u8 *)dst, &t1);
+    }
+
+    t2.x = 0.0f;
+    t2.y = 1.0f;
+    t2.z = 0.0f;
+    t2.w = 0.5f;
+    dst = (s32 *)v20->end;
+    if (dst != (s32 *)v20->cap)
+    {
+      if (dst)
+      {
+        ((f32 *)dst)[0] = t2.x;
+        ((f32 *)dst)[1] = t2.y;
+        ((f32 *)dst)[2] = t2.z;
+        ((f32 *)dst)[3] = t2.w;
+      }
+      v20->end = (u8 *)dst + 16;
+    }
+    else
+    {
+      func_00212F98(v20, (u8 *)dst, &t2);
+    }
+  }
+
+  v34 = obj->v34;
+  c34 = (E34 *)v34->end - (E34 *)v34->begin;
+  for (i = 0; i < n2; i++)
+  {
+    cur = (s32 *)(src2 + i * 12);
+    a = cur[0];
+    b = cur[1];
+    c = cur[2];
+    t3.f[0] = a + c2;
+    t3.f[1] = b + c2;
+    t3.f[2] = c + c2;
+    t3.f[3] = -1;
+    t3.f[4] = -1;
+    t3.f[5] = -1;
+    t3.f[6] = -1;
+    t3.f[7] = a + c1;
+    t3.f[8] = b + c1;
+    t3.f[9] = c + c1;
+    dst = (s32 *)v34->end;
+    if (dst != (s32 *)v34->cap)
+    {
+      if (dst)
+      {
+        dst[0x00] = t3.f[0];
+        dst[0x01] = t3.f[1];
+        dst[0x02] = t3.f[2];
+        dst[0x03] = t3.f[3];
+        dst[0x04] = t3.f[4];
+        dst[0x05] = t3.f[5];
+        dst[0x06] = t3.f[6];
+        dst[0x07] = t3.f[7];
+        dst[0x08] = t3.f[8];
+        dst[0x09] = t3.f[9];
+        dst[0x0A] = t3.f[10];
+        dst[0x0B] = t3.f[11];
+        dst[0x0C] = t3.f[12];
+      }
+      v34->end = (u8 *)dst + 0x34;
+    }
+    else
+    {
+      func_0020F310(v34, (u8 *)dst, &t3);
+    }
+  }
+
+  p = D_002AD408(0x24);
+  q = func_001F25D0(p);
+  ((s32 *)q)[7] = c34;
+  ((s32 *)q)[8] = n2;
+  func_001DF2B0(obj, q, 0);
 }

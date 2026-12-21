@@ -30,10 +30,10 @@ void func_00112138(void *a, s32 b)
   h = func_0021E9C0((void*)k, buf);
   setbit(h->f4C, *(u32 *)((char *)a + 0x34) & 1);
   if (b != 0) {
-    *(s32 *)((char *)a + 0x2C) = 1;
     *(s32 *)((char *)a + 0x24) = 1;
     *(s32 *)((char *)a + 0x28) = 1;
     *(s32 *)((char *)a + 0x30) = 1;
+    *(s32 *)((char *)a + 0x2C) = 1;
     func_001E3E90(func_001E4280(), &D_0040E788, *(f32 *)((char *)a + 0x68) / 1.5f);
     func_001E3E90(func_001E4280(), &D_0040E790, *(f32 *)((char *)a + 0x6C) / 1.5f);
     func_001E3E90(func_001E4280(), &D_0040E798, *(f32 *)((char *)a + 0x70) / 1.5f);
