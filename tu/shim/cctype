@@ -1,0 +1,3 @@
+#include <stddef.h>
+typedef unsigned int wint_t;
+extern "C" int isspace(int);

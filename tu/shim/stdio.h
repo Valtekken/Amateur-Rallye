@@ -1,0 +1,1 @@
+#define EOF (-1)
